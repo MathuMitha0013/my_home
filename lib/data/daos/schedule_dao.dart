@@ -184,6 +184,10 @@ class ScheduleDao {
     });
   }
 
+  Future<void> deleteVisit(String id) async {
+    await (db.delete(db.propertyVisits)..where((v) => v.id.equals(id))).go();
+  }
+
   Future<List<BrokerageEntity>> _hydrateBrokerages(
     List<BrokerageRecord> rows,
   ) async {
@@ -280,6 +284,16 @@ class ScheduleDao {
             ..where((b) => b.id.equals(id)))
           .getSingle();
       return (await _hydrateBrokerages([row])).first;
+    });
+  }
+
+  Future<void> deleteBrokerage(String id) {
+    return db.transaction(() async {
+      await (db.delete(db.brokeragePayments)
+            ..where((p) => p.brokerageId.equals(id)))
+          .go();
+      await (db.delete(db.brokerageRecords)..where((b) => b.id.equals(id)))
+          .go();
     });
   }
 

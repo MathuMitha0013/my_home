@@ -34,9 +34,11 @@ enum AreaUnit {
 
 enum PropertySortOrder {
   newest,
+  oldest,
   priceLowToHigh,
   priceHighToLow,
   areaLargeToSmall,
+  nameAscending,
 }
 
 enum PropertyFacing {

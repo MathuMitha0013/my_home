@@ -88,5 +88,14 @@ Future<AppDatabase> createTestDatabase({
     ),
   );
 
+  // Seed demo agent name for seeded test fixtures only (fresh installs stay blank).
+  await db.into(db.appSettings).insertOnConflictUpdate(
+        AppSettingsCompanion.insert(
+          settingKey: 'agent_name',
+          settingValue: TestSeed.agentName,
+          updatedAtUtc: DateTime.now().toUtc(),
+        ),
+      );
+
   return db;
 }

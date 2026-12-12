@@ -535,6 +535,12 @@ class AppLocalizationsTa extends AppLocalizations {
   String get welcomeGetStarted => 'தொடங்குக';
 
   @override
+  String get welcomeNameLabel => 'உங்கள் பெயர்';
+
+  @override
+  String get welcomeNameHint => 'உங்கள் பெயரை உள்ளிடவும் (விருப்பம்)';
+
+  @override
   String get welcomeSlide1Title =>
       'ஒவ்வொரு சொத்து பதிவையும் ஒரே இடத்தில் வைத்திருங்கள்';
 
@@ -593,6 +599,25 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String homeGreeting(String name) {
     return 'காலை வணக்கம், $name';
+  }
+
+  @override
+  String get homeGreetingMorning => 'காலை வணக்கம்';
+
+  @override
+  String get homeGreetingAfternoon => 'மதிய வணக்கம்';
+
+  @override
+  String get homeGreetingEvening => 'மாலை வணக்கம்';
+
+  @override
+  String homeGreetingAfternoonNamed(String name) {
+    return 'மதிய வணக்கம், $name';
+  }
+
+  @override
+  String homeGreetingEveningNamed(String name) {
+    return 'மாலை வணக்கம், $name';
   }
 
   @override
@@ -2696,6 +2721,76 @@ class AppLocalizationsTa extends AppLocalizations {
       'நினைவூட்டல் சேமிக்கப்பட்டது. துல்லியமான அலாரங்கள் முடக்கப்பட்டுள்ளதால் அறிவிப்பு சிறிது தாமதமாக வரலாம்.';
 
   @override
+  String get scheduleNotificationDeniedNotice =>
+      'நினைவூட்டல் சேமிக்கப்பட்டது. அறிவிப்பு அனுமதி முடக்கப்பட்டுள்ளதால் அமைப்புகளில் இயக்கும் வரை எச்சரிக்கை வராது.';
+
+  @override
+  String get scheduleEditReminder => 'நினைவூட்டலைத் திருத்து';
+
+  @override
+  String get scheduleEditVisit => 'பார்வையைத் திருத்து';
+
+  @override
+  String get scheduleEditBrokerage => 'தரகைத் திருத்து';
+
+  @override
+  String get scheduleReminderUpdatedToast => 'நினைவூட்டல் புதுப்பிக்கப்பட்டது';
+
+  @override
+  String get scheduleVisitUpdatedToast => 'பார்வை புதுப்பிக்கப்பட்டது';
+
+  @override
+  String get scheduleBrokerageUpdatedToast => 'தரகு புதுப்பிக்கப்பட்டது';
+
+  @override
+  String scheduleDeleteVisitTitle(String name) {
+    return '$name பார்வையை நீக்கவா?';
+  }
+
+  @override
+  String get scheduleDeleteVisitBody =>
+      'இந்தப் பார்வைப் பதிவு மற்றும் கருத்து நீக்கப்படும். இதை மாற்ற முடியாது.';
+
+  @override
+  String get scheduleDeleteVisitConfirm => 'பார்வையை நீக்கு';
+
+  @override
+  String get scheduleVisitDeletedToast => 'பார்வை நீக்கப்பட்டது';
+
+  @override
+  String scheduleDeleteBrokerageTitle(String code) {
+    return '$code தரகை நீக்கவா?';
+  }
+
+  @override
+  String get scheduleDeleteBrokerageBody =>
+      'இந்தத் தரகு ஒப்பந்தம் மற்றும் கட்டணப் பதிவுகள் நீக்கப்படும். இதை மாற்ற முடியாது.';
+
+  @override
+  String get scheduleDeleteBrokerageConfirm => 'தரகை நீக்கு';
+
+  @override
+  String get scheduleBrokerageDeletedToast => 'தரகு நீக்கப்பட்டது';
+
+  @override
+  String get scheduleFieldDealDate => 'ஒப்பந்த தேதி';
+
+  @override
+  String scheduleBrokeragePaymentsEditHint(String amount) {
+    return 'தவணைகளில் பெறப்பட்ட மொத்தம்: $amount. மேலும் சேர்க்க கட்டணம் பதிவு செய் பயன்படுத்தவும்.';
+  }
+
+  @override
+  String brokerageYearChipLabel(int year) {
+    return '$year முழுவதும்';
+  }
+
+  @override
+  String homeOverdueCountBadge(int count) {
+    return '$count தாமதமானவை';
+  }
+
+  @override
   String get scheduleNotificationChannelName => 'நினைவூட்டல்கள்';
 
   @override
@@ -2727,7 +2822,13 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get moreAgentSubtitle =>
-      'MY HOME 1.0.0 · ஆஃப்லைன் · தரவு இந்த தொலைபேசியில் மட்டுமே இருக்கும்';
+      'MY HOME 2.0.0 · ஆஃப்லைன் · தரவு இந்த தொலைபேசியில் மட்டுமே இருக்கும்';
+
+  @override
+  String get moreDefaultAgentName => 'MY HOME முகவர்';
+
+  @override
+  String get moreEditNameTitle => 'உங்கள் பெயர்';
 
   @override
   String get moreRemindersAndVisits => 'நினைவூட்டல்கள் மற்றும் வருகைகள்';
@@ -3107,6 +3208,33 @@ class AppLocalizationsTa extends AppLocalizations {
   String get pinBackspaceLabel => 'நீக்கு';
 
   @override
+  String get pinLengthFour => '4 இலக்கங்கள்';
+
+  @override
+  String get pinLengthSix => '6 இலக்கங்கள்';
+
+  @override
+  String pinCreatePromptCount(int digits) {
+    return '$digits-இலக்க PIN-ஐத் தேர்ந்தெடுக்கவும்.';
+  }
+
+  @override
+  String get backupCancelledToast => 'காப்புப்பிரதி ரத்து செய்யப்பட்டது';
+
+  @override
+  String get restoreCancelledToast => 'மீட்டமைப்பு ரத்து செய்யப்பட்டது';
+
+  @override
+  String get restoreDeviceLabel => 'சாதனம்';
+
+  @override
+  String get restoreDatabaseCheck => 'தரவுத்தள ஒருமைப்பாடு';
+
+  @override
+  String get restoreRollbackFailed =>
+      'மீட்டமைப்பு பாதுகாப்பாகத் தோல்வியடைந்தது. உங்கள் முந்தைய தரவு அப்படியே உள்ளது.';
+
+  @override
   String get storageUsingLabel => 'MY HOME பயன்படுத்துவது';
 
   @override
@@ -3354,7 +3482,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get aboutVersion => 'பதிப்பு';
 
   @override
-  String get aboutVersionValue => '1.0.0 (build 1)';
+  String get aboutVersionValue => '2.0.0 (build 2)';
 
   @override
   String get aboutStorage => 'தரவு சேமிப்பகம்';
@@ -3561,4 +3689,189 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get mediaLowStorageAddWarn =>
       'சேமிப்பிடம் குறைவாக உள்ளது (< 200 MB). சேமிக்க முடியாவிட்டால் இடத்தை காலி செய்யவும்.';
+
+  @override
+  String get customerEmail => 'மின்னஞ்சல்';
+
+  @override
+  String get ownerWhatsApp => 'வாட்ஸ்அப் எண்';
+
+  @override
+  String get ownerAddress => 'முகவரி';
+
+  @override
+  String get customerPreferredFacing => 'திசை விருப்பம்';
+
+  @override
+  String get customerBankLoanRequired => 'வங்கிக் கடன் தேவை';
+
+  @override
+  String get customerAdditionalRequirements => 'கூடுதல் தேவைகள்';
+
+  @override
+  String get customerRequiredMinArea => 'குறைந்தபட்ச பரப்பளவு';
+
+  @override
+  String get customerRequiredMaxArea => 'அதிகபட்ச பரப்பளவு';
+
+  @override
+  String get customerVisitHistory => 'பார்வை வரலாறு';
+
+  @override
+  String get customerNoVisits => 'இதுவரை பார்வைகள் இல்லை.';
+
+  @override
+  String get customerLinkedProperties => 'இணைக்கப்பட்ட சொத்துக்கள்';
+
+  @override
+  String get customerLinkProperty => 'சொத்தை இணை';
+
+  @override
+  String get customerNoLinkedProperties =>
+      'இதுவரை சொத்துக்கள் இணைக்கப்படவில்லை.';
+
+  @override
+  String get customerInterestStatus => 'விருப்ப நிலை';
+
+  @override
+  String get interestInterested => 'ஆர்வம்';
+
+  @override
+  String get interestShortlisted => 'குறுபட்டியல்';
+
+  @override
+  String get interestVisited => 'பார்வையிட்டது';
+
+  @override
+  String get interestRejected => 'நிராகரிக்கப்பட்டது';
+
+  @override
+  String get weightsLabelFacing => 'திசை';
+
+  @override
+  String get weightsLabelBankLoan => 'வங்கிக் கடன்';
+
+  @override
+  String get weightsLabelAdditional => 'கூடுதல் விவரம்';
+
+  @override
+  String get weightsMandatoryTitle =>
+      'கட்டாய விதிகள் (முழு பொருத்தத்திற்கு தேவை)';
+
+  @override
+  String get weightsBudgetTolerance => 'பட்ஜெட் சலுகை';
+
+  @override
+  String get weightsUseGlobalDefault => 'பொது இயல்புநிலையைப் பயன்படுத்து';
+
+  @override
+  String get matchHidePartial => 'முழு பொருத்தங்கள் மட்டும்';
+
+  @override
+  String get matchReasonCategoryMismatch => 'வகை வேறுபடுகிறது';
+
+  @override
+  String get matchReasonBudgetMismatch => 'பட்ஜெட்டை விட அதிகம்';
+
+  @override
+  String get matchReasonDistrictMismatch => 'மாவட்டம் வேறுபடுகிறது';
+
+  @override
+  String get matchReasonFacingMatch => 'திசை பொருந்துகிறது';
+
+  @override
+  String get matchReasonFacingMismatch => 'திசை வேறுபடுகிறது';
+
+  @override
+  String get matchReasonLoanMatch => 'கடன் வசதி உள்ளது';
+
+  @override
+  String get matchReasonLoanMismatch => 'வங்கிக் கடன் இல்லை';
+
+  @override
+  String get matchReasonAdditionalMatch => 'கூடுதல் தேவை பொருந்துகிறது';
+
+  @override
+  String get matchReasonAdditionalMismatch => 'கூடுதல் தேவை வேறுபடுகிறது';
+
+  @override
+  String get formErrEmailInvalid => 'சரியான மின்னஞ்சலை உள்ளிடவும்';
+
+  @override
+  String get sortOldest => 'பழையவை முதலில்';
+
+  @override
+  String get sortNameAZ => 'பெயர்: அ முதல் ஃ';
+
+  @override
+  String get filterAreaRange => 'பரப்பளவு வரம்பு';
+
+  @override
+  String get filterLocationHint => 'கிராமம் அல்லது நகரம்';
+
+  @override
+  String get filterBankLoanOnly => 'வங்கிக் கடன் உள்ளது';
+
+  @override
+  String get filterLegalDocsOnly => 'சட்ட ஆவணங்கள் உள்ளன';
+
+  @override
+  String get filterAddedDate => 'சேர்க்கப்பட்ட தேதி';
+
+  @override
+  String get filterLast7Days => 'கடந்த 7 நாட்கள்';
+
+  @override
+  String get filterLast30Days => 'கடந்த 30 நாட்கள்';
+
+  @override
+  String get filterLast90Days => 'கடந்த 90 நாட்கள்';
+
+  @override
+  String searchShowMore(int count) {
+    return 'மேலும் காட்டு ($count மீதம்)';
+  }
+
+  @override
+  String get compareRowRoadWidth => 'சாலை அகலம்';
+
+  @override
+  String get compareRowWater => 'குடிநீர்';
+
+  @override
+  String get compareRowElectricity => 'மின்சாரம்';
+
+  @override
+  String get compareRowBankLoan => 'வங்கிக் கடன்';
+
+  @override
+  String get compareDifferencesOnly => 'வேறுபாடுகள் மட்டும்';
+
+  @override
+  String get pdfFieldGuidelineValue => 'வழிகாட்டி மதிப்பு';
+
+  @override
+  String get pdfFieldMarketValue => 'சந்தை மதிப்பு';
+
+  @override
+  String get pdfFieldBankLoan => 'வங்கிக் கடன்';
+
+  @override
+  String get pdfFieldVideoThumb => 'வீடியோ சிறுபடம்';
+
+  @override
+  String get pdfFieldMapLink => 'கூகுள் மேப்ஸ் இணைப்பு';
+
+  @override
+  String get pdfShareFilesList => 'பகிரப்படும் கோப்புகள்';
+
+  @override
+  String get pdfShareAttachVideos => 'சொத்து வீடியோ கோப்புகளையும் இணை';
+
+  @override
+  String get pdfShareSuccess => 'பகிர்வு முடிந்தது';
+
+  @override
+  String get pdfVideoSeparateNote =>
+      'வீடியோ முன்னோட்டம் — வீடியோ கோப்பைத் தனியாகப் பகிரவும்';
 }

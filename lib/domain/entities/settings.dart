@@ -270,12 +270,14 @@ class AppLockSettings {
   const AppLockSettings({
     this.enabled = false,
     this.pinHash,
+    this.pinLength = 4,
     this.fingerprintEnabled = true,
     this.lockAfter = AppLockTimeout.oneMinute,
   });
 
   final bool enabled;
   final String? pinHash;
+  final int pinLength;
   final bool fingerprintEnabled;
   final AppLockTimeout lockAfter;
 
@@ -283,12 +285,14 @@ class AppLockSettings {
     bool? enabled,
     String? pinHash,
     bool clearPinHash = false,
+    int? pinLength,
     bool? fingerprintEnabled,
     AppLockTimeout? lockAfter,
   }) {
     return AppLockSettings(
       enabled: enabled ?? this.enabled,
       pinHash: clearPinHash ? null : (pinHash ?? this.pinHash),
+      pinLength: pinLength ?? this.pinLength,
       fingerprintEnabled: fingerprintEnabled ?? this.fingerprintEnabled,
       lockAfter: lockAfter ?? this.lockAfter,
     );
@@ -343,7 +347,8 @@ class StorageUsageBreakdown {
 @immutable
 class AppSettingsState {
   const AppSettingsState({
-    this.agentName = 'Karthik Raman',
+    this.agentName = '',
+    this.onboardingCompleted = false,
     this.themeMode = ThemeMode.light,
     this.languageCode = 'en',
     this.currencyFormat = AppCurrencyFormat.indianGrouping,
@@ -366,6 +371,7 @@ class AppSettingsState {
   });
 
   final String agentName;
+  final bool onboardingCompleted;
   final ThemeMode themeMode;
   final String languageCode;
   final AppCurrencyFormat currencyFormat;
@@ -381,6 +387,7 @@ class AppSettingsState {
 
   AppSettingsState copyWith({
     String? agentName,
+    bool? onboardingCompleted,
     ThemeMode? themeMode,
     String? languageCode,
     AppCurrencyFormat? currencyFormat,
@@ -396,6 +403,7 @@ class AppSettingsState {
   }) {
     return AppSettingsState(
       agentName: agentName ?? this.agentName,
+      onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
       themeMode: themeMode ?? this.themeMode,
       languageCode: languageCode ?? this.languageCode,
       currencyFormat: currencyFormat ?? this.currencyFormat,

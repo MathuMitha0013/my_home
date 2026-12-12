@@ -356,6 +356,22 @@ class PdfA4Preview extends StatelessWidget {
         (l10n.detailAskingPrice, MoneyFormatter.formatPaise(p.askingPricePaise)),
       if (allowed.contains(PdfFieldKey.unitPrice))
         (l10n.pdfFieldPricePerUnit, PropertyFormatters.unitPriceSummary(l10n, p)),
+      if (allowed.contains(PdfFieldKey.guidelineValue) &&
+          p.guidelineValuePaise > 0)
+        (
+          l10n.pdfFieldGuidelineValue,
+          MoneyFormatter.formatPaise(p.guidelineValuePaise),
+        ),
+      if (allowed.contains(PdfFieldKey.marketValue) && p.marketValuePaise > 0)
+        (
+          l10n.pdfFieldMarketValue,
+          MoneyFormatter.formatPaise(p.marketValuePaise),
+        ),
+      if (allowed.contains(PdfFieldKey.bankLoan))
+        (
+          l10n.pdfFieldBankLoan,
+          p.bankLoanAvailable ? l10n.formYes : l10n.formNo,
+        ),
       if (allowed.contains(PdfFieldKey.facilities) && p.facilities.isNotEmpty)
         (l10n.formSectionFacilities, p.facilities.join(', ')),
       if (allowed.contains(PdfFieldKey.documents) && p.documents.isNotEmpty)
@@ -363,6 +379,10 @@ class PdfA4Preview extends StatelessWidget {
           l10n.formSectionDocuments,
           p.documents.keys.take(3).join(' · '),
         ),
+      if (allowed.contains(PdfFieldKey.mapLink) && p.mapLink.trim().isNotEmpty)
+        (l10n.pdfFieldMapLink, p.mapLink.trim()),
+      if (allowed.contains(PdfFieldKey.videoThumbnail))
+        (l10n.pdfFieldVideoThumb, l10n.pdfVideoSeparateNote),
       if (allowed.contains(PdfFieldKey.description))
         (
           l10n.pdfFieldDescription,
@@ -397,91 +417,102 @@ class PdfA4Preview extends StatelessWidget {
       children: [
         _buildPaperHeader(context, p.code, isInternal),
         const SizedBox(height: 10),
-        Text(
-          l10n.formSectionDetails,
-          style: styles.bodyStrong.copyWith(
-            fontSize: 12,
-            color: AppPdfPaperColors.ink,
-          ),
-        ),
-        const SizedBox(height: 4),
-        ...rows.map(
-          (r) => Container(
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            decoration: const BoxDecoration(
-              border: Border(
-                bottom: BorderSide(color: AppPdfPaperColors.line, width: 1),
-              ),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  width: 96,
-                  child: Text(
-                    r.$1,
-                    style: styles.caption.copyWith(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w600,
-                      color: AppPdfPaperColors.inkSecondary,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: Text(
-                    r.$2,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: styles.caption.copyWith(
-                      fontSize: 10,
-                      color: AppPdfPaperColors.ink,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        if (isInternal && privateRows.isNotEmpty) ...[
-          const SizedBox(height: 10),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              border: Border.all(color: AppPdfPaperColors.warningBand, width: 1),
-              borderRadius: BorderRadius.circular(4),
-            ),
+        Expanded(
+          child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l10n.pdfInternalBoxTitle,
-                  style: styles.caption.copyWith(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w600,
+                  l10n.formSectionDetails,
+                  style: styles.bodyStrong.copyWith(
+                    fontSize: 12,
                     color: AppPdfPaperColors.ink,
                   ),
                 ),
                 const SizedBox(height: 4),
-                ...privateRows.map(
-                  (r) => Padding(
-                    padding: const EdgeInsets.only(bottom: 2),
-                    child: Text(
-                      '${r.$1}: ${r.$2}',
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: styles.caption.copyWith(
-                        fontSize: 10,
-                        color: AppPdfPaperColors.ink,
+                ...rows.map(
+                  (r) => Container(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    decoration: const BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(color: AppPdfPaperColors.line, width: 1),
                       ),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          width: 96,
+                          child: Text(
+                            r.$1,
+                            style: styles.caption.copyWith(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w600,
+                              color: AppPdfPaperColors.inkSecondary,
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Text(
+                            r.$2,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: styles.caption.copyWith(
+                              fontSize: 10,
+                              color: AppPdfPaperColors.ink,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
+                if (isInternal && privateRows.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: AppPdfPaperColors.warningBand,
+                        width: 1,
+                      ),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.pdfInternalBoxTitle,
+                          style: styles.caption.copyWith(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w600,
+                            color: AppPdfPaperColors.ink,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        ...privateRows.map(
+                          (r) => Padding(
+                            padding: const EdgeInsets.only(bottom: 2),
+                            child: Text(
+                              '${r.$1}: ${r.$2}',
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: styles.caption.copyWith(
+                                fontSize: 10,
+                                color: AppPdfPaperColors.ink,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
-        ],
-        const Spacer(),
+        ),
         _buildPaperFooter(context, 2, totalPages, dateStr),
       ],
     );

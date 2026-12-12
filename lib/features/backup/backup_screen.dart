@@ -4,12 +4,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/l10n/l10n.dart';
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/widgets.dart';
+import '../../data/database/database_providers.dart';
 import '../../data/services/backup_service.dart';
 import '../customers/providers/contact_providers.dart';
 import '../reminders/providers/schedule_providers.dart';
@@ -32,6 +35,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   String? _confirmErr;
 
   bool _creating = false;
+  bool _cancelled = false;
   double _progress = 0;
   CreatedBackupResult? _created;
 
@@ -73,8 +77,9 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
 
     setState(() {
       _creating = true;
+      _cancelled = false;
       _created = null;
-      _progress = 0.25;
+      _progress = 0.1;
     });
 
     final settings = ref.read(settingsProvider);
@@ -88,44 +93,98 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         ? settings.storage.totalUsedMb
         : (settings.storage.documentsMb + settings.storage.databaseMb);
 
-    final payload = <String, dynamic>{
+    final settingsSnapshot = <String, dynamic>{
       'agentName': settings.agentName,
-      'propertyCodes': props.map((p) => p.code).toList(),
-      'customerIds': custs.map((c) => c.id).toList(),
-      'ownerIds': owners.map((o) => o.id).toList(),
-      'reminderCount': reminders.length,
+      'themeMode': settings.themeMode.name,
+      'languageCode': settings.languageCode,
+      'currencyFormat': settings.currencyFormat.name,
+      'defaultAreaUnit': settings.defaultAreaUnit.name,
       'customCategories':
           settings.customCategories.map((c) => c.toJson()).toList(),
       'branding': settings.branding.toJson(),
       'notifications': settings.notifications.toJson(),
     };
 
-    if (mounted) setState(() => _progress = 0.65);
+    final payload = <String, dynamic>{
+      ...settingsSnapshot,
+      'propertyCodes': props.map((p) => p.code).toList(),
+      'customerIds': custs.map((c) => c.id).toList(),
+      'ownerIds': owners.map((o) => o.id).toList(),
+      'reminderCount': reminders.length,
+    };
 
-    final result = await ref.read(backupServiceProvider).createBackup(
-          payload: payload,
-          propertyCount: props.length,
-          customerCount: custs.length,
-          ownerCount: owners.length,
-          photoCount: photoCount,
-          videoCount: 9,
-          documentCount: 31,
-          includesMedia: settings.backupIncludeMedia,
-          password: _protectPassword ? _passCtrl.text : null,
-          reportedSizeMb: reportedSizeMb,
-        );
+    File? vacuumSnapshot;
+    Directory? mediaRootDir;
+    if (!Platform.environment.containsKey('FLUTTER_TEST')) {
+      try {
+        final db = ref.read(appDatabaseProvider);
+        final dbPath = await db.resolveMainDatabasePath();
+        if (dbPath != null) {
+          final tempDir = await getTemporaryDirectory();
+          final snapPath = p.join(
+            tempDir.path,
+            'myhome_backup_snap_${DateTime.now().microsecondsSinceEpoch}.sqlite',
+          );
+          vacuumSnapshot = await db.exportVacuumSnapshot(File(snapPath));
+          if (settings.backupIncludeMedia) {
+            final docs = await getApplicationDocumentsDirectory();
+            final filesDir = Directory(p.join(docs.path, 'MY HOME', 'files'));
+            if (await filesDir.exists()) {
+              mediaRootDir = filesDir;
+            }
+          }
+        }
+      } catch (_) {
+        // Skip filesystem snapshot & media dir cleanly on unsupported targets.
+      }
+    }
 
-    if (!mounted) return;
-    ref.read(settingsProvider.notifier).recordBackupCompleted(
-          timestampUtc: result.manifest.createdAtUtc,
-          sizeMb: result.reportedSizeMb,
-        );
+    try {
+      final result = await ref.read(backupServiceProvider).createBackup(
+            payload: payload,
+            propertyCount: props.length,
+            customerCount: custs.length,
+            ownerCount: owners.length,
+            photoCount: photoCount,
+            videoCount: settings.storage.largeVideoCount,
+            documentCount: 0,
+            includesMedia: settings.backupIncludeMedia,
+            password: _protectPassword ? _passCtrl.text : null,
+            reportedSizeMb: reportedSizeMb,
+            databaseSnapshotFile: vacuumSnapshot,
+            mediaRootDir: mediaRootDir,
+            settingsJson: settingsSnapshot,
+            isCancelled: () => _cancelled,
+            onProgress: (p) {
+              if (mounted) setState(() => _progress = p);
+            },
+          );
 
-    setState(() {
-      _progress = 1.0;
-      _creating = false;
-      _created = result;
-    });
+      if (!mounted) return;
+      ref.read(settingsProvider.notifier).recordBackupCompleted(
+            timestampUtc: result.manifest.createdAtUtc,
+            sizeMb: result.reportedSizeMb,
+          );
+
+      setState(() {
+        _progress = 1.0;
+        _creating = false;
+        _created = result;
+      });
+    } on BackupCancelledException {
+      if (!mounted) return;
+      setState(() {
+        _creating = false;
+        _progress = 0;
+      });
+      showAppSnackBar(context: context, message: l10n.backupCancelledToast);
+    } finally {
+      if (vacuumSnapshot != null && await vacuumSnapshot.exists()) {
+        try {
+          await vacuumSnapshot.delete();
+        } catch (_) {}
+      }
+    }
   }
 
   Future<void> _shareBackup(CreatedBackupResult result) async {
@@ -311,6 +370,16 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                               valueColor: AlwaysStoppedAnimation<Color>(
                                 colors.primary,
                               ),
+                            ),
+                          ),
+                          const SizedBox(height: AppSpacing.unit),
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: AppButton(
+                              label: l10n.actionCancel,
+                              variant: AppButtonVariant.secondary,
+                              minHeight: AppSpacing.filterChipMinHeight,
+                              onPressed: () => setState(() => _cancelled = true),
                             ),
                           ),
                         ],

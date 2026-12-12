@@ -203,7 +203,7 @@ void main() {
     await tester.pumpWidget(_wrapRouter(router));
     await tester.pumpAndSettle();
 
-    expect(find.text('Karthik Raman'), findsOneWidget);
+    expect(find.text('Karthik'), findsOneWidget);
     expect(find.text('Reminders and visits'), findsOneWidget);
     expect(find.text('Open design system gallery'), findsNothing);
 

@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -5,23 +6,33 @@ import '../../core/l10n/l10n.dart';
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/widgets.dart';
+import '../settings/providers/settings_providers.dart';
 
-/// Three-slide onboarding screen matching `#v-welcome` in `MY HOME batch 1_ launch and home.html`.
-class WelcomeScreen extends StatefulWidget {
+/// Three-slide onboarding screen asking agent name and routing straight to dashboard.
+class WelcomeScreen extends ConsumerStatefulWidget {
   const WelcomeScreen({super.key});
 
   @override
-  State<WelcomeScreen> createState() => _WelcomeScreenState();
+  ConsumerState<WelcomeScreen> createState() => _WelcomeScreenState();
 }
 
-class _WelcomeScreenState extends State<WelcomeScreen> {
+class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   final PageController _pageController = PageController();
+  final TextEditingController _nameController = TextEditingController();
   int _pageIndex = 0;
 
   @override
   void dispose() {
     _pageController.dispose();
+    _nameController.dispose();
     super.dispose();
+  }
+
+  Future<void> _finishOnboarding() async {
+    final name = _nameController.text.trim();
+    await ref.read(settingsProvider.notifier).completeOnboarding(name: name);
+    if (!mounted) return;
+    context.go(AppRoutes.home);
   }
 
   void _next(int total) {
@@ -32,7 +43,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
         curve: Curves.easeOut,
       );
     } else {
-      context.go(AppRoutes.pin);
+      _finishOnboarding();
     }
   }
 
@@ -65,15 +76,21 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            Align(
-              alignment: Alignment.centerRight,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.unit),
-                child: AppButton(
-                  label: l10n.welcomeSkip,
-                  variant: AppButtonVariant.text,
-                  onPressed: () => context.go(AppRoutes.pin),
-                ),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.screenMargin,
+                vertical: AppSpacing.unit,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const MyHomeHorizontalLogo(height: 32),
+                  AppButton(
+                    label: l10n.welcomeSkip,
+                    variant: AppButtonVariant.text,
+                    onPressed: _finishOnboarding,
+                  ),
+                ],
               ),
             ),
             Expanded(
@@ -83,39 +100,42 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 onPageChanged: (i) => setState(() => _pageIndex = i),
                 itemBuilder: (context, index) {
                   final slide = slides[index];
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.screenMargin,
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: 64,
-                          height: 64,
-                          decoration: BoxDecoration(
-                            color: colors.primaryTint,
-                            borderRadius: BorderRadius.circular(AppRadii.card),
-                          ),
-                          child: Center(
-                            child: AppIcon(
-                              slide.icon,
-                              size: AppSpacing.iconEmpty,
-                              color: colors.primary,
+                  return Center(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.screenMargin,
+                        vertical: AppSpacing.unit,
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            width: 64,
+                            height: 64,
+                            decoration: BoxDecoration(
+                              color: colors.primaryTint,
+                              borderRadius: BorderRadius.circular(AppRadii.card),
+                            ),
+                            child: Center(
+                              child: AppIcon(
+                                slide.icon,
+                                size: AppSpacing.iconEmpty,
+                                color: colors.primary,
+                              ),
                             ),
                           ),
-                        ),
-                        const SizedBox(height: AppSpacing.cardGap),
-                        Text(slide.title, style: styles.heading),
-                        const SizedBox(height: AppSpacing.cardGap),
-                        Text(
-                          slide.body,
-                          style: styles.body.copyWith(
-                            color: colors.textSecondary,
+                          const SizedBox(height: AppSpacing.cardGap),
+                          Text(slide.title, style: styles.heading),
+                          const SizedBox(height: AppSpacing.cardGap),
+                          Text(
+                            slide.body,
+                            style: styles.body.copyWith(
+                              color: colors.textSecondary,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   );
                 },
@@ -126,6 +146,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  AppTextField(
+                    label: l10n.welcomeNameLabel,
+                    hintText: l10n.welcomeNameHint,
+                    controller: _nameController,
+                    textInputAction: TextInputAction.done,
+                  ),
+                  const SizedBox(height: AppSpacing.cardGap),
                   Row(
                     children: List.generate(slides.length, (i) {
                       final active = i == _pageIndex;

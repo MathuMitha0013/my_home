@@ -14,10 +14,32 @@ import '../properties/providers/property_providers.dart';
 import '../properties/utils/property_formatters.dart';
 import '../reminders/providers/schedule_providers.dart';
 import '../reminders/utils/schedule_formatters.dart';
+import '../settings/providers/settings_providers.dart';
+
+/// Clock callback for time-of-day dashboard greetings (overridable in tests).
+final homeClockProvider = Provider<DateTime Function()>((_) => DateTime.now);
 
 /// Home dashboard matching `#v-home` in `MY HOME batch 1_ launch and home.html`.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
+
+  String _greetingText(AppLocalizations l10n, DateTime now, String name) {
+    final trimmed = name.trim();
+    final hour = now.hour;
+    if (hour >= 5 && hour < 12) {
+      return trimmed.isEmpty
+          ? l10n.homeGreetingMorning
+          : l10n.homeGreeting(trimmed);
+    }
+    if (hour >= 12 && hour < 17) {
+      return trimmed.isEmpty
+          ? l10n.homeGreetingAfternoon
+          : l10n.homeGreetingAfternoonNamed(trimmed);
+    }
+    return trimmed.isEmpty
+        ? l10n.homeGreetingEvening
+        : l10n.homeGreetingEveningNamed(trimmed);
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -96,7 +118,10 @@ class HomeScreen extends ConsumerWidget {
     final styles = context.textStyles;
     final l10n = context.l10n;
 
-    final agentName = summary?.agentName ?? '';
+    final liveAgentName = ref.watch(settingsProvider).agentName.trim();
+    final summaryName = (summary?.agentName ?? '').trim();
+    final agentName = liveAgentName.isNotEmpty ? liveAgentName : summaryName;
+    final greeting = _greetingText(l10n, ref.watch(homeClockProvider)(), agentName);
     final stats = [
       (l10n.homeStatTotal, summary?.totalCount ?? 0),
       (l10n.homeStatAvailable, summary?.availableCount ?? 0),
@@ -131,7 +156,7 @@ class HomeScreen extends ConsumerWidget {
               Text(todayLabel, style: styles.caption),
               const SizedBox(height: AppSpacing.xxs),
               Text(
-                l10n.homeGreeting(agentName),
+                greeting,
                 style: styles.heading,
               ),
             ],
@@ -254,29 +279,57 @@ class HomeScreen extends ConsumerWidget {
     AppLocalizations l10n,
   ) {
     Widget tile(PropertyCategoryType cat) {
+      final label = PropertyFormatters.categoryLabel(l10n, cat);
+      final isSingleWord = !label.contains(' ');
+      final labelStyle = styles.body.copyWith(fontWeight: FontWeight.w500);
+
       return AppCard(
-        padding: const EdgeInsets.all(AppSpacing.cardGap),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.unit + AppSpacing.xxs,
+          vertical: AppSpacing.cardGap,
+        ),
         onTap: () {
           ref.read(selectedCategoryFilterProvider.notifier).select(cat);
           context.go(AppRoutes.properties);
         },
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 76),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          constraints: const BoxConstraints(minHeight: 56),
+          child: Row(
             children: [
-              AppIcon(
-                PropertyFormatters.categoryIcon(cat),
-                size: AppSpacing.iconGrid,
-                color: colors.primary,
+              Container(
+                width: 32,
+                height: 32,
+                decoration: BoxDecoration(
+                  color: colors.primaryTint,
+                  borderRadius: BorderRadius.circular(AppRadii.control),
+                ),
+                child: Center(
+                  child: AppIcon(
+                    PropertyFormatters.categoryIcon(cat),
+                    size: AppSpacing.iconSmall,
+                    color: colors.primary,
+                  ),
+                ),
               ),
-              const SizedBox(height: AppSpacing.unit),
-              Text(
-                PropertyFormatters.categoryLabel(l10n, cat),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: styles.body.copyWith(fontWeight: FontWeight.w500),
+              const SizedBox(width: AppSpacing.unit),
+              Expanded(
+                child: isSingleWord
+                    ? FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          softWrap: false,
+                          style: labelStyle,
+                        ),
+                      )
+                    : Text(
+                        label,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: labelStyle,
+                      ),
               ),
             ],
           ),
@@ -286,31 +339,19 @@ class HomeScreen extends ConsumerWidget {
 
     return Column(
       children: [
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(child: tile(categories[0])),
-              const SizedBox(width: AppSpacing.cardGap),
-              Expanded(child: tile(categories[1])),
-              const SizedBox(width: AppSpacing.cardGap),
-              Expanded(child: tile(categories[2])),
-            ],
+        for (var row = 0; row < categories.length; row += 2) ...[
+          if (row > 0) const SizedBox(height: AppSpacing.cardGap),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: tile(categories[row])),
+                const SizedBox(width: AppSpacing.cardGap),
+                Expanded(child: tile(categories[row + 1])),
+              ],
+            ),
           ),
-        ),
-        const SizedBox(height: AppSpacing.cardGap),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(child: tile(categories[3])),
-              const SizedBox(width: AppSpacing.cardGap),
-              Expanded(child: tile(categories[4])),
-              const SizedBox(width: AppSpacing.cardGap),
-              Expanded(child: tile(categories[5])),
-            ],
-          ),
-        ),
+        ],
       ],
     );
   }
@@ -412,6 +453,7 @@ class HomeScreen extends ConsumerWidget {
         .toList()
       ..sort((a, b) => a.dueDate.compareTo(b.dueDate));
 
+    final overdueCount = livePending.where((r) => r.isOverdueOn(today)).length;
     final visible = livePending.take(3).toList();
     if (visible.isEmpty) {
       return AppCard(
@@ -428,26 +470,48 @@ class HomeScreen extends ConsumerWidget {
 
     return AppCard(
       child: Column(
-        children: List.generate(visible.length, (i) {
-          final r = visible[i];
-          final datePrefix = r.dueDate == today
-              ? l10n.scheduleFilterDay
-              : ScheduleFormatters.formatDay(r.dueDate);
-          final timeStr =
-              ScheduleFormatters.formatTime12h(r.dueTime) ?? l10n.scheduleAllDay;
-          final parts = <String>[
-            if (r.dueDate == today) timeStr else '$datePrefix · $timeStr',
-            if (r.notes.isNotEmpty) r.notes,
-            if (r.isOverdueOn(today)) l10n.scheduleOverdue,
-          ];
-          return AppListItem(
-            title: r.title,
-            subtitle: parts.join(' · '),
-            leadingIcon: ScheduleFormatters.reminderIcon(r.type),
-            showBottomBorder: i < visible.length - 1,
-            onTap: () => context.push(AppRoutes.schedule),
-          );
-        }),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (overdueCount > 0)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.cardGap,
+                AppSpacing.unit,
+                AppSpacing.cardGap,
+                AppSpacing.xxs,
+              ),
+              child: AppStatusChip(
+                label: l10n.homeOverdueCountBadge(overdueCount),
+                tone: AppChipTone.error,
+              ),
+            ),
+          ...List.generate(visible.length, (i) {
+            final r = visible[i];
+            final datePrefix = r.dueDate == today
+                ? l10n.scheduleFilterDay
+                : ScheduleFormatters.formatDay(r.dueDate);
+            final timeStr = ScheduleFormatters.formatTime12h(r.dueTime) ??
+                l10n.scheduleAllDay;
+            final isOverdue = r.isOverdueOn(today);
+            final parts = <String>[
+              if (r.dueDate == today) timeStr else '$datePrefix · $timeStr',
+              if (r.notes.isNotEmpty) r.notes,
+            ];
+            return AppListItem(
+              title: r.title,
+              subtitle: parts.join(' · '),
+              leadingIcon: ScheduleFormatters.reminderIcon(r.type),
+              trailing: isOverdue
+                  ? AppStatusChip(
+                      label: l10n.scheduleOverdue,
+                      tone: AppChipTone.error,
+                    )
+                  : null,
+              showBottomBorder: i < visible.length - 1,
+              onTap: () => context.push(AppRoutes.schedule),
+            );
+          }),
+        ],
       ),
     );
   }

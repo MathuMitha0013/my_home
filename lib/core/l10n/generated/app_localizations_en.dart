@@ -527,6 +527,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeGetStarted => 'Get started';
 
   @override
+  String get welcomeNameLabel => 'Your name';
+
+  @override
+  String get welcomeNameHint => 'Enter your name (optional)';
+
+  @override
   String get welcomeSlide1Title => 'Keep every property record in one place';
 
   @override
@@ -582,6 +588,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String homeGreeting(String name) {
     return 'Good morning, $name';
+  }
+
+  @override
+  String get homeGreetingMorning => 'Good morning';
+
+  @override
+  String get homeGreetingAfternoon => 'Good afternoon';
+
+  @override
+  String get homeGreetingEvening => 'Good evening';
+
+  @override
+  String homeGreetingAfternoonNamed(String name) {
+    return 'Good afternoon, $name';
+  }
+
+  @override
+  String homeGreetingEveningNamed(String name) {
+    return 'Good evening, $name';
   }
 
   @override
@@ -2670,6 +2695,76 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reminder saved. Exact alarms are disabled on this device, so notifications may arrive slightly later.';
 
   @override
+  String get scheduleNotificationDeniedNotice =>
+      'Reminder saved. Notification permission is off, so alerts will not ring until enabled in Settings.';
+
+  @override
+  String get scheduleEditReminder => 'Edit reminder';
+
+  @override
+  String get scheduleEditVisit => 'Edit visit';
+
+  @override
+  String get scheduleEditBrokerage => 'Edit brokerage';
+
+  @override
+  String get scheduleReminderUpdatedToast => 'Reminder updated';
+
+  @override
+  String get scheduleVisitUpdatedToast => 'Visit updated';
+
+  @override
+  String get scheduleBrokerageUpdatedToast => 'Brokerage updated';
+
+  @override
+  String scheduleDeleteVisitTitle(String name) {
+    return 'Delete visit for $name?';
+  }
+
+  @override
+  String get scheduleDeleteVisitBody =>
+      'This visit record and feedback will be removed. This cannot be undone.';
+
+  @override
+  String get scheduleDeleteVisitConfirm => 'Delete visit';
+
+  @override
+  String get scheduleVisitDeletedToast => 'Visit deleted';
+
+  @override
+  String scheduleDeleteBrokerageTitle(String code) {
+    return 'Delete brokerage for $code?';
+  }
+
+  @override
+  String get scheduleDeleteBrokerageBody =>
+      'This brokerage deal and its payment history will be removed. This cannot be undone.';
+
+  @override
+  String get scheduleDeleteBrokerageConfirm => 'Delete brokerage';
+
+  @override
+  String get scheduleBrokerageDeletedToast => 'Brokerage deleted';
+
+  @override
+  String get scheduleFieldDealDate => 'Deal date';
+
+  @override
+  String scheduleBrokeragePaymentsEditHint(String amount) {
+    return 'Total from installments: $amount. Use Record payment to add more.';
+  }
+
+  @override
+  String brokerageYearChipLabel(int year) {
+    return '$year all';
+  }
+
+  @override
+  String homeOverdueCountBadge(int count) {
+    return '$count overdue';
+  }
+
+  @override
   String get scheduleNotificationChannelName => 'Reminders';
 
   @override
@@ -2701,7 +2796,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moreAgentSubtitle =>
-      'MY HOME 1.0.0 · Offline · Data stays on this phone';
+      'MY HOME 2.0.0 · Offline · Data stays on this phone';
+
+  @override
+  String get moreDefaultAgentName => 'MY HOME Agent';
+
+  @override
+  String get moreEditNameTitle => 'Your name';
 
   @override
   String get moreRemindersAndVisits => 'Reminders and visits';
@@ -3076,6 +3177,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pinBackspaceLabel => 'Delete';
 
   @override
+  String get pinLengthFour => '4 digits';
+
+  @override
+  String get pinLengthSix => '6 digits';
+
+  @override
+  String pinCreatePromptCount(int digits) {
+    return 'Choose a $digits-digit PIN.';
+  }
+
+  @override
+  String get backupCancelledToast => 'Backup cancelled';
+
+  @override
+  String get restoreCancelledToast => 'Restore cancelled';
+
+  @override
+  String get restoreDeviceLabel => 'Device';
+
+  @override
+  String get restoreDatabaseCheck => 'Database integrity';
+
+  @override
+  String get restoreRollbackFailed =>
+      'Restore failed safely. Your existing data is untouched.';
+
+  @override
   String get storageUsingLabel => 'MY HOME is using';
 
   @override
@@ -3322,7 +3450,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutVersion => 'Version';
 
   @override
-  String get aboutVersionValue => '1.0.0 (build 1)';
+  String get aboutVersionValue => '2.0.0 (build 2)';
 
   @override
   String get aboutStorage => 'Data storage';
@@ -3529,4 +3657,188 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mediaLowStorageAddWarn =>
       'Low storage on this phone (< 200 MB free). Free up space if saving fails.';
+
+  @override
+  String get customerEmail => 'Email';
+
+  @override
+  String get ownerWhatsApp => 'WhatsApp number';
+
+  @override
+  String get ownerAddress => 'Address';
+
+  @override
+  String get customerPreferredFacing => 'Facing preference';
+
+  @override
+  String get customerBankLoanRequired => 'Bank loan required';
+
+  @override
+  String get customerAdditionalRequirements => 'Additional requirements';
+
+  @override
+  String get customerRequiredMinArea => 'Min required area';
+
+  @override
+  String get customerRequiredMaxArea => 'Max required area';
+
+  @override
+  String get customerVisitHistory => 'Visit history';
+
+  @override
+  String get customerNoVisits => 'No visits recorded yet.';
+
+  @override
+  String get customerLinkedProperties => 'Linked properties';
+
+  @override
+  String get customerLinkProperty => 'Link property';
+
+  @override
+  String get customerNoLinkedProperties => 'No properties linked yet.';
+
+  @override
+  String get customerInterestStatus => 'Interest status';
+
+  @override
+  String get interestInterested => 'Interested';
+
+  @override
+  String get interestShortlisted => 'Shortlisted';
+
+  @override
+  String get interestVisited => 'Visited';
+
+  @override
+  String get interestRejected => 'Rejected';
+
+  @override
+  String get weightsLabelFacing => 'Facing';
+
+  @override
+  String get weightsLabelBankLoan => 'Bank loan';
+
+  @override
+  String get weightsLabelAdditional => 'Extra notes';
+
+  @override
+  String get weightsMandatoryTitle =>
+      'Mandatory rules (must match for Full match)';
+
+  @override
+  String get weightsBudgetTolerance => 'Budget tolerance';
+
+  @override
+  String get weightsUseGlobalDefault => 'Use global default';
+
+  @override
+  String get matchHidePartial => 'Full matches only';
+
+  @override
+  String get matchReasonCategoryMismatch => 'Category differs';
+
+  @override
+  String get matchReasonBudgetMismatch => 'Above budget';
+
+  @override
+  String get matchReasonDistrictMismatch => 'District differs';
+
+  @override
+  String get matchReasonFacingMatch => 'Facing fits';
+
+  @override
+  String get matchReasonFacingMismatch => 'Facing differs';
+
+  @override
+  String get matchReasonLoanMatch => 'Loan available';
+
+  @override
+  String get matchReasonLoanMismatch => 'No bank loan';
+
+  @override
+  String get matchReasonAdditionalMatch => 'Extras match';
+
+  @override
+  String get matchReasonAdditionalMismatch => 'Extras differ';
+
+  @override
+  String get formErrEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get sortOldest => 'Oldest first';
+
+  @override
+  String get sortNameAZ => 'Name: A to Z';
+
+  @override
+  String get filterAreaRange => 'Area range';
+
+  @override
+  String get filterLocationHint => 'Village or city';
+
+  @override
+  String get filterBankLoanOnly => 'Bank loan available';
+
+  @override
+  String get filterLegalDocsOnly => 'Legal documents available';
+
+  @override
+  String get filterAddedDate => 'Added date';
+
+  @override
+  String get filterLast7Days => 'Last 7 days';
+
+  @override
+  String get filterLast30Days => 'Last 30 days';
+
+  @override
+  String get filterLast90Days => 'Last 90 days';
+
+  @override
+  String searchShowMore(int count) {
+    return 'Show more ($count left)';
+  }
+
+  @override
+  String get compareRowRoadWidth => 'Road width';
+
+  @override
+  String get compareRowWater => 'Water';
+
+  @override
+  String get compareRowElectricity => 'Electricity';
+
+  @override
+  String get compareRowBankLoan => 'Bank loan';
+
+  @override
+  String get compareDifferencesOnly => 'Differences only';
+
+  @override
+  String get pdfFieldGuidelineValue => 'Guideline value';
+
+  @override
+  String get pdfFieldMarketValue => 'Market value';
+
+  @override
+  String get pdfFieldBankLoan => 'Bank loan';
+
+  @override
+  String get pdfFieldVideoThumb => 'Video thumbnail';
+
+  @override
+  String get pdfFieldMapLink => 'Google Maps link';
+
+  @override
+  String get pdfShareFilesList => 'Files to share';
+
+  @override
+  String get pdfShareAttachVideos => 'Also attach property video files';
+
+  @override
+  String get pdfShareSuccess => 'Share sheet completed';
+
+  @override
+  String get pdfVideoSeparateNote =>
+      'Video preview — share video file separately';
 }

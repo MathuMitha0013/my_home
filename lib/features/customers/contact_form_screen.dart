@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/area_converter.dart';
 import '../../core/utils/money_formatter.dart';
 import '../../core/widgets/widgets.dart';
 import '../../domain/entities/contact.dart';
@@ -36,10 +37,16 @@ class _ContactFormScreenState extends ConsumerState<ContactFormScreen> {
   final _nameCtrl = TextEditingController();
   final _phoneCtrl = TextEditingController();
   final _altPhoneCtrl = TextEditingController();
+  final _whatsappCtrl = TextEditingController();
+  final _emailCtrl = TextEditingController();
   final _placeCtrl = TextEditingController();
+  final _addressCtrl = TextEditingController();
   final _minBudgetCtrl = TextEditingController();
   final _maxBudgetCtrl = TextEditingController();
+  final _minAreaCtrl = TextEditingController();
+  final _maxAreaCtrl = TextEditingController();
   final _villagesCtrl = TextEditingController();
+  final _extraReqCtrl = TextEditingController();
   final _notesCtrl = TextEditingController();
 
   final Map<String, String> _errors = <String, String>{};
@@ -53,6 +60,9 @@ class _ContactFormScreenState extends ConsumerState<ContactFormScreen> {
   String? _district;
   CustomerLookFor _lookFor = CustomerLookFor.buy;
   PropertyCategoryType? _category;
+  AreaUnit _areaUnit = AreaUnit.sqft;
+  PropertyFacing? _preferredFacing;
+  bool _bankLoanRequired = false;
   CustomerEntity? _existingCustomer;
   OwnerEntity? _existingOwner;
 
@@ -82,10 +92,16 @@ class _ContactFormScreenState extends ConsumerState<ContactFormScreen> {
     _nameCtrl.dispose();
     _phoneCtrl.dispose();
     _altPhoneCtrl.dispose();
+    _whatsappCtrl.dispose();
+    _emailCtrl.dispose();
     _placeCtrl.dispose();
+    _addressCtrl.dispose();
     _minBudgetCtrl.dispose();
     _maxBudgetCtrl.dispose();
+    _minAreaCtrl.dispose();
+    _maxAreaCtrl.dispose();
     _villagesCtrl.dispose();
+    _extraReqCtrl.dispose();
     _notesCtrl.dispose();
     super.dispose();
   }
@@ -99,7 +115,9 @@ class _ContactFormScreenState extends ConsumerState<ContactFormScreen> {
           _existingOwner = existing;
           _nameCtrl.text = existing.name;
           _phoneCtrl.text = existing.phone;
+          _whatsappCtrl.text = existing.whatsapp;
           _altPhoneCtrl.text = existing.alternatePhone;
+          _addressCtrl.text = existing.address;
           _placeCtrl.text = existing.villageOrArea;
           _district = existing.district;
           _notesCtrl.text = existing.notes;
@@ -111,6 +129,7 @@ class _ContactFormScreenState extends ConsumerState<ContactFormScreen> {
           _existingCustomer = existing;
           _nameCtrl.text = existing.name;
           _phoneCtrl.text = existing.phone;
+          _emailCtrl.text = existing.email;
           _placeCtrl.text = existing.place;
           _district = existing.district;
           _lookFor = existing.lookFor;
@@ -121,6 +140,17 @@ class _ContactFormScreenState extends ConsumerState<ContactFormScreen> {
           if (existing.maxBudgetPaise > 0) {
             _maxBudgetCtrl.text = (existing.maxBudgetPaise ~/ 100).toString();
           }
+          if (existing.minAreaSqFtX100 > 0) {
+            _minAreaCtrl.text =
+                (existing.minAreaSqFtX100 / 100.0).round().toString();
+          }
+          if (existing.maxAreaSqFtX100 > 0) {
+            _maxAreaCtrl.text =
+                (existing.maxAreaSqFtX100 / 100.0).round().toString();
+          }
+          _preferredFacing = existing.preferredFacing;
+          _bankLoanRequired = existing.bankLoanRequired;
+          _extraReqCtrl.text = existing.additionalRequirements;
           _villagesCtrl.text = existing.preferredVillages.join(', ');
           _notesCtrl.text = existing.notes;
         }
@@ -184,6 +214,8 @@ class _ContactFormScreenState extends ConsumerState<ContactFormScreen> {
     final name = _nameCtrl.text.trim();
     final phone = _phoneCtrl.text.trim();
     final altPhone = _altPhoneCtrl.text.trim();
+    final whatsapp = _whatsappCtrl.text.trim();
+    final email = _emailCtrl.text.trim();
     final place = _placeCtrl.text.trim();
 
     if (name.isEmpty) {
@@ -203,6 +235,9 @@ class _ContactFormScreenState extends ConsumerState<ContactFormScreen> {
       if (altPhone.isNotEmpty && !RegExp(r'^\d{10}$').hasMatch(altPhone)) {
         errs['alt'] = l10n.formErrPhoneDigits;
       }
+      if (whatsapp.isNotEmpty && !RegExp(r'^\d{10}$').hasMatch(whatsapp)) {
+        errs['whatsapp'] = l10n.formErrPhoneDigits;
+      }
       if (place.isEmpty) {
         errs['place'] = l10n.formErrRequiredEnter(
           l10n.formFieldVillage.toLowerCase(),
@@ -214,6 +249,10 @@ class _ContactFormScreenState extends ConsumerState<ContactFormScreen> {
         );
       }
     } else {
+      if (email.isNotEmpty &&
+          !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
+        errs['email'] = l10n.formErrEmailInvalid;
+      }
       if ((_district ?? '').isEmpty) {
         errs['district'] = l10n.formErrRequiredSelect(
           l10n.formFieldDistrict.toLowerCase(),
@@ -263,7 +302,9 @@ class _ContactFormScreenState extends ConsumerState<ContactFormScreen> {
         id: base?.id ?? '',
         name: name,
         phone: phone,
+        whatsapp: whatsapp,
         alternatePhone: altPhone,
+        address: _addressCtrl.text.trim(),
         villageOrArea: place,
         district: _district ?? '',
         linkedPropertyCodes: base?.linkedPropertyCodes ?? const <String>[],
@@ -278,6 +319,14 @@ class _ContactFormScreenState extends ConsumerState<ContactFormScreen> {
           MoneyFormatter.parseRupeesToPaise(_minBudgetCtrl.text.trim()) ?? 0;
       final maxPaise =
           MoneyFormatter.parseRupeesToPaise(_maxBudgetCtrl.text.trim()) ?? 0;
+      final minAreaVal = double.tryParse(_minAreaCtrl.text.trim()) ?? 0;
+      final maxAreaVal = double.tryParse(_maxAreaCtrl.text.trim()) ?? 0;
+      final minAreaSqFtX100 = minAreaVal > 0
+          ? AreaConverter.toCanonicalSqFtX100(minAreaVal, _areaUnit)
+          : (base?.minAreaSqFtX100 ?? 0);
+      final maxAreaSqFtX100 = maxAreaVal > 0
+          ? AreaConverter.toCanonicalSqFtX100(maxAreaVal, _areaUnit)
+          : (base?.maxAreaSqFtX100 ?? 0);
       final villages = _villagesCtrl.text
           .split(',')
           .map((s) => s.trim())
@@ -288,6 +337,7 @@ class _ContactFormScreenState extends ConsumerState<ContactFormScreen> {
         id: base?.id ?? '',
         name: name,
         phone: phone,
+        email: email,
         place: place.isEmpty ? (_district ?? '') : place,
         district: _district ?? '',
         lookFor: _lookFor,
@@ -295,8 +345,11 @@ class _ContactFormScreenState extends ConsumerState<ContactFormScreen> {
         minBudgetPaise: minPaise,
         maxBudgetPaise: maxPaise,
         preferredVillages: villages,
-        minAreaSqFtX100: base?.minAreaSqFtX100 ?? 0,
-        maxAreaSqFtX100: base?.maxAreaSqFtX100 ?? 0,
+        minAreaSqFtX100: minAreaSqFtX100,
+        maxAreaSqFtX100: maxAreaSqFtX100,
+        preferredFacing: _preferredFacing,
+        bankLoanRequired: _bankLoanRequired,
+        additionalRequirements: _extraReqCtrl.text.trim(),
         lastContactLabel: base?.lastContactLabel ??
             DateFormat('dd MMM yyyy').format(now.toLocal()),
         notes: _notesCtrl.text.trim(),
@@ -387,8 +440,8 @@ class _ContactFormScreenState extends ConsumerState<ContactFormScreen> {
 
   Widget _buildContactSection(AppLocalizations l10n) {
     final keys = widget.isOwner
-        ? const <String>['name', 'phone', 'alt']
-        : const <String>['name', 'phone', 'district'];
+        ? const <String>['name', 'phone', 'alt', 'whatsapp']
+        : const <String>['name', 'phone', 'district', 'email'];
 
     return AppCollapsibleSection(
       title: l10n.contactSecContact,
@@ -434,7 +487,7 @@ class _ContactFormScreenState extends ConsumerState<ContactFormScreen> {
             ),
           ),
           const SizedBox(height: AppSpacing.screenMargin),
-          if (widget.isOwner)
+          if (widget.isOwner) ...[
             KeyedSubtree(
               key: _keyFor('alt'),
               child: AppTextField(
@@ -451,8 +504,25 @@ class _ContactFormScreenState extends ConsumerState<ContactFormScreen> {
                   _touch();
                 },
               ),
-            )
-          else ...[
+            ),
+            const SizedBox(height: AppSpacing.screenMargin),
+            KeyedSubtree(
+              key: _keyFor('whatsapp'),
+              child: AppTextField(
+                controller: _whatsappCtrl,
+                label: l10n.ownerWhatsApp,
+                prefixIcon: AppIconType.chat,
+                errorText: _errors['whatsapp'],
+                keyboardType: TextInputType.phone,
+                maxLength: 10,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                onChanged: (_) {
+                  _errors.remove('whatsapp');
+                  _touch();
+                },
+              ),
+            ),
+          ] else ...[
             AppTextField(
               controller: _placeCtrl,
               label: l10n.customerPlace,
@@ -480,6 +550,20 @@ class _ContactFormScreenState extends ConsumerState<ContactFormScreen> {
                     _district = v;
                     _errors.remove('district');
                   });
+                  _touch();
+                },
+              ),
+            ),
+            const SizedBox(height: AppSpacing.screenMargin),
+            KeyedSubtree(
+              key: _keyFor('email'),
+              child: AppTextField(
+                controller: _emailCtrl,
+                label: l10n.customerEmail,
+                keyboardType: TextInputType.emailAddress,
+                errorText: _errors['email'],
+                onChanged: (_) {
+                  _errors.remove('email');
                   _touch();
                 },
               ),
@@ -538,6 +622,13 @@ class _ContactFormScreenState extends ConsumerState<ContactFormScreen> {
                 _touch();
               },
             ),
+          ),
+          const SizedBox(height: AppSpacing.screenMargin),
+          AppTextField(
+            controller: _addressCtrl,
+            label: l10n.ownerAddress,
+            maxLines: 2,
+            onChanged: (_) => _touch(),
           ),
         ],
       ),
@@ -639,6 +730,97 @@ class _ContactFormScreenState extends ConsumerState<ContactFormScreen> {
             controller: _villagesCtrl,
             label: l10n.customerPreferredVillages,
             helperText: l10n.contactFieldVillagesHelp,
+            onChanged: (_) => _touch(),
+          ),
+          const SizedBox(height: AppSpacing.screenMargin),
+          Row(
+            children: [
+              Expanded(
+                child: AppTextField(
+                  controller: _minAreaCtrl,
+                  label: l10n.customerRequiredMinArea,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  onChanged: (_) => _touch(),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.unit),
+              Expanded(
+                child: AppTextField(
+                  controller: _maxAreaCtrl,
+                  label: l10n.customerRequiredMaxArea,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  onChanged: (_) => _touch(),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.screenMargin),
+          AppDropdownField<AreaUnit>(
+            label: l10n.formPrimaryUnit,
+            value: _areaUnit,
+            items: AreaUnit.values
+                .map(
+                  (u) => DropdownMenuItem<AreaUnit>(
+                    value: u,
+                    child: Text(PropertyFormatters.unitLabel(l10n, u)),
+                  ),
+                )
+                .toList(),
+            onChanged: (v) {
+              if (v != null) {
+                setState(() => _areaUnit = v);
+                _touch();
+              }
+            },
+          ),
+          const SizedBox(height: AppSpacing.screenMargin),
+          AppDropdownField<PropertyFacing?>(
+            label: l10n.customerPreferredFacing,
+            value: _preferredFacing,
+            items: <DropdownMenuItem<PropertyFacing?>>[
+              const DropdownMenuItem<PropertyFacing?>(
+                value: null,
+                child: Text('—'),
+              ),
+              ...PropertyFacing.values.map(
+                (f) => DropdownMenuItem<PropertyFacing?>(
+                  value: f,
+                  child: Text(PropertyFormatters.facingLabel(l10n, f)),
+                ),
+              ),
+            ],
+            onChanged: (v) {
+              setState(() => _preferredFacing = v);
+              _touch();
+            },
+          ),
+          const SizedBox(height: AppSpacing.unit),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.customerBankLoanRequired,
+                  style: context.textStyles.body,
+                ),
+              ),
+              Switch(
+                value: _bankLoanRequired,
+                onChanged: (v) {
+                  setState(() => _bankLoanRequired = v);
+                  _touch();
+                },
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.unit),
+          AppTextField(
+            controller: _extraReqCtrl,
+            label: l10n.customerAdditionalRequirements,
+            maxLines: 2,
             onChanged: (_) => _touch(),
           ),
         ],

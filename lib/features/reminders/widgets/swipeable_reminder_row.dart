@@ -19,6 +19,7 @@ class SwipeableReminderRow extends StatefulWidget {
     required this.onToggleDone,
     required this.onSnooze,
     required this.onDelete,
+    this.onTap,
   });
 
   final ReminderEntity reminder;
@@ -27,6 +28,7 @@ class SwipeableReminderRow extends StatefulWidget {
   final VoidCallback onToggleDone;
   final VoidCallback onSnooze;
   final VoidCallback onDelete;
+  final VoidCallback? onTap;
 
   @override
   State<SwipeableReminderRow> createState() => _SwipeableReminderRowState();
@@ -161,7 +163,7 @@ class _SwipeableReminderRowState extends State<SwipeableReminderRow> {
             child: GestureDetector(
               onHorizontalDragUpdate: _handleDragUpdate,
               onHorizontalDragEnd: _handleDragEnd,
-              onTap: _offset < 0 ? _closeActions : null,
+              onTap: _offset < 0 ? _closeActions : widget.onTap,
               child: Container(
                 constraints: const BoxConstraints(
                   minHeight: AppSpacing.reminderRowMinHeight,
@@ -281,6 +283,28 @@ class _SwipeableReminderRowState extends State<SwipeableReminderRow> {
                       ],
                     ),
                   ),
+                  if (widget.onTap != null) ...[
+                    const SizedBox(width: AppSpacing.xs),
+                    Semantics(
+                      button: true,
+                      label: l10n.actionEdit,
+                      child: InkWell(
+                        onTap: () {
+                          _closeActions();
+                          widget.onTap?.call();
+                        },
+                        borderRadius: BorderRadius.circular(AppRadii.control),
+                        child: Padding(
+                          padding: const EdgeInsets.all(AppSpacing.xs),
+                          child: AppIcon(
+                            AppIconType.edit,
+                            size: AppSpacing.iconSmall,
+                            color: colors.textSecondary,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),

@@ -81,11 +81,15 @@ abstract final class AppRoutes {
 
   static String scheduleForm(
     ScheduleFormKind kind, {
+    String? itemId,
     String? propertyId,
     String? customerId,
     DateTime? date,
   }) {
     final params = <String, String>{'kind': kind.name};
+    if (itemId != null && itemId.isNotEmpty) {
+      params['id'] = itemId;
+    }
     if (propertyId != null && propertyId.isNotEmpty) {
       params['propertyId'] = propertyId;
     }

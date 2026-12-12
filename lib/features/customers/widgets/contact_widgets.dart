@@ -138,11 +138,13 @@ class ContactBottomActionBar extends StatelessWidget {
     super.key,
     required this.contactName,
     required this.phone,
+    this.whatsappPhone,
     required this.onEdit,
   });
 
   final String contactName;
   final String phone;
+  final String? whatsappPhone;
   final VoidCallback onEdit;
 
   Future<void> _launchCall(BuildContext context) async {
@@ -164,7 +166,11 @@ class ContactBottomActionBar extends StatelessWidget {
 
   Future<void> _launchWhatsApp(BuildContext context) async {
     final l10n = context.l10n;
-    final cleanPhone = phone.replaceAll(RegExp(r'\D'), '');
+    final rawTarget =
+        (whatsappPhone != null && whatsappPhone!.trim().isNotEmpty)
+            ? whatsappPhone!
+            : phone;
+    final cleanPhone = rawTarget.replaceAll(RegExp(r'\D'), '');
     if (cleanPhone.isNotEmpty) {
       final number = cleanPhone.length == 10 ? '91$cleanPhone' : cleanPhone;
       final uri = Uri.parse('https://wa.me/$number');

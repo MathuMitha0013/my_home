@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,11 +10,26 @@ import '../../core/widgets/widgets.dart';
 import 'providers/settings_providers.dart';
 
 /// Storage usage breakdown and cache clearing screen matching `#storage` in Batch 9 HTML.
-class StorageUsageScreen extends ConsumerWidget {
+class StorageUsageScreen extends ConsumerStatefulWidget {
   const StorageUsageScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<StorageUsageScreen> createState() => _StorageUsageScreenState();
+}
+
+class _StorageUsageScreenState extends ConsumerState<StorageUsageScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        unawaited(ref.read(settingsProvider.notifier).refreshStorageUsage());
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final colors = context.colors;
     final styles = context.textStyles;

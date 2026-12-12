@@ -62,3 +62,46 @@ class SaveMatchingWeightsUseCase {
   Future<void> call(MatchingWeights weights) =>
       _repository.saveMatchingWeights(weights);
 }
+
+class WatchCustomerLinksUseCase {
+  const WatchCustomerLinksUseCase(this._repository);
+  final ContactRepository _repository;
+  Stream<List<CustomerPropertyLink>> call(String customerId) =>
+      _repository.watchCustomerLinks(customerId);
+}
+
+class SaveCustomerPropertyLinkUseCase {
+  const SaveCustomerPropertyLinkUseCase(this._repository);
+  final ContactRepository _repository;
+  Future<void> call({
+    required String customerId,
+    required String propertyId,
+    required CustomerInterestStatus interest,
+  }) =>
+      _repository.saveCustomerPropertyLink(
+        customerId: customerId,
+        propertyId: propertyId,
+        interest: interest,
+      );
+}
+
+class RemoveCustomerPropertyLinkUseCase {
+  const RemoveCustomerPropertyLinkUseCase(this._repository);
+  final ContactRepository _repository;
+  Future<void> call(String customerId, String propertyId) =>
+      _repository.removeCustomerPropertyLink(customerId, propertyId);
+}
+
+class WatchCustomerMatchingWeightsUseCase {
+  const WatchCustomerMatchingWeightsUseCase(this._repository);
+  final ContactRepository _repository;
+  Stream<MatchingWeights?> call(String customerId) =>
+      _repository.watchCustomerMatchingWeights(customerId);
+}
+
+class SaveCustomerMatchingWeightsUseCase {
+  const SaveCustomerMatchingWeightsUseCase(this._repository);
+  final ContactRepository _repository;
+  Future<void> call(String customerId, MatchingWeights? weights) =>
+      _repository.saveCustomerMatchingWeights(customerId, weights);
+}

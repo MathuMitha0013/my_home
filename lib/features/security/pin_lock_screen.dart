@@ -21,9 +21,23 @@ class PinLockScreen extends ConsumerStatefulWidget {
 class _PinLockScreenState extends ConsumerState<PinLockScreen> {
   String _pin = '';
   int _triesRemaining = 3;
+  int _lockoutRound = 0;
   int _lockoutSeconds = 0;
   String? _errorText;
   Timer? _lockTimer;
+  bool _verifying = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final lock = ref.read(settingsProvider).appLock;
+      if (lock.enabled && lock.fingerprintEnabled) {
+        unawaited(_tryAutoBiometric());
+      }
+    });
+  }
 
   @override
   void dispose() {
@@ -31,9 +45,21 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen> {
     super.dispose();
   }
 
+  Future<void> _tryAutoBiometric() async {
+    final l10n = context.l10n;
+    final ok = await ref
+        .read(pinSecurityServiceProvider)
+        .authenticateBiometric(l10n.pinTitle);
+    if (!mounted || !ok) return;
+    _lockoutRound = 0;
+    context.go(AppRoutes.home);
+  }
+
   void _startLockout() {
     _lockTimer?.cancel();
-    setState(() => _lockoutSeconds = 30);
+    final duration = 30 * (1 << _lockoutRound.clamp(0, 3));
+    _lockoutRound += 1;
+    setState(() => _lockoutSeconds = duration);
     _lockTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (!mounted) {
         timer.cancel();
@@ -52,29 +78,45 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen> {
     });
   }
 
-  void _onDigit(String digit) {
-    if (_lockoutSeconds > 0 || _pin.length >= 4) return;
+  Future<void> _onDigit(String digit) async {
+    final pinLength = ref.read(settingsProvider).appLock.pinLength.clamp(4, 6);
+    if (_lockoutSeconds > 0 || _verifying || _pin.length >= pinLength) return;
     setState(() {
       _pin += digit;
       _errorText = null;
     });
-    if (_pin.length == 4) {
+    if (_pin.length == pinLength) {
       final candidate = _pin;
-      final ok =
-          ref.read(settingsProvider.notifier).verifyCurrentPinSync(candidate);
+      final lock = ref.read(settingsProvider).appLock;
+      final bool ok;
+      if (!lock.enabled || (lock.pinHash != null && lock.pinHash!.isNotEmpty)) {
+        ok = ref.read(settingsProvider.notifier).verifyCurrentPinSync(candidate);
+      } else {
+        _verifying = true;
+        ok = await ref.read(settingsProvider.notifier).verifyCurrentPin(candidate);
+        _verifying = false;
+        if (!mounted) return;
+      }
+
       if (ok) {
+        _lockoutRound = 0;
         context.go(AppRoutes.home);
       } else {
         final nextTries = _triesRemaining - 1;
-        setState(() {
-          _triesRemaining = nextTries;
-          _pin = '';
-          _errorText = nextTries > 0
-              ? context.l10n.pinIncorrect(nextTries)
-              : context.l10n.pinLockedOut(30);
-        });
         if (nextTries <= 0) {
+          final nextDuration = 30 * (1 << _lockoutRound.clamp(0, 3));
+          setState(() {
+            _triesRemaining = nextTries;
+            _pin = '';
+            _errorText = context.l10n.pinLockedOut(nextDuration);
+          });
           _startLockout();
+        } else {
+          setState(() {
+            _triesRemaining = nextTries;
+            _pin = '';
+            _errorText = context.l10n.pinIncorrect(nextTries);
+          });
         }
       }
     }
@@ -109,6 +151,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen> {
     final colors = context.colors;
     final styles = context.textStyles;
     final l10n = context.l10n;
+    final pinLength = ref.watch(settingsProvider).appLock.pinLength.clamp(4, 6);
 
     final errorMessage = _lockoutSeconds > 0
         ? l10n.pinLockedOut(_lockoutSeconds)
@@ -154,12 +197,16 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen> {
                   ),
                   const SizedBox(height: AppSpacing.screenMargin),
                   Row(
-                    children: List.generate(4, (i) {
+                    children: List.generate(pinLength, (i) {
                       final filled = i < _pin.length;
                       return Container(
                         width: AppSpacing.screenMargin,
                         height: AppSpacing.screenMargin,
-                        margin: const EdgeInsets.only(right: AppSpacing.screenMargin),
+                        margin: EdgeInsets.only(
+                          right: i < pinLength - 1
+                              ? AppSpacing.screenMargin
+                              : 0,
+                        ),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: filled ? colors.primary : Colors.transparent,

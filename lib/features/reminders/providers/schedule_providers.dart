@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../data/database/database_providers.dart';
 import '../../../data/repositories/drift_schedule_repository.dart';
@@ -103,12 +105,17 @@ class ScheduleActions {
     required String channelName,
     required String channelDescription,
   }) async {
+    if (reminder.id.isNotEmpty) {
+      await notifications.cancelReminder(reminder.notificationId);
+    }
     final saved = await repo.saveReminder(reminder);
-    final res = await notifications.scheduleReminder(
-      saved,
-      channelName: channelName,
-      channelDescription: channelDescription,
-    );
+    final res = saved.isDone
+        ? const NotificationScheduleResult(scheduled: false)
+        : await notifications.scheduleReminder(
+            saved,
+            channelName: channelName,
+            channelDescription: channelDescription,
+          );
     return (reminder: saved, notification: res);
   }
 
@@ -153,11 +160,26 @@ class ScheduleActions {
     await notifications.cancelReminder(reminder.notificationId);
   }
 
+  Future<void> deleteVisit(String id) async {
+    await repo.deleteVisit(id);
+  }
+
+  Future<void> deleteBrokerage(String id) async {
+    await repo.deleteBrokerage(id);
+  }
+
   Future<void> rescheduleAllPending({
     required String channelName,
     required String channelDescription,
+    bool enabled = true,
   }) async {
     final pending = await repo.getPendingReminders();
+    if (!enabled) {
+      for (final r in pending) {
+        await notifications.cancelReminder(r.notificationId);
+      }
+      return;
+    }
     await notifications.rescheduleAll(
       pending,
       channelName: channelName,
@@ -165,3 +187,12 @@ class ScheduleActions {
     );
   }
 }
+
+/// Whether [MyHomeApp] reschedules pending reminders on launch.
+/// Disabled under Flutter test bindings unless overridden in tests.
+final enableStartupReminderRescheduleProvider = Provider<bool>((ref) {
+  return !kIsWeb &&
+      !WidgetsBinding.instance.runtimeType
+          .toString()
+          .contains('TestWidgets');
+});

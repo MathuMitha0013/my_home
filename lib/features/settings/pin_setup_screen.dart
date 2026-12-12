@@ -16,6 +16,7 @@ class PinSetupScreen extends ConsumerStatefulWidget {
 
 class _PinSetupScreenState extends ConsumerState<PinSetupScreen> {
   int _step = 0; // 0 = Create, 1 = Confirm
+  int _pinLength = 4;
   String _firstPin = '';
   String _confirmPin = '';
   String? _errorText;
@@ -24,7 +25,7 @@ class _PinSetupScreenState extends ConsumerState<PinSetupScreen> {
   String get _activePin => _step == 0 ? _firstPin : _confirmPin;
 
   Future<void> _onDigit(String digit) async {
-    if (_saving || _activePin.length >= 4) return;
+    if (_saving || _activePin.length >= _pinLength) return;
     setState(() {
       _errorText = null;
       if (_step == 0) {
@@ -34,14 +35,14 @@ class _PinSetupScreenState extends ConsumerState<PinSetupScreen> {
       }
     });
 
-    if (_step == 0 && _firstPin.length == 4) {
+    if (_step == 0 && _firstPin.length == _pinLength) {
       await Future<void>.delayed(const Duration(milliseconds: 120));
       if (!mounted) return;
       setState(() => _step = 1);
       return;
     }
 
-    if (_step == 1 && _confirmPin.length == 4) {
+    if (_step == 1 && _confirmPin.length == _pinLength) {
       if (_confirmPin == _firstPin) {
         setState(() => _saving = true);
         await ref.read(settingsProvider.notifier).enableAppLockWithPin(_firstPin);
@@ -93,19 +94,39 @@ class _PinSetupScreenState extends ConsumerState<PinSetupScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      _step == 0 ? l10n.pinCreatePrompt : l10n.pinConfirmPrompt,
+                      _step == 0
+                          ? l10n.pinCreatePromptCount(_pinLength)
+                          : l10n.pinConfirmPrompt,
                       style: styles.body.copyWith(color: colors.textSecondary),
                     ),
+                    if (_step == 0 && _firstPin.isEmpty) ...[
+                      const SizedBox(height: AppSpacing.unit),
+                      Row(
+                        children: [
+                          AppFilterChip(
+                            label: l10n.pinLengthFour,
+                            selected: _pinLength == 4,
+                            onTap: () => setState(() => _pinLength = 4),
+                          ),
+                          const SizedBox(width: AppSpacing.unit),
+                          AppFilterChip(
+                            label: l10n.pinLengthSix,
+                            selected: _pinLength == 6,
+                            onTap: () => setState(() => _pinLength = 6),
+                          ),
+                        ],
+                      ),
+                    ],
                     const SizedBox(height: AppSpacing.screenMargin),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
-                      children: List.generate(4, (i) {
+                      children: List.generate(_pinLength, (i) {
                         final filled = i < _activePin.length;
                         return Container(
                           width: AppSpacing.pinDotSize,
                           height: AppSpacing.pinDotSize,
                           margin: EdgeInsets.only(
-                            right: i < 3 ? AppSpacing.pinDotGap : 0,
+                            right: i < _pinLength - 1 ? AppSpacing.pinDotGap : 0,
                           ),
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,

@@ -1,13 +1,18 @@
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 
 import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/widgets.dart';
+import '../../data/database/app_database.dart';
+import '../../data/database/database_providers.dart';
 import '../../data/services/backup_service.dart';
 import '../../domain/entities/settings.dart';
 import '../customers/providers/contact_providers.dart';
@@ -48,6 +53,7 @@ class _RestoreScreenState extends ConsumerState<RestoreScreen> {
 
   VerifiedBackup? _verified;
   double _restoreProgress = 0;
+  bool _cancelled = false;
 
   @override
   void dispose() {
@@ -162,30 +168,94 @@ class _RestoreScreenState extends ConsumerState<RestoreScreen> {
     if (ok != true || !mounted) return;
 
     setState(() {
+      _cancelled = false;
       _stage = _RestoreStage.restoring;
-      _restoreProgress = 0.5;
+      _restoreProgress = 0.15;
     });
 
-    // Apply settings snapshot cleanly if present
-    final rawCats = verified.payload['customCategories'];
-    if (rawCats is List) {
-      final ctrl = ref.read(settingsProvider.notifier);
-      for (final item in rawCats.whereType<Map<String, dynamic>>()) {
-        ctrl.saveCustomCategory(CustomCategoryDefinition.fromJson(item));
+    try {
+      if (verified.databaseBytes != null) {
+        final liveDb = ref.read(appDatabaseProvider);
+        final liveDbPath = await liveDb.resolveMainDatabasePath();
+        Directory? mediaRootDir;
+        if (verified.mediaFiles.isNotEmpty) {
+          try {
+            final docs = await getApplicationDocumentsDirectory();
+            mediaRootDir = Directory(p.join(docs.path, 'MY HOME', 'files'));
+          } catch (_) {}
+        }
+        await ref.read(backupServiceProvider).restoreBackupAtomically(
+              verified: verified,
+              liveDatabasePath: liveDbPath,
+              mediaRootDir: mediaRootDir,
+              closeLiveDb: liveDbPath != null ? () => liveDb.close() : null,
+              validateStagedDb: AppDatabase.verifySqliteIntegrity,
+              reopenLiveDb: () async {
+                ref.invalidate(appDatabaseProvider);
+              },
+              isCancelled: () => _cancelled,
+              onProgress: (p) {
+                if (mounted) setState(() => _restoreProgress = p);
+              },
+            );
       }
+
+      // Apply settings & custom categories snapshot cleanly if present
+      final settingsData = verified.settings ?? verified.payload;
+      final rawCats = settingsData['customCategories'];
+      if (rawCats is List) {
+        final ctrl = ref.read(settingsProvider.notifier);
+        for (final item in rawCats.whereType<Map<String, dynamic>>()) {
+          ctrl.saveCustomCategory(CustomCategoryDefinition.fromJson(item));
+        }
+      }
+      final rawNotif = settingsData['notifications'];
+      if (rawNotif is Map<String, dynamic>) {
+        ref.read(settingsProvider.notifier).updateNotifications(
+              NotificationPreferences.fromJson(rawNotif),
+            );
+      }
+      final rawBrand = settingsData['branding'];
+      if (rawBrand is Map<String, dynamic>) {
+        ref.read(settingsProvider.notifier).updateBranding(
+              PdfBrandingSettings.fromJson(rawBrand),
+            );
+      }
+
+      // Reschedule pending local notifications after restore (`MASTER_SPEC.md` §16/§18)
+      await ref.read(scheduleActionsProvider).rescheduleAllPending(
+            channelName: l10n.scheduleNotificationChannelName,
+            channelDescription: l10n.scheduleNotificationChannelDesc,
+          );
+
+      ref.invalidate(allPropertiesForScheduleProvider);
+      ref.invalidate(customersListProvider);
+
+      if (!mounted) return;
+      setState(() {
+        _restoreProgress = 1.0;
+        _stage = _RestoreStage.complete;
+      });
+    } on BackupCancelledException {
+      if (!mounted) return;
+      setState(() {
+        _stage = _RestoreStage.readyToConfirm;
+        _restoreProgress = 0;
+      });
+      showAppSnackBar(context: context, message: l10n.restoreCancelledToast);
+    } on BackupCorruptedException {
+      if (!mounted) return;
+      setState(() {
+        _failureBody = l10n.restoreRollbackFailed;
+        _stage = _RestoreStage.failed;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _failureBody = l10n.restoreRollbackFailed;
+        _stage = _RestoreStage.failed;
+      });
     }
-
-    // Reschedule pending local notifications after restore (`MASTER_SPEC.md` §16/§18)
-    await ref.read(scheduleActionsProvider).rescheduleAllPending(
-          channelName: l10n.scheduleNotificationChannelName,
-          channelDescription: l10n.scheduleNotificationChannelDesc,
-        );
-
-    if (!mounted) return;
-    setState(() {
-      _restoreProgress = 1.0;
-      _stage = _RestoreStage.complete;
-    });
   }
 
   Widget _statusChip(AppLocalizations l10n, BackupCheckStatus status) {
@@ -452,6 +522,16 @@ class _RestoreScreenState extends ConsumerState<RestoreScreen> {
                               valueColor: AlwaysStoppedAnimation<Color>(
                                 colors.primary,
                               ),
+                            ),
+                          ),
+                          const SizedBox(height: AppSpacing.unit),
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: AppButton(
+                              label: l10n.actionCancel,
+                              variant: AppButtonVariant.secondary,
+                              minHeight: AppSpacing.filterChipMinHeight,
+                              onPressed: () => setState(() => _cancelled = true),
                             ),
                           ),
                         ],

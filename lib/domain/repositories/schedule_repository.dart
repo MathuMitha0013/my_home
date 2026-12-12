@@ -25,9 +25,13 @@ abstract class ScheduleRepository {
     String comments = '',
   });
 
+  Future<void> deleteVisit(String id);
+
   Stream<List<BrokerageEntity>> watchBrokerages();
 
   Future<BrokerageEntity> saveBrokerage(BrokerageEntity record);
+
+  Future<void> deleteBrokerage(String id);
 
   Future<BrokerageEntity?> recordPartPayment({
     required String brokerageId,

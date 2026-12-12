@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/area_converter.dart';
 import '../../../core/utils/money_formatter.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../domain/entities/property.dart';
@@ -31,6 +32,35 @@ Future<PropertyFilterCriteria?> showSearchFiltersSheet(
         ? (initial.maxPricePaise! ~/ 100).toString()
         : '',
   );
+  final locCtrl = TextEditingController(text: initial.locationQuery);
+  final minAreaCtrl = TextEditingController(
+    text: initial.minAreaSqFtX100 != null && initial.minAreaSqFtX100! > 0
+        ? AreaConverter.fromCanonical(
+            initial.minAreaSqFtX100!,
+            initial.areaUnit,
+          ).round().toString()
+        : '',
+  );
+  final maxAreaCtrl = TextEditingController(
+    text: initial.maxAreaSqFtX100 != null && initial.maxAreaSqFtX100! > 0
+        ? AreaConverter.fromCanonical(
+            initial.maxAreaSqFtX100!,
+            initial.areaUnit,
+          ).round().toString()
+        : '',
+  );
+
+  int? selectedDateDays;
+  if (initial.addedFromUtc != null) {
+    final diff = DateTime.now().toUtc().difference(initial.addedFromUtc!).inDays;
+    if (diff <= 8) {
+      selectedDateDays = 7;
+    } else if (diff <= 32) {
+      selectedDateDays = 30;
+    } else {
+      selectedDateDays = 90;
+    }
+  }
 
   const categories = <PropertyCategoryType>[
     PropertyCategoryType.land,
@@ -124,6 +154,10 @@ Future<PropertyFilterCriteria?> showSearchFiltersSheet(
                         onPressed: () {
                           minCtrl.clear();
                           maxCtrl.clear();
+                          locCtrl.clear();
+                          minAreaCtrl.clear();
+                          maxAreaCtrl.clear();
+                          selectedDateDays = null;
                           setSheetState(() {
                             draft = PropertyFilterCriteria.empty;
                           });
@@ -240,6 +274,176 @@ Future<PropertyFilterCriteria?> showSearchFiltersSheet(
                   const SizedBox(height: AppSpacing.xs),
                   Text(priceSummary, style: styles.caption),
                   const SizedBox(height: AppSpacing.screenMargin),
+                  Text(l10n.compareRowLocation, style: styles.bodyStrong),
+                  const SizedBox(height: AppSpacing.unit),
+                  AppTextField(
+                    controller: locCtrl,
+                    hintText: l10n.filterLocationHint,
+                    onChanged: (v) => setSheetState(
+                      () => draft = draft.copyWith(locationQuery: v),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.screenMargin),
+                  Text(l10n.filterAreaRange, style: styles.bodyStrong),
+                  const SizedBox(height: AppSpacing.unit),
+                  Wrap(
+                    spacing: AppSpacing.xs,
+                    runSpacing: AppSpacing.xs,
+                    children: AreaUnit.values.map((u) {
+                      return AppFilterChip(
+                        label: PropertyFormatters.unitLabel(l10n, u),
+                        selected: draft.areaUnit == u,
+                        onTap: () => setSheetState(() {
+                          final minVal = double.tryParse(minAreaCtrl.text.trim());
+                          final maxVal = double.tryParse(maxAreaCtrl.text.trim());
+                          draft = draft.copyWith(
+                            areaUnit: u,
+                            minAreaSqFtX100: () => minVal != null && minVal > 0
+                                ? AreaConverter.toCanonicalSqFtX100(minVal, u)
+                                : null,
+                            maxAreaSqFtX100: () => maxVal != null && maxVal > 0
+                                ? AreaConverter.toCanonicalSqFtX100(maxVal, u)
+                                : null,
+                          );
+                        }),
+                      );
+                    }).toList(),
+                  ),
+                  const SizedBox(height: AppSpacing.unit),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: AppTextField(
+                          controller: minAreaCtrl,
+                          hintText: l10n.filterMinHint,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
+                          onChanged: (v) {
+                            final val = double.tryParse(v.trim());
+                            setSheetState(() {
+                              draft = draft.copyWith(
+                                minAreaSqFtX100: () => val != null && val > 0
+                                    ? AreaConverter.toCanonicalSqFtX100(
+                                        val,
+                                        draft.areaUnit,
+                                      )
+                                    : null,
+                              );
+                            });
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.unit),
+                      Expanded(
+                        child: AppTextField(
+                          controller: maxAreaCtrl,
+                          hintText: l10n.filterMaxHint,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
+                          onChanged: (v) {
+                            final val = double.tryParse(v.trim());
+                            setSheetState(() {
+                              draft = draft.copyWith(
+                                maxAreaSqFtX100: () => val != null && val > 0
+                                    ? AreaConverter.toCanonicalSqFtX100(
+                                        val,
+                                        draft.areaUnit,
+                                      )
+                                    : null,
+                              );
+                            });
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.screenMargin),
+                  Text(l10n.compareRowFacing, style: styles.bodyStrong),
+                  const SizedBox(height: AppSpacing.unit),
+                  Wrap(
+                    spacing: AppSpacing.unit,
+                    runSpacing: AppSpacing.unit,
+                    children: PropertyFacing.values.map((f) {
+                      final selected = draft.facings.contains(f);
+                      return AppFilterChip(
+                        label: PropertyFormatters.facingLabel(l10n, f),
+                        selected: selected,
+                        onTap: () => setSheetState(() {
+                          final next = selected
+                              ? draft.facings.where((x) => x != f).toList()
+                              : <PropertyFacing>[...draft.facings, f];
+                          draft = draft.copyWith(facings: next);
+                        }),
+                      );
+                    }).toList(),
+                  ),
+                  const SizedBox(height: AppSpacing.screenMargin),
+                  Wrap(
+                    spacing: AppSpacing.unit,
+                    runSpacing: AppSpacing.unit,
+                    children: [
+                      AppFilterChip(
+                        label: l10n.filterBankLoanOnly,
+                        selected: draft.bankLoanOnly,
+                        onTap: () => setSheetState(() {
+                          draft = draft.copyWith(
+                            bankLoanOnly: !draft.bankLoanOnly,
+                          );
+                        }),
+                      ),
+                      AppFilterChip(
+                        label: l10n.filterLegalDocsOnly,
+                        selected: draft.legalDocsAvailableOnly,
+                        onTap: () => setSheetState(() {
+                          draft = draft.copyWith(
+                            legalDocsAvailableOnly:
+                                !draft.legalDocsAvailableOnly,
+                          );
+                        }),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.screenMargin),
+                  Text(l10n.filterAddedDate, style: styles.bodyStrong),
+                  const SizedBox(height: AppSpacing.unit),
+                  Wrap(
+                    spacing: AppSpacing.unit,
+                    runSpacing: AppSpacing.unit,
+                    children: [
+                      AppFilterChip(
+                        label: l10n.filterAny,
+                        selected: selectedDateDays == null,
+                        onTap: () => setSheetState(() {
+                          selectedDateDays = null;
+                          draft = draft.copyWith(
+                            addedFromUtc: () => null,
+                            addedToUtc: () => null,
+                          );
+                        }),
+                      ),
+                      for (final days in const <int>[7, 30, 90])
+                        AppFilterChip(
+                          label: switch (days) {
+                            7 => l10n.filterLast7Days,
+                            30 => l10n.filterLast30Days,
+                            _ => l10n.filterLast90Days,
+                          },
+                          selected: selectedDateDays == days,
+                          onTap: () => setSheetState(() {
+                            selectedDateDays = days;
+                            final now = DateTime.now().toUtc();
+                            draft = draft.copyWith(
+                              addedFromUtc: () =>
+                                  now.subtract(Duration(days: days)),
+                              addedToUtc: () => null,
+                            );
+                          }),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.screenMargin),
                   AppButton(
                     label: l10n.filterShowResults(matchCount),
                     expanded: true,
@@ -255,6 +459,9 @@ Future<PropertyFilterCriteria?> showSearchFiltersSheet(
   ).whenComplete(() {
     minCtrl.dispose();
     maxCtrl.dispose();
+    locCtrl.dispose();
+    minAreaCtrl.dispose();
+    maxAreaCtrl.dispose();
   });
 }
 

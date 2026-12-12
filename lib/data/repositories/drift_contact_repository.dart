@@ -75,4 +75,56 @@ class DriftContactRepository implements ContactRepository {
       throw AppDatabaseException('Could not save matching weights.', cause: e);
     }
   }
+
+  @override
+  Stream<List<CustomerPropertyLink>> watchCustomerLinks(String customerId) =>
+      _dao.watchCustomerLinks(customerId);
+
+  @override
+  Future<void> saveCustomerPropertyLink({
+    required String customerId,
+    required String propertyId,
+    required CustomerInterestStatus interest,
+  }) async {
+    try {
+      await _dao.saveCustomerPropertyLink(
+        customerId: customerId,
+        propertyId: propertyId,
+        interest: interest,
+      );
+    } catch (e, st) {
+      AppLogger.error('ContactRepo', 'saveCustomerPropertyLink failed', error: e, stackTrace: st);
+      throw AppDatabaseException('Could not link property to customer.', cause: e);
+    }
+  }
+
+  @override
+  Future<void> removeCustomerPropertyLink(
+    String customerId,
+    String propertyId,
+  ) async {
+    try {
+      await _dao.removeCustomerPropertyLink(customerId, propertyId);
+    } catch (e, st) {
+      AppLogger.error('ContactRepo', 'removeCustomerPropertyLink failed', error: e, stackTrace: st);
+      throw AppDatabaseException('Could not remove property link.', cause: e);
+    }
+  }
+
+  @override
+  Stream<MatchingWeights?> watchCustomerMatchingWeights(String customerId) =>
+      _dao.watchCustomerMatchingWeights(customerId);
+
+  @override
+  Future<void> saveCustomerMatchingWeights(
+    String customerId,
+    MatchingWeights? weights,
+  ) async {
+    try {
+      await _dao.saveCustomerMatchingWeights(customerId, weights);
+    } catch (e, st) {
+      AppLogger.error('ContactRepo', 'saveCustomerMatchingWeights failed', error: e, stackTrace: st);
+      throw AppDatabaseException('Could not save customer weights.', cause: e);
+    }
+  }
 }

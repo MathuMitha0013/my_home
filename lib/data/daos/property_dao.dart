@@ -304,6 +304,8 @@ class PropertyDao {
         switch (sortOrder) {
           case PropertySortOrder.newest:
             hydrated.sort((a, b) => b.createdAtUtc.compareTo(a.createdAtUtc));
+          case PropertySortOrder.oldest:
+            hydrated.sort((a, b) => a.createdAtUtc.compareTo(b.createdAtUtc));
           case PropertySortOrder.priceLowToHigh:
             hydrated.sort(
               (a, b) => a.askingPricePaise.compareTo(b.askingPricePaise),
@@ -316,6 +318,10 @@ class PropertyDao {
             hydrated.sort(
               (a, b) =>
                   b.effectiveAreaSqFtX100.compareTo(a.effectiveAreaSqFtX100),
+            );
+          case PropertySortOrder.nameAscending:
+            hydrated.sort(
+              (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
             );
         }
       }
@@ -779,9 +785,7 @@ class PropertyDao {
       final agentSetting = await (db.select(db.appSettings)
             ..where((s) => s.settingKey.equals('agent_name')))
           .getSingleOrNull();
-      final agentName = agentSetting?.settingValue.trim().isNotEmpty == true
-          ? agentSetting!.settingValue
-          : 'Karthik';
+      final agentName = agentSetting?.settingValue.trim() ?? '';
 
       return DashboardSummary(
         agentName: agentName,

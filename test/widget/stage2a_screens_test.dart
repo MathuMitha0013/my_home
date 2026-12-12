@@ -22,7 +22,10 @@ late AppDatabase _testDb;
 
 Widget _wrapScreen(Widget child) {
   return ProviderScope(
-    overrides: [appDatabaseProvider.overrideWithValue(_testDb)],
+    overrides: [
+      appDatabaseProvider.overrideWithValue(_testDb),
+      homeClockProvider.overrideWithValue(() => DateTime(2026, 3, 14, 9, 0)),
+    ],
     child: MaterialApp(
       scrollBehavior: const AppScrollBehavior(),
       theme: AppTheme.light,

@@ -56,6 +56,38 @@ class SearchFiltersNotifier extends Notifier<PropertyFilterCriteria> {
     );
   }
 
+  void clearArea() {
+    state = state.copyWith(
+      minAreaSqFtX100: () => null,
+      maxAreaSqFtX100: () => null,
+    );
+  }
+
+  void removeFacing(PropertyFacing facing) {
+    state = state.copyWith(
+      facings: state.facings.where((f) => f != facing).toList(),
+    );
+  }
+
+  void clearLocationQuery() {
+    state = state.copyWith(locationQuery: '');
+  }
+
+  void clearBankLoanOnly() {
+    state = state.copyWith(bankLoanOnly: false);
+  }
+
+  void clearLegalDocsOnly() {
+    state = state.copyWith(legalDocsAvailableOnly: false);
+  }
+
+  void clearDateRange() {
+    state = state.copyWith(
+      addedFromUtc: () => null,
+      addedToUtc: () => null,
+    );
+  }
+
   void resetAll() => state = PropertyFilterCriteria.empty;
 }
 
@@ -156,13 +188,24 @@ final compareSelectionProvider =
   CompareSelectionNotifier.new,
 );
 
-/// Filtered & sorted search results computed from active properties.
+/// Queries SQLite `property_search_fts` for BM25-ranked property IDs.
+final searchFtsIdsProvider =
+    FutureProvider.family<Set<String>?, String>((ref, query) async {
+  final trimmed = query.trim();
+  if (trimmed.isEmpty) return null;
+  final dao = ref.read(searchAndSettingsDaoProvider);
+  final ids = await dao.searchPropertyIdsFts(trimmed, limit: 1000);
+  return ids.toSet();
+});
+
+/// Filtered & sorted search results computed from SQLite FTS5 + active properties.
 final searchResultsProvider = Provider<AsyncValue<List<PropertyEntity>>>((ref) {
   final allAsync = ref.watch(propertiesListProvider);
   final query = ref.watch(searchQueryProvider);
   final filters = ref.watch(searchFiltersProvider);
   final sortOrder = ref.watch(searchSortOrderProvider);
   final service = ref.watch(propertySearchServiceProvider);
+  final ftsIds = ref.watch(searchFtsIdsProvider(query)).asData?.value;
 
   return allAsync.whenData(
     (items) => service.search(
@@ -170,6 +213,7 @@ final searchResultsProvider = Provider<AsyncValue<List<PropertyEntity>>>((ref) {
       query: query,
       filters: filters,
       sortOrder: sortOrder,
+      ftsMatchedIds: ftsIds,
     ),
   );
 });

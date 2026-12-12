@@ -191,6 +191,45 @@ class _OwnerDetailScreenState extends ConsumerState<OwnerDetailScreen> {
                                 ],
                               ),
                             ],
+                            if (owner.whatsapp.trim().isNotEmpty) ...[
+                              const SizedBox(height: AppSpacing.unit),
+                              Divider(
+                                height: AppSpacing.borderWidth,
+                                color: colors.border,
+                              ),
+                              const SizedBox(height: AppSpacing.cardGap),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    l10n.ownerWhatsApp,
+                                    style: styles.body.copyWith(
+                                      color: colors.textSecondary,
+                                    ),
+                                  ),
+                                  Text(
+                                    _showPhone
+                                        ? owner.whatsapp
+                                        : PropertyFormatters.maskPhone(
+                                            owner.whatsapp,
+                                          ),
+                                    style: styles.body,
+                                  ),
+                                ],
+                              ),
+                            ],
+                            if (owner.address.trim().isNotEmpty) ...[
+                              const SizedBox(height: AppSpacing.unit),
+                              Divider(
+                                height: AppSpacing.borderWidth,
+                                color: colors.border,
+                              ),
+                              const SizedBox(height: AppSpacing.cardGap),
+                              Text(l10n.ownerAddress, style: styles.caption),
+                              const SizedBox(height: AppSpacing.xxs),
+                              Text(owner.address, style: styles.body),
+                            ],
                           ],
                         ),
                       ),
@@ -260,6 +299,8 @@ class _OwnerDetailScreenState extends ConsumerState<OwnerDetailScreen> {
                 ContactBottomActionBar(
                   contactName: owner.name,
                   phone: owner.phone,
+                  whatsappPhone:
+                      owner.whatsapp.trim().isNotEmpty ? owner.whatsapp : null,
                   onEdit: () => context.push(AppRoutes.editOwner(owner.id)),
                 ),
               ],

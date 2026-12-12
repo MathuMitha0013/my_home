@@ -9,6 +9,8 @@ import '../../core/utils/money_formatter.dart';
 import '../../core/widgets/widgets.dart';
 import '../../domain/entities/property.dart';
 import '../../domain/services/property_search_service.dart';
+import '../media/providers/media_providers.dart';
+import '../media/widgets/media_sheets.dart';
 import '../properties/utils/property_formatters.dart';
 import '../search/providers/search_providers.dart';
 
@@ -28,6 +30,7 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
 
   bool _syncingHoriz = false;
   bool _syncingVert = false;
+  bool _differencesOnly = false;
 
   @override
   void initState() {
@@ -106,6 +109,24 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
               leadingTooltip: l10n.actionBack,
               onLeadingPressed: () => context.pop(),
             ),
+            if (items.length >= 2)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.screenMargin,
+                  0,
+                  AppSpacing.screenMargin,
+                  AppSpacing.unit,
+                ),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: AppFilterChip(
+                    label: l10n.compareDifferencesOnly,
+                    selected: _differencesOnly,
+                    onTap: () =>
+                        setState(() => _differencesOnly = !_differencesOnly),
+                  ),
+                ),
+              ),
             Expanded(
               child: items.isEmpty
                   ? Padding(
@@ -169,33 +190,79 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
     final items = metrics.items;
     final canRemove = items.length > PropertySearchService.minCompareCount;
 
-    final rowDefs = <({
+    String roadSummary(PropertyEntity p) {
+      final width = p.roadWidthFt.trim();
+      final access = p.roadAccess.trim();
+      final parts = <String>[
+        if (width.isNotEmpty) '$width ${l10n.unitFtShort}',
+        if (access.isNotEmpty) access,
+      ];
+      return parts.isEmpty ? '—' : parts.join(' · ');
+    }
+
+    String loanSummary(PropertyEntity p) {
+      if (!p.bankLoanAvailable) return l10n.formNo;
+      final bank = p.bankName.trim();
+      return bank.isEmpty ? l10n.formYes : '${l10n.formYes} ($bank)';
+    }
+
+    final allRowDefs = <({
       String label,
       double height,
+      bool isPhoto,
+      String Function(int colIndex) valueKey,
       Widget Function(int colIndex) cellBuilder,
     })>[
       (
         label: l10n.compareRowPhoto,
         height: 98,
-        cellBuilder: (_) => Container(
-          height: AppSpacing.comparePhotoHeight,
-          decoration: BoxDecoration(
-            color: colors.placeholder,
-            borderRadius: BorderRadius.circular(AppRadii.chip),
-          ),
-          child: Center(
-            child: AppIcon(
-              AppIconType.photoPlaceholder,
-              size: AppSpacing.iconEmpty,
-              color: colors.placeholderLine,
-              strokeWidth: AppSpacing.placeholderStroke,
+        isPhoto: true,
+        valueKey: (i) => items[i].id,
+        cellBuilder: (i) {
+          final p = items[i];
+          final bundle =
+              ref.watch(propertyMediaBundleProvider(p.id)).asData?.value;
+          final photos = bundle?.photos ?? const [];
+          final cover = photos.isNotEmpty ? photos.first : null;
+          final thumbPath = cover != null && !cover.isMissing
+              ? (cover.thumbnailRelativePath.isNotEmpty
+                  ? cover.thumbnailRelativePath
+                  : cover.relativePath)
+              : '';
+          final placeholder = Container(
+            height: AppSpacing.comparePhotoHeight,
+            decoration: BoxDecoration(
+              color: colors.placeholder,
+              borderRadius: BorderRadius.circular(AppRadii.chip),
             ),
-          ),
-        ),
+            child: Center(
+              child: AppIcon(
+                AppIconType.photoPlaceholder,
+                size: AppSpacing.iconEmpty,
+                color: colors.placeholderLine,
+                strokeWidth: AppSpacing.placeholderStroke,
+              ),
+            ),
+          );
+          if (thumbPath.isEmpty) return placeholder;
+          return ClipRRect(
+            borderRadius: BorderRadius.circular(AppRadii.chip),
+            child: SizedBox(
+              height: AppSpacing.comparePhotoHeight,
+              width: double.infinity,
+              child: MediaLocalFileImage(
+                relativePath: thumbPath,
+                fallback: placeholder,
+              ),
+            ),
+          );
+        },
       ),
       (
         label: l10n.compareRowAskingPrice,
         height: 98,
+        isPhoto: false,
+        valueKey: (i) => items[i].askingPricePaise.toString(),
         cellBuilder: (i) {
           final p = items[i];
           final isBest = p.askingPricePaise == metrics.minPricePaise;
@@ -210,6 +277,8 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
       (
         label: l10n.compareRowPricePerSqft,
         height: 98,
+        isPhoto: false,
+        valueKey: (i) => metrics.pricePerSqFtPaise[i].toString(),
         cellBuilder: (i) {
           final ps = metrics.pricePerSqFtPaise[i];
           final isBest = ps == metrics.minPricePerSqFtPaise;
@@ -224,6 +293,8 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
       (
         label: l10n.compareRowArea,
         height: 98,
+        isPhoto: false,
+        valueKey: (i) => items[i].effectiveAreaSqFtX100.toString(),
         cellBuilder: (i) {
           final p = items[i];
           final isBest = p.effectiveAreaSqFtX100 == metrics.maxAreaSqFtX100;
@@ -238,6 +309,8 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
       (
         label: l10n.compareRowCategory,
         height: 74,
+        isPhoto: false,
+        valueKey: (i) => PropertyFormatters.categoryLabel(l10n, items[i].category),
         cellBuilder: (i) => Text(
           PropertyFormatters.categoryLabel(l10n, items[i].category),
           style: styles.body,
@@ -246,6 +319,8 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
       (
         label: l10n.compareRowLocation,
         height: 80,
+        isPhoto: false,
+        valueKey: (i) => items[i].locationDisplay,
         cellBuilder: (i) => Text(
           items[i].locationDisplay,
           style: styles.body,
@@ -254,6 +329,8 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
       (
         label: l10n.compareRowStatus,
         height: 58,
+        isPhoto: false,
+        valueKey: (i) => items[i].status.name,
         cellBuilder: (i) => Align(
           alignment: Alignment.centerLeft,
           child: AppStatusChip(
@@ -265,6 +342,8 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
       (
         label: l10n.compareRowVerifiedDocs,
         height: 98,
+        isPhoto: false,
+        valueKey: (i) => metrics.verifiedDocsCount[i].toString(),
         cellBuilder: (i) {
           final count = metrics.verifiedDocsCount[i];
           final isBest = count == metrics.maxVerifiedDocs && count > 0;
@@ -279,12 +358,66 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
       (
         label: l10n.compareRowFacing,
         height: 56,
+        isPhoto: false,
+        valueKey: (i) => items[i].facing.name,
         cellBuilder: (i) => Text(
           PropertyFormatters.facingLabel(l10n, items[i].facing),
           style: styles.body,
         ),
       ),
+      (
+        label: l10n.compareRowRoadWidth,
+        height: 64,
+        isPhoto: false,
+        valueKey: (i) => roadSummary(items[i]),
+        cellBuilder: (i) => Text(
+          roadSummary(items[i]),
+          style: styles.body,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
+      (
+        label: l10n.compareRowWater,
+        height: 56,
+        isPhoto: false,
+        valueKey: (i) => metrics.waterAvailable[i].toString(),
+        cellBuilder: (i) => Text(
+          metrics.waterAvailable[i] ? l10n.formYes : l10n.formNo,
+          style: styles.body,
+        ),
+      ),
+      (
+        label: l10n.compareRowElectricity,
+        height: 56,
+        isPhoto: false,
+        valueKey: (i) => metrics.electricityAvailable[i].toString(),
+        cellBuilder: (i) => Text(
+          metrics.electricityAvailable[i] ? l10n.formYes : l10n.formNo,
+          style: styles.body,
+        ),
+      ),
+      (
+        label: l10n.compareRowBankLoan,
+        height: 64,
+        isPhoto: false,
+        valueKey: (i) => loanSummary(items[i]),
+        cellBuilder: (i) => Text(
+          loanSummary(items[i]),
+          style: styles.body,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
     ];
+
+    final rowDefs = _differencesOnly
+        ? allRowDefs.where((r) {
+            if (r.isPhoto) return true;
+            final vals = List.generate(items.length, r.valueKey);
+            return PropertyComparisonMetrics.valuesDiffer(vals);
+          }).toList(growable: false)
+        : allRowDefs;
 
     const double headerHeight = 96;
 
@@ -413,6 +546,10 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
                     scrollDirection: Axis.horizontal,
                     child: Column(
                       children: rowDefs.map((row) {
+                        final rowDiffers = !row.isPhoto &&
+                            PropertyComparisonMetrics.valuesDiffer(
+                              List.generate(items.length, row.valueKey),
+                            );
                         return Row(
                           children: List.generate(items.length, (colIndex) {
                             final p = items[colIndex];
@@ -444,7 +581,10 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
                               decoration: BoxDecoration(
                                 color: isBest
                                     ? colors.successTint
-                                    : colors.surface,
+                                    : (rowDiffers
+                                        ? colors.warningTint
+                                            .withValues(alpha: 0.35)
+                                        : colors.surface),
                                 border: Border(
                                   right: BorderSide(color: colors.border),
                                   bottom: BorderSide(color: colors.border),

@@ -27,12 +27,14 @@ class ScheduleFormScreen extends ConsumerStatefulWidget {
   const ScheduleFormScreen({
     super.key,
     required this.kind,
+    this.editId,
     this.initialDate,
     this.propertyId,
     this.customerId,
   });
 
   final ScheduleFormKind kind;
+  final String? editId;
   final DateTime? initialDate;
   final String? propertyId;
   final String? customerId;
@@ -80,15 +82,20 @@ class _ScheduleFormScreenState extends ConsumerState<ScheduleFormScreen> {
   // Validation errors keyed by field
   final Map<String, String?> _errors = <String, String?>{};
   bool _didApplyInitialLinks = false;
+  bool _didHydrateEdit = false;
+  ReminderEntity? _editingReminder;
+  SiteVisitEntity? _editingVisit;
+  BrokerageEntity? _editingBrokerage;
+
+  bool get _isEditing =>
+      widget.editId != null && widget.editId!.trim().isNotEmpty;
 
   @override
   void initState() {
     super.initState();
-    if (widget.kind != ScheduleFormKind.brokerage) {
-      final base = widget.initialDate ?? DateTime.now();
-      _pickedDate = scheduleDateOnly(base);
-      _dateCtrl.text = ScheduleFormatters.formatDay(_pickedDate!);
-    }
+    final base = widget.initialDate ?? DateTime.now();
+    _pickedDate = scheduleDateOnly(base);
+    _dateCtrl.text = ScheduleFormatters.formatDay(_pickedDate!);
   }
 
   @override
@@ -137,6 +144,97 @@ class _ScheduleFormScreenState extends ConsumerState<ScheduleFormScreen> {
           break;
         }
       }
+    }
+  }
+
+  TimeOfDay? _parseHhMm(String? hhMm) {
+    if (hhMm == null || !hhMm.contains(':')) return null;
+    final parts = hhMm.split(':');
+    if (parts.length != 2) return null;
+    final h = int.tryParse(parts[0]);
+    final m = int.tryParse(parts[1]);
+    if (h == null || m == null || h < 0 || h > 23 || m < 0 || m > 59) {
+      return null;
+    }
+    return TimeOfDay(hour: h, minute: m);
+  }
+
+  String _formatRupeesInput(int paise) {
+    final rupees = paise / 100.0;
+    return rupees == rupees.roundToDouble()
+        ? rupees.toInt().toString()
+        : rupees.toStringAsFixed(2);
+  }
+
+  void _hydrateForEditIfNeeded({
+    required List<ReminderEntity> reminders,
+    required List<SiteVisitEntity> visits,
+    required List<BrokerageEntity> brokerages,
+  }) {
+    final targetId = widget.editId;
+    if (targetId == null || targetId.isEmpty || _didHydrateEdit) return;
+
+    switch (widget.kind) {
+      case ScheduleFormKind.reminder:
+        for (final r in reminders) {
+          if (r.id == targetId) {
+            _didHydrateEdit = true;
+            _editingReminder = r;
+            _titleCtrl.text = r.title;
+            _reminderType = r.type;
+            _pickedDate = scheduleDateOnly(r.dueDate);
+            _dateCtrl.text = ScheduleFormatters.formatDay(_pickedDate!);
+            _pickedTime = _parseHhMm(r.dueTime);
+            _timeCtrl.text = r.dueTime == null
+                ? ''
+                : (ScheduleFormatters.formatTime12h(r.dueTime) ?? r.dueTime!);
+            _selectedPropertyCode = r.propertyCode;
+            _repeat = r.repeat;
+            _notesCtrl.text = r.notes;
+            break;
+          }
+        }
+      case ScheduleFormKind.visit:
+        for (final v in visits) {
+          if (v.id == targetId) {
+            _didHydrateEdit = true;
+            _editingVisit = v;
+            _selectedPropertyCode = v.propertyCode;
+            _selectedCustomerName = v.customerName;
+            _pickedDate = scheduleDateOnly(v.visitDate);
+            _dateCtrl.text = ScheduleFormatters.formatDay(_pickedDate!);
+            _pickedTime = _parseHhMm(v.visitTime);
+            _timeCtrl.text =
+                ScheduleFormatters.formatTime12h(v.visitTime) ?? v.visitTime;
+            _notesCtrl.text = v.notes;
+            break;
+          }
+        }
+      case ScheduleFormKind.brokerage:
+        for (final b in brokerages) {
+          if (b.id == targetId) {
+            _didHydrateEdit = true;
+            _editingBrokerage = b;
+            _selectedPropertyCode = b.propertyCode;
+            _payer = b.payer;
+            _salePriceCtrl.text = _formatRupeesInput(b.salePricePaise);
+            _commissionType = b.commissionType;
+            if (b.commissionType == BrokerageCommissionType.percentage) {
+              _rateCtrl.text = b.percentageRate == b.percentageRate.roundToDouble()
+                  ? b.percentageRate.toInt().toString()
+                  : b.percentageRate.toString();
+            } else {
+              _rateCtrl.text = _formatRupeesInput(b.fixedAmountPaise);
+            }
+            if (b.totalReceivedPaise > 0) {
+              _receivedCtrl.text = _formatRupeesInput(b.totalReceivedPaise);
+            }
+            _pickedDate = scheduleDateOnly(b.dealDate);
+            _dateCtrl.text = ScheduleFormatters.formatDay(_pickedDate!);
+            _notesCtrl.text = b.notes;
+            break;
+          }
+        }
     }
   }
 
@@ -251,8 +349,14 @@ class _ScheduleFormScreenState extends ConsumerState<ScheduleFormScreen> {
         }
         if (_pickedDate == null) {
           nextErrors['date'] = l10n.scheduleValidationEnterDate;
-        } else if (scheduleDateOnly(_pickedDate!).isBefore(today)) {
-          nextErrors['date'] = l10n.scheduleDateBeforeTodayError(todayLabel);
+        } else {
+          final isUnchangedEditDate = _editingReminder != null &&
+              scheduleDateOnly(_pickedDate!) ==
+                  scheduleDateOnly(_editingReminder!.dueDate);
+          if (!isUnchangedEditDate &&
+              scheduleDateOnly(_pickedDate!).isBefore(today)) {
+            nextErrors['date'] = l10n.scheduleDateBeforeTodayError(todayLabel);
+          }
         }
       case ScheduleFormKind.visit:
         if (_selectedPropertyCode == null || _selectedPropertyCode!.isEmpty) {
@@ -263,8 +367,14 @@ class _ScheduleFormScreenState extends ConsumerState<ScheduleFormScreen> {
         }
         if (_pickedDate == null) {
           nextErrors['date'] = l10n.scheduleValidationEnterDate;
-        } else if (scheduleDateOnly(_pickedDate!).isBefore(today)) {
-          nextErrors['date'] = l10n.scheduleDateBeforeTodayError(todayLabel);
+        } else {
+          final isUnchangedEditDate = _editingVisit != null &&
+              scheduleDateOnly(_pickedDate!) ==
+                  scheduleDateOnly(_editingVisit!.visitDate);
+          if (!isUnchangedEditDate &&
+              scheduleDateOnly(_pickedDate!).isBefore(today)) {
+            nextErrors['date'] = l10n.scheduleDateBeforeTodayError(todayLabel);
+          }
         }
         if (_pickedTime == null) {
           nextErrors['time'] = l10n.scheduleValidationEnterTime;
@@ -283,8 +393,10 @@ class _ScheduleFormScreenState extends ConsumerState<ScheduleFormScreen> {
         if (rateVal == null || rateVal <= 0) {
           nextErrors['rate'] = l10n.scheduleValidationEnterAboveZero;
         }
+        final hasExistingInstallments =
+            _editingBrokerage?.partPayments.isNotEmpty ?? false;
         final recRaw = _receivedCtrl.text.replaceAll(',', '').trim();
-        if (recRaw.isNotEmpty) {
+        if (!hasExistingInstallments && recRaw.isNotEmpty) {
           final recRupees = double.tryParse(recRaw);
           final expectedPaise = _computedBrokeragePaise();
           if (recRupees == null ||
@@ -327,9 +439,10 @@ class _ScheduleFormScreenState extends ConsumerState<ScheduleFormScreen> {
     try {
       switch (widget.kind) {
         case ScheduleFormKind.reminder:
+          final existing = _editingReminder;
           final result = await actions.saveReminder(
             ReminderEntity(
-              id: '',
+              id: existing?.id ?? '',
               title: _titleCtrl.text.trim(),
               type: _reminderType,
               dueDate: _pickedDate!,
@@ -338,7 +451,8 @@ class _ScheduleFormScreenState extends ConsumerState<ScheduleFormScreen> {
               propertyId: matchedPropertyId,
               repeat: _repeat,
               notes: _notesCtrl.text.trim(),
-              createdAtUtc: DateTime.now().toUtc(),
+              isDone: existing?.isDone ?? false,
+              createdAtUtc: existing?.createdAtUtc ?? DateTime.now().toUtc(),
             ),
             channelName: l10n.scheduleNotificationChannelName,
             channelDescription: l10n.scheduleNotificationChannelDesc,
@@ -346,7 +460,11 @@ class _ScheduleFormScreenState extends ConsumerState<ScheduleFormScreen> {
           if (!mounted) return;
           final msg = result.notification.usedInexactFallback
               ? l10n.scheduleNotificationInexactNotice
-              : l10n.scheduleReminderAddedToast;
+              : result.notification.notificationsDenied
+                  ? l10n.scheduleNotificationDeniedNotice
+                  : (existing != null
+                      ? l10n.scheduleReminderUpdatedToast
+                      : l10n.scheduleReminderAddedToast);
           Navigator.of(context).pop(
             ScheduleFormResult(tabIndex: 0, selectedDate: result.reminder.dueDate),
           );
@@ -359,26 +477,33 @@ class _ScheduleFormScreenState extends ConsumerState<ScheduleFormScreen> {
               break;
             }
           }
+          final existing = _editingVisit;
           await repo.saveVisit(
             SiteVisitEntity(
-              id: '',
+              id: existing?.id ?? '',
               customerName: _selectedCustomerName!,
-              customerId: matchedCustomerId,
+              customerId: matchedCustomerId ?? existing?.customerId,
               propertyCode: _selectedPropertyCode!,
-              propertyId: matchedPropertyId,
+              propertyId: matchedPropertyId ?? existing?.propertyId,
               visitDate: _pickedDate!,
               visitTime: _hhMmTime!,
+              rating: existing?.rating ?? 0,
+              outcome: existing?.outcome,
+              comments: existing?.comments ?? '',
               notes: _notesCtrl.text.trim(),
-              createdAtUtc: DateTime.now().toUtc(),
+              createdAtUtc: existing?.createdAtUtc ?? DateTime.now().toUtc(),
             ),
           );
           if (!mounted) return;
           Navigator.of(context).pop(const ScheduleFormResult(tabIndex: 1));
           showAppSnackBar(
             context: context,
-            message: l10n.scheduleVisitScheduledToast,
+            message: existing != null
+                ? l10n.scheduleVisitUpdatedToast
+                : l10n.scheduleVisitScheduledToast,
           );
         case ScheduleFormKind.brokerage:
+          final existing = _editingBrokerage;
           final priceRupees =
               double.parse(_salePriceCtrl.text.replaceAll(',', '').trim());
           final rateVal =
@@ -388,9 +513,9 @@ class _ScheduleFormScreenState extends ConsumerState<ScheduleFormScreen> {
               recRaw.isEmpty ? 0.0 : double.tryParse(recRaw) ?? 0.0;
           await repo.saveBrokerage(
             BrokerageEntity(
-              id: '',
+              id: existing?.id ?? '',
               propertyCode: _selectedPropertyCode!,
-              propertyId: matchedPropertyId,
+              propertyId: matchedPropertyId ?? existing?.propertyId,
               payer: _payer,
               salePricePaise: (priceRupees * 100).round(),
               commissionType: _commissionType,
@@ -400,16 +525,24 @@ class _ScheduleFormScreenState extends ConsumerState<ScheduleFormScreen> {
               fixedAmountPaise: _commissionType == BrokerageCommissionType.fixed
                   ? (rateVal * 100).round()
                   : 0,
-              initialReceivedPaise: (recRupees * 100).round(),
-              dealDate: today,
-              createdAtUtc: DateTime.now().toUtc(),
+              initialReceivedPaise: existing != null &&
+                      existing.partPayments.isNotEmpty
+                  ? existing.initialReceivedPaise
+                  : (recRupees * 100).round(),
+              partPayments: existing?.partPayments ??
+                  const <BrokeragePartPayment>[],
+              dealDate: _pickedDate ?? existing?.dealDate ?? today,
+              notes: _notesCtrl.text.trim(),
+              createdAtUtc: existing?.createdAtUtc ?? DateTime.now().toUtc(),
             ),
           );
           if (!mounted) return;
           Navigator.of(context).pop(const ScheduleFormResult(tabIndex: 2));
           showAppSnackBar(
             context: context,
-            message: l10n.scheduleBrokerageSavedToast,
+            message: existing != null
+                ? l10n.scheduleBrokerageUpdatedToast
+                : l10n.scheduleBrokerageSavedToast,
           );
       }
     } finally {
@@ -432,7 +565,21 @@ class _ScheduleFormScreenState extends ConsumerState<ScheduleFormScreen> {
     final customers =
         ref.watch(customersListProvider).asData?.value ??
             const <CustomerEntity>[];
+    final reminders =
+        ref.watch(remindersListProvider).asData?.value ??
+            const <ReminderEntity>[];
+    final visits =
+        ref.watch(visitsListProvider).asData?.value ??
+            const <SiteVisitEntity>[];
+    final brokerages =
+        ref.watch(brokeragesListProvider).asData?.value ??
+            const <BrokerageEntity>[];
     _applyInitialLinksIfNeeded(properties, customers);
+    _hydrateForEditIfNeeded(
+      reminders: reminders,
+      visits: visits,
+      brokerages: brokerages,
+    );
 
     final propertyCodes = properties
         .map((p) => p.code)
@@ -457,9 +604,12 @@ class _ScheduleFormScreenState extends ConsumerState<ScheduleFormScreen> {
     }
 
     final formTitle = switch (widget.kind) {
-      ScheduleFormKind.reminder => l10n.scheduleAddReminder,
-      ScheduleFormKind.visit => l10n.scheduleScheduleVisit,
-      ScheduleFormKind.brokerage => l10n.scheduleAddBrokerage,
+      ScheduleFormKind.reminder =>
+        _isEditing ? l10n.scheduleEditReminder : l10n.scheduleAddReminder,
+      ScheduleFormKind.visit =>
+        _isEditing ? l10n.scheduleEditVisit : l10n.scheduleScheduleVisit,
+      ScheduleFormKind.brokerage =>
+        _isEditing ? l10n.scheduleEditBrokerage : l10n.scheduleAddBrokerage,
     };
 
     final saveLabel = switch (widget.kind) {
@@ -896,10 +1046,37 @@ class _ScheduleFormScreenState extends ConsumerState<ScheduleFormScreen> {
               label: l10n.scheduleFieldReceivedSoFar,
               controller: _receivedCtrl,
               prefixText: '₹',
+              enabled: !(_editingBrokerage?.partPayments.isNotEmpty ?? false),
+              helperText: (_editingBrokerage?.partPayments.isNotEmpty ?? false)
+                  ? l10n.scheduleBrokeragePaymentsEditHint(
+                      MoneyFormatter.formatPaise(
+                        _editingBrokerage!.totalReceivedPaise,
+                      ),
+                    )
+                  : null,
               keyboardType:
                   const TextInputType.numberWithOptions(decimal: true),
               errorText: _errors['rec'],
               onChanged: (_) => _markDirty('rec'),
+            ),
+            const SizedBox(height: AppSpacing.screenMargin),
+            AppTextField(
+              label: l10n.scheduleFieldDealDate,
+              controller: _dateCtrl,
+              readOnly: true,
+              suffixWidget: AppIcon(
+                AppIconType.calendar,
+                size: AppSpacing.iconSmall,
+                color: context.colors.textSecondary,
+              ),
+              onTap: _pickDate,
+            ),
+            const SizedBox(height: AppSpacing.screenMargin),
+            AppTextField(
+              label: l10n.scheduleSectionNotes,
+              controller: _notesCtrl,
+              maxLines: 2,
+              onChanged: (_) => _markDirty(),
             ),
           ],
         ),

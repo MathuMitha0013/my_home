@@ -2,19 +2,23 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:my_home/data/database/database_providers.dart';
+import 'package:my_home/features/dashboard/home_screen.dart';
 import 'package:my_home/main.dart';
 
 import 'fixtures/test_database.dart';
 
 void main() {
-  testWidgets('MyHomeApp launches Splash, advances to Welcome, PIN, and Home', (
+  testWidgets('MyHomeApp launches Splash, asks name on Welcome, skips PIN and enters Home directly', (
     WidgetTester tester,
   ) async {
-    final db = await createTestDatabase();
+    final db = await createTestDatabase(seeded: false);
     addTearDown(db.close);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [appDatabaseProvider.overrideWithValue(db)],
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          homeClockProvider.overrideWithValue(() => DateTime(2026, 3, 14, 9, 0)),
+        ],
         child: const MyHomeApp(),
       ),
     );
@@ -26,7 +30,7 @@ void main() {
       findsOneWidget,
     );
 
-    // Advance past 1600ms splash timer to Welcome
+    // Advance past 1600ms splash timer to Welcome onboarding
     await tester.pump(const Duration(milliseconds: 1700));
     await tester.pumpAndSettle();
     expect(
@@ -34,19 +38,14 @@ void main() {
       findsOneWidget,
     );
 
-    // Skip to PIN Lock
+    // Enter user name and tap Skip -> lands straight on Home Dashboard without PIN page
+    await tester.enterText(find.byType(TextField).first, 'Priya');
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
-    expect(find.text('Enter PIN'), findsOneWidget);
+    expect(find.text('Enter PIN'), findsNothing);
 
-    // Enter demo PIN 1234
-    for (final d in ['1', '2', '3', '4']) {
-      await tester.tap(find.text(d));
-    }
-    await tester.pumpAndSettle();
-
-    // Lands on Home Dashboard inside navigation shell
-    expect(find.text('Good morning, Karthik'), findsOneWidget);
+    // Lands on Home Dashboard inside navigation shell with user's name
+    expect(find.text('Good morning, Priya'), findsOneWidget);
     expect(find.text('Categories'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('Recently added'),

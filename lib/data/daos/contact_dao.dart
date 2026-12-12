@@ -5,7 +5,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../domain/entities/contact.dart';
 import '../../domain/entities/property_enums.dart';
-import '../database/app_database.dart';
+import '../database/app_database.dart' hide CustomerPropertyLink;
 
 /// Drift Data Access Object for customers, owners, and matching weights.
 class ContactDao {
@@ -41,10 +41,20 @@ class ContactDao {
           .map((e) => e.toString())
           .toList();
 
+      final facingStr = req?.preferredFacing;
+      final preferredFacing = facingStr == null || facingStr.isEmpty
+          ? null
+          : _enumByName(
+              PropertyFacing.values,
+              facingStr,
+              PropertyFacing.north,
+            );
+
       return CustomerEntity(
         id: c.id,
         name: c.name,
         phone: c.phone,
+        email: c.email,
         place: c.place,
         district: c.district,
         lookFor: _enumByName(
@@ -62,6 +72,9 @@ class ContactDao {
         preferredVillages: decodedVillages,
         minAreaSqFtX100: req?.minAreaSqFtX100 ?? 0,
         maxAreaSqFtX100: req?.maxAreaSqFtX100 ?? 0,
+        preferredFacing: preferredFacing,
+        bankLoanRequired: req?.bankLoanRequired ?? false,
+        additionalRequirements: req?.additionalRequirements ?? '',
         lastContactLabel: c.lastContactLabel,
         notes: c.notes,
         createdAtUtc: c.createdAtUtc,
@@ -112,6 +125,7 @@ class ContactDao {
               id: id,
               name: customer.name,
               phone: Value(customer.phone),
+              email: Value(customer.email),
               place: Value(customer.place),
               district: Value(customer.district),
               lookFor: Value(customer.lookFor.name),
@@ -136,6 +150,9 @@ class ContactDao {
                   Value(jsonEncode(customer.preferredVillages)),
               minAreaSqFtX100: Value(customer.minAreaSqFtX100),
               maxAreaSqFtX100: Value(customer.maxAreaSqFtX100),
+              preferredFacing: Value(customer.preferredFacing?.name),
+              bankLoanRequired: Value(customer.bankLoanRequired),
+              additionalRequirements: Value(customer.additionalRequirements),
             ),
           );
 
@@ -170,7 +187,9 @@ class ContactDao {
         id: o.id,
         name: o.name,
         phone: o.phone,
+        whatsapp: o.whatsapp,
         alternatePhone: o.alternatePhone,
+        address: o.address,
         villageOrArea: o.villageOrArea,
         district: o.district,
         linkedPropertyCodes: codesByOwner[o.id] ?? const <String>[],
@@ -221,7 +240,9 @@ class ContactDao {
               id: id,
               name: owner.name,
               phone: Value(owner.phone),
+              whatsapp: Value(owner.whatsapp),
               alternatePhone: Value(owner.alternatePhone),
+              address: Value(owner.address),
               villageOrArea: Value(owner.villageOrArea),
               district: Value(owner.district),
               notes: Value(owner.notes),
@@ -252,35 +273,159 @@ class ContactDao {
     });
   }
 
+  static String _customerWeightsKey(String customerId) =>
+      'matching_weights_customer_$customerId';
+
+  static MatchingWeights _decodeWeights(String? rawJson) {
+    if (rawJson == null || rawJson.isEmpty) return MatchingWeights.defaults;
+    try {
+      final map = jsonDecode(rawJson) as Map<String, dynamic>;
+      return MatchingWeights(
+        category: map['category'] as int? ?? 30,
+        budget: map['budget'] as int? ?? 30,
+        location: map['location'] as int? ?? 25,
+        size: map['size'] as int? ?? 15,
+        facing: map['facing'] as int? ?? 0,
+        bankLoan: map['bankLoan'] as int? ?? 0,
+        additionalRequirements: map['additionalRequirements'] as int? ?? 0,
+        mandatoryCategory: map['mandatoryCategory'] as bool? ?? true,
+        mandatoryBudgetMax: map['mandatoryBudgetMax'] as bool? ?? true,
+        mandatoryDistrict: map['mandatoryDistrict'] as bool? ?? true,
+        budgetTolerancePercent: map['budgetTolerancePercent'] as int? ?? 10,
+      );
+    } catch (_) {
+      return MatchingWeights.defaults;
+    }
+  }
+
+  static String _encodeWeights(MatchingWeights weights) => jsonEncode(<String, Object>{
+        'category': weights.category,
+        'budget': weights.budget,
+        'location': weights.location,
+        'size': weights.size,
+        'facing': weights.facing,
+        'bankLoan': weights.bankLoan,
+        'additionalRequirements': weights.additionalRequirements,
+        'mandatoryCategory': weights.mandatoryCategory,
+        'mandatoryBudgetMax': weights.mandatoryBudgetMax,
+        'mandatoryDistrict': weights.mandatoryDistrict,
+        'budgetTolerancePercent': weights.budgetTolerancePercent,
+      });
+
+  Stream<List<CustomerPropertyLink>> watchCustomerLinks(String customerId) {
+    final q = db.select(db.customerPropertyLinks)
+      ..where((l) => l.customerId.equals(customerId))
+      ..orderBy([(l) => OrderingTerm.desc(l.updatedAtUtc)]);
+    return q.watch().asyncMap((rows) async {
+      if (rows.isEmpty) return const <CustomerPropertyLink>[];
+      final propIds = rows.map((r) => r.propertyId).toSet().toList();
+      final props = await (db.select(db.properties)
+            ..where((p) => p.id.isIn(propIds)))
+          .get();
+      final prices = await (db.select(db.propertyPrices)
+            ..where((pr) => pr.propertyId.isIn(propIds)))
+          .get();
+      final propById = {for (final p in props) p.id: p};
+      final priceByProp = {for (final pr in prices) pr.propertyId: pr};
+
+      return rows
+          .map((r) {
+            final prop = propById[r.propertyId];
+            final price = priceByProp[r.propertyId];
+            return CustomerPropertyLink(
+              id: r.id,
+              customerId: r.customerId,
+              propertyId: r.propertyId,
+              propertyCode: prop?.code ?? '',
+              propertyName: prop?.name ?? '',
+              askingPricePaise: price?.askingPricePaise ?? 0,
+              interest: _enumByName(
+                CustomerInterestStatus.values,
+                r.interest,
+                CustomerInterestStatus.interested,
+              ),
+              updatedAtUtc: r.updatedAtUtc,
+            );
+          })
+          .where((l) => l.propertyCode.isNotEmpty)
+          .toList(growable: false);
+    });
+  }
+
+  Future<void> saveCustomerPropertyLink({
+    required String customerId,
+    required String propertyId,
+    required CustomerInterestStatus interest,
+  }) async {
+    final existing = await (db.select(db.customerPropertyLinks)
+          ..where(
+            (l) =>
+                l.customerId.equals(customerId) &
+                l.propertyId.equals(propertyId),
+          ))
+        .getSingleOrNull();
+    await db.into(db.customerPropertyLinks).insertOnConflictUpdate(
+          CustomerPropertyLinksCompanion.insert(
+            id: existing?.id ?? _uuid.v4(),
+            customerId: customerId,
+            propertyId: propertyId,
+            interest: Value(interest.name),
+            updatedAtUtc: DateTime.now().toUtc(),
+          ),
+        );
+  }
+
+  Future<void> removeCustomerPropertyLink(
+    String customerId,
+    String propertyId,
+  ) async {
+    await (db.delete(db.customerPropertyLinks)
+          ..where(
+            (l) =>
+                l.customerId.equals(customerId) &
+                l.propertyId.equals(propertyId),
+          ))
+        .go();
+  }
+
   Stream<MatchingWeights> watchMatchingWeights() {
     final q = db.select(db.appSettings)
       ..where((s) => s.settingKey.equals(AppDatabase.settingKeyMatchingWeights));
-    return q.watchSingleOrNull().map((row) {
-      if (row == null) return MatchingWeights.defaults;
-      try {
-        final map = jsonDecode(row.settingValue) as Map<String, dynamic>;
-        return MatchingWeights(
-          category: map['category'] as int? ?? 30,
-          budget: map['budget'] as int? ?? 30,
-          location: map['location'] as int? ?? 25,
-          size: map['size'] as int? ?? 15,
-        );
-      } catch (_) {
-        return MatchingWeights.defaults;
-      }
-    });
+    return q.watchSingleOrNull().map((row) => _decodeWeights(row?.settingValue));
   }
 
   Future<void> saveMatchingWeights(MatchingWeights weights) async {
     await db.into(db.appSettings).insertOnConflictUpdate(
           AppSettingsCompanion.insert(
             settingKey: AppDatabase.settingKeyMatchingWeights,
-            settingValue: jsonEncode(<String, int>{
-              'category': weights.category,
-              'budget': weights.budget,
-              'location': weights.location,
-              'size': weights.size,
-            }),
+            settingValue: _encodeWeights(weights),
+            updatedAtUtc: DateTime.now().toUtc(),
+          ),
+        );
+  }
+
+  Stream<MatchingWeights?> watchCustomerMatchingWeights(String customerId) {
+    final key = _customerWeightsKey(customerId);
+    final q = db.select(db.appSettings)..where((s) => s.settingKey.equals(key));
+    return q.watchSingleOrNull().map(
+          (row) => row == null ? null : _decodeWeights(row.settingValue),
+        );
+  }
+
+  Future<void> saveCustomerMatchingWeights(
+    String customerId,
+    MatchingWeights? weights,
+  ) async {
+    final key = _customerWeightsKey(customerId);
+    if (weights == null) {
+      await (db.delete(db.appSettings)..where((s) => s.settingKey.equals(key)))
+          .go();
+      return;
+    }
+    await db.into(db.appSettings).insertOnConflictUpdate(
+          AppSettingsCompanion.insert(
+            settingKey: key,
+            settingValue: _encodeWeights(weights),
             updatedAtUtc: DateTime.now().toUtc(),
           ),
         );

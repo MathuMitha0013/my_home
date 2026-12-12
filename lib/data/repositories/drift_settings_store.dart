@@ -6,16 +6,23 @@ import '../../domain/entities/property_enums.dart';
 import '../../domain/entities/settings.dart';
 import '../daos/search_and_settings_dao.dart';
 import '../services/media_storage_service.dart';
+import '../services/security_and_storage_service.dart';
 
 /// Persists [AppSettingsState] & custom categories inside SQLite (`app_settings` & `property_categories`).
 class DriftSettingsStore {
-  DriftSettingsStore(this._dao, [MediaStorageService? storageService])
-      : _storageService = storageService ?? MediaStorageService();
+  DriftSettingsStore(
+    this._dao, [
+    MediaStorageService? storageService,
+    AppStorageService? appStorageService,
+  ])  : _storageService = storageService ?? MediaStorageService(),
+        _appStorageService = appStorageService ?? AppStorageService();
 
   final SearchAndSettingsDao _dao;
   final MediaStorageService _storageService;
+  final AppStorageService _appStorageService;
 
   static const String _keyAgentName = 'agent_name';
+  static const String _keyOnboardingCompleted = 'onboarding_completed';
   static const String _keyTheme = 'theme_mode';
   static const String _keyLang = 'language_code';
   static const String _keyCurrency = 'currency_format';
@@ -23,6 +30,7 @@ class DriftSettingsStore {
   static const String _keyNotifications = 'notifications_json';
   static const String _keyBranding = 'pdf_branding_json';
   static const String _keyLockEnabled = 'app_lock_enabled';
+  static const String _keyLockPinLength = 'app_lock_pin_length';
   static const String _keyLockFingerprint = 'app_lock_fp';
   static const String _keyLockTimeout = 'app_lock_timeout';
   static const String _keyBackupLastUtc = 'backup_last_utc';
@@ -70,9 +78,11 @@ class DriftSettingsStore {
     }
 
     final disk = await _storageService.calculateDiskUsage();
+    final measuredCacheMb = await _appStorageService.measureTempCacheMb();
 
     return AppSettingsState(
-      agentName: map[_keyAgentName] ?? 'Karthik Raman',
+      agentName: map[_keyAgentName] ?? '',
+      onboardingCompleted: map[_keyOnboardingCompleted] == 'true',
       themeMode: theme,
       languageCode: map[_keyLang] ?? 'en',
       currencyFormat: currency,
@@ -82,6 +92,7 @@ class DriftSettingsStore {
       customCategories: categories,
       appLock: AppLockSettings(
         enabled: map[_keyLockEnabled] == 'true',
+        pinLength: (int.tryParse(map[_keyLockPinLength] ?? '') ?? 4).clamp(4, 6),
         fingerprintEnabled: map[_keyLockFingerprint] != 'false',
         lockAfter: lockTimeout,
       ),
@@ -90,8 +101,9 @@ class DriftSettingsStore {
         videosMb: disk.videosMb,
         documentsMb: disk.documentsMb,
         databaseMb: disk.databaseMb,
-        cacheMb: int.tryParse(map[_keyCacheMb] ?? '') ?? 38,
+        cacheMb: measuredCacheMb ?? (int.tryParse(map[_keyCacheMb] ?? '') ?? 38),
         freeDeviceGbLabel: disk.freeDeviceGbLabel,
+        largeVideoCount: disk.largeVideoCount,
       ),
       lastBackupUtc: map[_keyBackupLastUtc] != null
           ? DateTime.tryParse(map[_keyBackupLastUtc]!)
@@ -100,6 +112,12 @@ class DriftSettingsStore {
       backupIncludeMedia: map[_keyBackupIncludeMedia] != 'false',
     );
   }
+
+  Future<void> setAgentName(String name) =>
+      _dao.setSetting(_keyAgentName, name.trim());
+
+  Future<void> setOnboardingCompleted(bool completed) =>
+      _dao.setSetting(_keyOnboardingCompleted, completed.toString());
 
   Future<void> setThemeMode(ThemeMode mode) =>
       _dao.setSetting(_keyTheme, mode.name);
@@ -126,6 +144,9 @@ class DriftSettingsStore {
 
   Future<void> setAppLockEnabled(bool enabled) =>
       _dao.setSetting(_keyLockEnabled, enabled.toString());
+
+  Future<void> setPinLength(int length) =>
+      _dao.setSetting(_keyLockPinLength, length.clamp(4, 6).toString());
 
   Future<void> setFingerprintUnlock(bool enabled) =>
       _dao.setSetting(_keyLockFingerprint, enabled.toString());

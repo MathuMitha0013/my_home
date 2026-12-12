@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/l10n/l10n.dart';
 import '../../core/router/app_routes.dart';
@@ -552,15 +553,25 @@ class _PropertyDetailScreenState extends ConsumerState<PropertyDetailScreen> {
               icon: AppIconType.call,
               label: l10n.actionCall,
               primary: true,
-              onPressed: () => showAppSnackBar(
-                context: context,
-                message: l10n.callingOwnerNotice(
-                  property.ownerName.isEmpty
-                      ? l10n.detailOwner
-                      : property.ownerName,
-                ),
-                actionLabel: l10n.actionDismiss,
-              ),
+              onPressed: () async {
+                final clean = property.ownerPhone.replaceAll(RegExp(r'\D'), '');
+                if (clean.isNotEmpty) {
+                  final uri = Uri(scheme: 'tel', path: clean);
+                  try {
+                    if (await canLaunchUrl(uri) && await launchUrl(uri)) return;
+                  } catch (_) {}
+                }
+                if (!context.mounted) return;
+                showAppSnackBar(
+                  context: context,
+                  message: l10n.callingOwnerNotice(
+                    property.ownerName.isEmpty
+                        ? l10n.detailOwner
+                        : property.ownerName,
+                  ),
+                  actionLabel: l10n.actionDismiss,
+                );
+              },
             ),
           ),
           const SizedBox(width: AppSpacing.unit),
@@ -569,11 +580,28 @@ class _PropertyDetailScreenState extends ConsumerState<PropertyDetailScreen> {
             child: _CompactActionButton(
               icon: AppIconType.chat,
               label: l10n.actionWhatsApp,
-              onPressed: () => showAppSnackBar(
-                context: context,
-                message: l10n.openingWhatsAppNotice,
-                actionLabel: l10n.actionDismiss,
-              ),
+              onPressed: () async {
+                final clean = property.ownerPhone.replaceAll(RegExp(r'\D'), '');
+                if (clean.isNotEmpty) {
+                  final num = clean.length == 10 ? '91$clean' : clean;
+                  final uri = Uri.parse('https://wa.me/$num');
+                  try {
+                    if (await canLaunchUrl(uri) &&
+                        await launchUrl(
+                          uri,
+                          mode: LaunchMode.externalApplication,
+                        )) {
+                      return;
+                    }
+                  } catch (_) {}
+                }
+                if (!context.mounted) return;
+                showAppSnackBar(
+                  context: context,
+                  message: l10n.openingWhatsAppNotice,
+                  actionLabel: l10n.actionDismiss,
+                );
+              },
             ),
           ),
           const SizedBox(width: AppSpacing.unit),

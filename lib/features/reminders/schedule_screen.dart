@@ -47,15 +47,20 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
     }
   }
 
-  Future<void> _openFormForTab() async {
+  Future<void> _openFormForTab({String? editId}) async {
     final kind = switch (_tabIndex) {
       0 => ScheduleFormKind.reminder,
       1 => ScheduleFormKind.visit,
       _ => ScheduleFormKind.brokerage,
     };
+    await _openForm(kind, editId: editId);
+  }
+
+  Future<void> _openForm(ScheduleFormKind kind, {String? editId}) async {
     final result = await context.push<ScheduleFormResult>(
       AppRoutes.scheduleForm(
         kind,
+        itemId: editId,
         date: _selectedDate,
       ),
     );
@@ -133,6 +138,44 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
     showAppSnackBar(
       context: context,
       message: l10n.scheduleReminderDeletedToast,
+    );
+  }
+
+  Future<void> _deleteVisit(SiteVisitEntity visit) async {
+    final l10n = context.l10n;
+    final confirmed = await showAppConfirmDialog(
+      context: context,
+      title: l10n.scheduleDeleteVisitTitle(visit.customerName),
+      message: l10n.scheduleDeleteVisitBody,
+      cancelLabel: l10n.actionCancel,
+      confirmLabel: l10n.scheduleDeleteVisitConfirm,
+      destructive: true,
+    );
+    if (confirmed != true || !mounted) return;
+    await ref.read(scheduleActionsProvider).deleteVisit(visit.id);
+    if (!mounted) return;
+    showAppSnackBar(
+      context: context,
+      message: l10n.scheduleVisitDeletedToast,
+    );
+  }
+
+  Future<void> _deleteBrokerage(BrokerageEntity deal) async {
+    final l10n = context.l10n;
+    final confirmed = await showAppConfirmDialog(
+      context: context,
+      title: l10n.scheduleDeleteBrokerageTitle(deal.propertyCode),
+      message: l10n.scheduleDeleteBrokerageBody,
+      cancelLabel: l10n.actionCancel,
+      confirmLabel: l10n.scheduleDeleteBrokerageConfirm,
+      destructive: true,
+    );
+    if (confirmed != true || !mounted) return;
+    await ref.read(scheduleActionsProvider).deleteBrokerage(deal.id);
+    if (!mounted) return;
+    showAppSnackBar(
+      context: context,
+      message: l10n.scheduleBrokerageDeletedToast,
     );
   }
 
@@ -450,6 +493,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
             onToggleDone: () => _toggleDone(r),
             onSnooze: () => _snooze(r),
             onDelete: () => _deleteReminder(r),
+            onTap: () => _openForm(ScheduleFormKind.reminder, editId: r.id),
           ),
         ),
     ];
@@ -527,6 +571,40 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
                       label: l10n.scheduleVisitNoFeedbackChip,
                       tone: AppChipTone.neutral,
                     ),
+                  const SizedBox(width: AppSpacing.xxs),
+                  IconButton(
+                    tooltip: l10n.actionEdit,
+                    padding: EdgeInsets.zero,
+                    visualDensity: VisualDensity.compact,
+                    constraints: const BoxConstraints(
+                      minWidth: 28,
+                      minHeight: 28,
+                    ),
+                    onPressed: () => _openForm(
+                      ScheduleFormKind.visit,
+                      editId: v.id,
+                    ),
+                    icon: AppIcon(
+                      AppIconType.edit,
+                      size: AppSpacing.iconSmall,
+                      color: colors.textSecondary,
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: l10n.actionDelete,
+                    padding: EdgeInsets.zero,
+                    visualDensity: VisualDensity.compact,
+                    constraints: const BoxConstraints(
+                      minWidth: 28,
+                      minHeight: 28,
+                    ),
+                    onPressed: () => _deleteVisit(v),
+                    icon: AppIcon(
+                      AppIconType.trash,
+                      size: AppSpacing.iconSmall,
+                      color: colors.error,
+                    ),
+                  ),
                 ],
               ),
               if (v.outcome != null && v.outcome!.isNotEmpty) ...[
@@ -625,6 +703,8 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
 
     final selectedYear = ref.watch(brokerageYearFilterProvider);
     final selectedMonth = ref.watch(brokerageMonthFilterProvider);
+    final years = allDeals.map((d) => d.dealDate.year).toSet().toList()
+      ..sort((a, b) => b.compareTo(a));
     final monthKeys = allDeals
         .map((d) => (d.dealDate.year, d.dealDate.month))
         .toSet()
@@ -638,7 +718,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.all(AppSpacing.screenMargin),
       children: [
-        if (monthKeys.length > 1) ...[
+        if (monthKeys.length > 1 || years.length > 1) ...[
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
@@ -653,6 +733,22 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
                         .select(null);
                   },
                 ),
+                if (years.length > 1)
+                  for (final y in years) ...[
+                    const SizedBox(width: AppSpacing.unit),
+                    AppFilterChip(
+                      label: l10n.brokerageYearChipLabel(y),
+                      selected: selectedYear == y && selectedMonth == null,
+                      onTap: () {
+                        ref
+                            .read(brokerageYearFilterProvider.notifier)
+                            .select(y);
+                        ref
+                            .read(brokerageMonthFilterProvider.notifier)
+                            .select(null);
+                      },
+                    ),
+                  ],
                 for (final ym in monthKeys) ...[
                   const SizedBox(width: AppSpacing.unit),
                   AppFilterChip(
@@ -744,6 +840,11 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
               onRecordPayment: deal.pendingPaise > 0
                   ? () => _recordPayment(deal)
                   : null,
+              onEdit: () => _openForm(
+                ScheduleFormKind.brokerage,
+                editId: deal.id,
+              ),
+              onDelete: () => _deleteBrokerage(deal),
             ),
           ),
       ],
@@ -933,10 +1034,14 @@ class _BrokerageDealCard extends StatelessWidget {
   const _BrokerageDealCard({
     required this.deal,
     this.onRecordPayment,
+    this.onEdit,
+    this.onDelete,
   });
 
   final BrokerageEntity deal;
   final VoidCallback? onRecordPayment;
+  final VoidCallback? onEdit;
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -947,6 +1052,9 @@ class _BrokerageDealCard extends StatelessWidget {
     final rateLabel = deal.commissionType == BrokerageCommissionType.percentage
         ? '${deal.percentageRate == deal.percentageRate.roundToDouble() ? deal.percentageRate.toInt() : deal.percentageRate}%'
         : l10n.scheduleCalcFixed;
+    final latestPaymentDate = deal.partPayments.isNotEmpty
+        ? deal.partPayments.last.paidDate
+        : deal.dealDate;
 
     return AppCard(
       padding: const EdgeInsets.all(AppSpacing.cardGap),
@@ -966,10 +1074,7 @@ class _BrokerageDealCard extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpacing.xxs),
                     Text(
-                      l10n.brokerageSalePriceSummary(
-                        MoneyFormatter.formatPaise(deal.salePricePaise),
-                        rateLabel,
-                      ),
+                      '${l10n.brokerageSalePriceSummary(MoneyFormatter.formatPaise(deal.salePricePaise), rateLabel)} · ${ScheduleFormatters.formatDay(latestPaymentDate)}',
                       style: styles.caption,
                     ),
                   ],
@@ -1011,13 +1116,67 @@ class _BrokerageDealCard extends StatelessWidget {
               ),
             ],
           ),
-          if (onRecordPayment != null) ...[
+          if (deal.pendingPaise > 0) ...[
+            const SizedBox(height: AppSpacing.xxs),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  l10n.brokerageStatPending,
+                  style: styles.body.copyWith(color: colors.textSecondary),
+                ),
+                Text(
+                  MoneyFormatter.formatPaise(deal.pendingPaise),
+                  style: styles.body.copyWith(
+                    color: colors.warning,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ],
+          if (deal.notes.trim().isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(deal.notes, style: styles.caption),
+          ],
+          if (onRecordPayment != null || onEdit != null || onDelete != null) ...[
             const SizedBox(height: AppSpacing.unit),
-            AppButton(
-              label: l10n.brokerageRecordPayment,
-              variant: AppButtonVariant.secondary,
-              minHeight: AppSpacing.filterChipMinHeight,
-              onPressed: onRecordPayment,
+            Row(
+              children: [
+                if (onRecordPayment != null)
+                  Expanded(
+                    child: AppButton(
+                      label: l10n.brokerageRecordPayment,
+                      variant: AppButtonVariant.secondary,
+                      minHeight: AppSpacing.filterChipMinHeight,
+                      onPressed: onRecordPayment,
+                    ),
+                  )
+                else
+                  const Spacer(),
+                if (onEdit != null) ...[
+                  const SizedBox(width: AppSpacing.unit),
+                  IconButton(
+                    tooltip: l10n.actionEdit,
+                    onPressed: onEdit,
+                    icon: AppIcon(
+                      AppIconType.edit,
+                      size: AppSpacing.iconSmall,
+                      color: colors.textSecondary,
+                    ),
+                  ),
+                ],
+                if (onDelete != null)
+                  IconButton(
+                    tooltip: l10n.actionDelete,
+                    onPressed: onDelete,
+                    icon: AppIcon(
+                      AppIconType.trash,
+                      size: AppSpacing.iconSmall,
+                      color: colors.error,
+                    ),
+                  ),
+              ],
             ),
           ],
         ],

@@ -1088,6 +1088,18 @@ abstract class AppLocalizations {
   /// **'Get started'**
   String get welcomeGetStarted;
 
+  /// No description provided for @welcomeNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get welcomeNameLabel;
+
+  /// No description provided for @welcomeNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name (optional)'**
+  String get welcomeNameHint;
+
   /// No description provided for @welcomeSlide1Title.
   ///
   /// In en, this message translates to:
@@ -1171,6 +1183,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Good morning, {name}'**
   String homeGreeting(String name);
+
+  /// No description provided for @homeGreetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get homeGreetingMorning;
+
+  /// No description provided for @homeGreetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get homeGreetingAfternoon;
+
+  /// No description provided for @homeGreetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get homeGreetingEvening;
+
+  /// No description provided for @homeGreetingAfternoonNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, {name}'**
+  String homeGreetingAfternoonNamed(String name);
+
+  /// No description provided for @homeGreetingEveningNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening, {name}'**
+  String homeGreetingEveningNamed(String name);
 
   /// No description provided for @homeSearchHint.
   ///
@@ -4742,6 +4784,120 @@ abstract class AppLocalizations {
   /// **'Reminder saved. Exact alarms are disabled on this device, so notifications may arrive slightly later.'**
   String get scheduleNotificationInexactNotice;
 
+  /// No description provided for @scheduleNotificationDeniedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder saved. Notification permission is off, so alerts will not ring until enabled in Settings.'**
+  String get scheduleNotificationDeniedNotice;
+
+  /// No description provided for @scheduleEditReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit reminder'**
+  String get scheduleEditReminder;
+
+  /// No description provided for @scheduleEditVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit visit'**
+  String get scheduleEditVisit;
+
+  /// No description provided for @scheduleEditBrokerage.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit brokerage'**
+  String get scheduleEditBrokerage;
+
+  /// No description provided for @scheduleReminderUpdatedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder updated'**
+  String get scheduleReminderUpdatedToast;
+
+  /// No description provided for @scheduleVisitUpdatedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit updated'**
+  String get scheduleVisitUpdatedToast;
+
+  /// No description provided for @scheduleBrokerageUpdatedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Brokerage updated'**
+  String get scheduleBrokerageUpdatedToast;
+
+  /// No description provided for @scheduleDeleteVisitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete visit for {name}?'**
+  String scheduleDeleteVisitTitle(String name);
+
+  /// No description provided for @scheduleDeleteVisitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This visit record and feedback will be removed. This cannot be undone.'**
+  String get scheduleDeleteVisitBody;
+
+  /// No description provided for @scheduleDeleteVisitConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete visit'**
+  String get scheduleDeleteVisitConfirm;
+
+  /// No description provided for @scheduleVisitDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit deleted'**
+  String get scheduleVisitDeletedToast;
+
+  /// No description provided for @scheduleDeleteBrokerageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete brokerage for {code}?'**
+  String scheduleDeleteBrokerageTitle(String code);
+
+  /// No description provided for @scheduleDeleteBrokerageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This brokerage deal and its payment history will be removed. This cannot be undone.'**
+  String get scheduleDeleteBrokerageBody;
+
+  /// No description provided for @scheduleDeleteBrokerageConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete brokerage'**
+  String get scheduleDeleteBrokerageConfirm;
+
+  /// No description provided for @scheduleBrokerageDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Brokerage deleted'**
+  String get scheduleBrokerageDeletedToast;
+
+  /// No description provided for @scheduleFieldDealDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Deal date'**
+  String get scheduleFieldDealDate;
+
+  /// No description provided for @scheduleBrokeragePaymentsEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Total from installments: {amount}. Use Record payment to add more.'**
+  String scheduleBrokeragePaymentsEditHint(String amount);
+
+  /// No description provided for @brokerageYearChipLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{year} all'**
+  String brokerageYearChipLabel(int year);
+
+  /// No description provided for @homeOverdueCountBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} overdue'**
+  String homeOverdueCountBadge(int count);
+
   /// No description provided for @scheduleNotificationChannelName.
   ///
   /// In en, this message translates to:
@@ -4799,8 +4955,20 @@ abstract class AppLocalizations {
   /// No description provided for @moreAgentSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'MY HOME 1.0.0 · Offline · Data stays on this phone'**
+  /// **'MY HOME 2.0.0 · Offline · Data stays on this phone'**
   String get moreAgentSubtitle;
+
+  /// No description provided for @moreDefaultAgentName.
+  ///
+  /// In en, this message translates to:
+  /// **'MY HOME Agent'**
+  String get moreDefaultAgentName;
+
+  /// No description provided for @moreEditNameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get moreEditNameTitle;
 
   /// No description provided for @moreRemindersAndVisits.
   ///
@@ -5492,6 +5660,54 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get pinBackspaceLabel;
 
+  /// No description provided for @pinLengthFour.
+  ///
+  /// In en, this message translates to:
+  /// **'4 digits'**
+  String get pinLengthFour;
+
+  /// No description provided for @pinLengthSix.
+  ///
+  /// In en, this message translates to:
+  /// **'6 digits'**
+  String get pinLengthSix;
+
+  /// No description provided for @pinCreatePromptCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a {digits}-digit PIN.'**
+  String pinCreatePromptCount(int digits);
+
+  /// No description provided for @backupCancelledToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup cancelled'**
+  String get backupCancelledToast;
+
+  /// No description provided for @restoreCancelledToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore cancelled'**
+  String get restoreCancelledToast;
+
+  /// No description provided for @restoreDeviceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Device'**
+  String get restoreDeviceLabel;
+
+  /// No description provided for @restoreDatabaseCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Database integrity'**
+  String get restoreDatabaseCheck;
+
+  /// No description provided for @restoreRollbackFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore failed safely. Your existing data is untouched.'**
+  String get restoreRollbackFailed;
+
   /// No description provided for @storageUsingLabel.
   ///
   /// In en, this message translates to:
@@ -5927,7 +6143,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutVersionValue.
   ///
   /// In en, this message translates to:
-  /// **'1.0.0 (build 1)'**
+  /// **'2.0.0 (build 2)'**
   String get aboutVersionValue;
 
   /// No description provided for @aboutStorage.
@@ -6301,6 +6517,366 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Low storage on this phone (< 200 MB free). Free up space if saving fails.'**
   String get mediaLowStorageAddWarn;
+
+  /// No description provided for @customerEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get customerEmail;
+
+  /// No description provided for @ownerWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp number'**
+  String get ownerWhatsApp;
+
+  /// No description provided for @ownerAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get ownerAddress;
+
+  /// No description provided for @customerPreferredFacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Facing preference'**
+  String get customerPreferredFacing;
+
+  /// No description provided for @customerBankLoanRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank loan required'**
+  String get customerBankLoanRequired;
+
+  /// No description provided for @customerAdditionalRequirements.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional requirements'**
+  String get customerAdditionalRequirements;
+
+  /// No description provided for @customerRequiredMinArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Min required area'**
+  String get customerRequiredMinArea;
+
+  /// No description provided for @customerRequiredMaxArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Max required area'**
+  String get customerRequiredMaxArea;
+
+  /// No description provided for @customerVisitHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit history'**
+  String get customerVisitHistory;
+
+  /// No description provided for @customerNoVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'No visits recorded yet.'**
+  String get customerNoVisits;
+
+  /// No description provided for @customerLinkedProperties.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked properties'**
+  String get customerLinkedProperties;
+
+  /// No description provided for @customerLinkProperty.
+  ///
+  /// In en, this message translates to:
+  /// **'Link property'**
+  String get customerLinkProperty;
+
+  /// No description provided for @customerNoLinkedProperties.
+  ///
+  /// In en, this message translates to:
+  /// **'No properties linked yet.'**
+  String get customerNoLinkedProperties;
+
+  /// No description provided for @customerInterestStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest status'**
+  String get customerInterestStatus;
+
+  /// No description provided for @interestInterested.
+  ///
+  /// In en, this message translates to:
+  /// **'Interested'**
+  String get interestInterested;
+
+  /// No description provided for @interestShortlisted.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortlisted'**
+  String get interestShortlisted;
+
+  /// No description provided for @interestVisited.
+  ///
+  /// In en, this message translates to:
+  /// **'Visited'**
+  String get interestVisited;
+
+  /// No description provided for @interestRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get interestRejected;
+
+  /// No description provided for @weightsLabelFacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Facing'**
+  String get weightsLabelFacing;
+
+  /// No description provided for @weightsLabelBankLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank loan'**
+  String get weightsLabelBankLoan;
+
+  /// No description provided for @weightsLabelAdditional.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra notes'**
+  String get weightsLabelAdditional;
+
+  /// No description provided for @weightsMandatoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandatory rules (must match for Full match)'**
+  String get weightsMandatoryTitle;
+
+  /// No description provided for @weightsBudgetTolerance.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget tolerance'**
+  String get weightsBudgetTolerance;
+
+  /// No description provided for @weightsUseGlobalDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Use global default'**
+  String get weightsUseGlobalDefault;
+
+  /// No description provided for @matchHidePartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Full matches only'**
+  String get matchHidePartial;
+
+  /// No description provided for @matchReasonCategoryMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Category differs'**
+  String get matchReasonCategoryMismatch;
+
+  /// No description provided for @matchReasonBudgetMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Above budget'**
+  String get matchReasonBudgetMismatch;
+
+  /// No description provided for @matchReasonDistrictMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'District differs'**
+  String get matchReasonDistrictMismatch;
+
+  /// No description provided for @matchReasonFacingMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Facing fits'**
+  String get matchReasonFacingMatch;
+
+  /// No description provided for @matchReasonFacingMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Facing differs'**
+  String get matchReasonFacingMismatch;
+
+  /// No description provided for @matchReasonLoanMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan available'**
+  String get matchReasonLoanMatch;
+
+  /// No description provided for @matchReasonLoanMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No bank loan'**
+  String get matchReasonLoanMismatch;
+
+  /// No description provided for @matchReasonAdditionalMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Extras match'**
+  String get matchReasonAdditionalMatch;
+
+  /// No description provided for @matchReasonAdditionalMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Extras differ'**
+  String get matchReasonAdditionalMismatch;
+
+  /// No description provided for @formErrEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get formErrEmailInvalid;
+
+  /// No description provided for @sortOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest first'**
+  String get sortOldest;
+
+  /// No description provided for @sortNameAZ.
+  ///
+  /// In en, this message translates to:
+  /// **'Name: A to Z'**
+  String get sortNameAZ;
+
+  /// No description provided for @filterAreaRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Area range'**
+  String get filterAreaRange;
+
+  /// No description provided for @filterLocationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Village or city'**
+  String get filterLocationHint;
+
+  /// No description provided for @filterBankLoanOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank loan available'**
+  String get filterBankLoanOnly;
+
+  /// No description provided for @filterLegalDocsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal documents available'**
+  String get filterLegalDocsOnly;
+
+  /// No description provided for @filterAddedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Added date'**
+  String get filterAddedDate;
+
+  /// No description provided for @filterLast7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get filterLast7Days;
+
+  /// No description provided for @filterLast30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get filterLast30Days;
+
+  /// No description provided for @filterLast90Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 90 days'**
+  String get filterLast90Days;
+
+  /// No description provided for @searchShowMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more ({count} left)'**
+  String searchShowMore(int count);
+
+  /// No description provided for @compareRowRoadWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Road width'**
+  String get compareRowRoadWidth;
+
+  /// No description provided for @compareRowWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get compareRowWater;
+
+  /// No description provided for @compareRowElectricity.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity'**
+  String get compareRowElectricity;
+
+  /// No description provided for @compareRowBankLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank loan'**
+  String get compareRowBankLoan;
+
+  /// No description provided for @compareDifferencesOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Differences only'**
+  String get compareDifferencesOnly;
+
+  /// No description provided for @pdfFieldGuidelineValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Guideline value'**
+  String get pdfFieldGuidelineValue;
+
+  /// No description provided for @pdfFieldMarketValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Market value'**
+  String get pdfFieldMarketValue;
+
+  /// No description provided for @pdfFieldBankLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank loan'**
+  String get pdfFieldBankLoan;
+
+  /// No description provided for @pdfFieldVideoThumb.
+  ///
+  /// In en, this message translates to:
+  /// **'Video thumbnail'**
+  String get pdfFieldVideoThumb;
+
+  /// No description provided for @pdfFieldMapLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Maps link'**
+  String get pdfFieldMapLink;
+
+  /// No description provided for @pdfShareFilesList.
+  ///
+  /// In en, this message translates to:
+  /// **'Files to share'**
+  String get pdfShareFilesList;
+
+  /// No description provided for @pdfShareAttachVideos.
+  ///
+  /// In en, this message translates to:
+  /// **'Also attach property video files'**
+  String get pdfShareAttachVideos;
+
+  /// No description provided for @pdfShareSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Share sheet completed'**
+  String get pdfShareSuccess;
+
+  /// No description provided for @pdfVideoSeparateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Video preview — share video file separately'**
+  String get pdfVideoSeparateNote;
 }
 
 class _AppLocalizationsDelegate

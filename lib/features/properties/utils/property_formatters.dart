@@ -61,9 +61,11 @@ abstract final class PropertyFormatters {
   static String sortLabel(AppLocalizations l10n, PropertySortOrder order) {
     return switch (order) {
       PropertySortOrder.newest => l10n.sortNewest,
+      PropertySortOrder.oldest => l10n.sortOldest,
       PropertySortOrder.priceLowToHigh => l10n.sortPriceLowHigh,
       PropertySortOrder.priceHighToLow => l10n.sortPriceHighLow,
       PropertySortOrder.areaLargeToSmall => l10n.sortAreaLargeSmall,
+      PropertySortOrder.nameAscending => l10n.sortNameAZ,
     };
   }
 

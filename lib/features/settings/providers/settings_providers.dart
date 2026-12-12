@@ -74,9 +74,41 @@ class SettingsController extends Notifier<AppSettingsState> {
       state = loaded;
       ref.read(themeModeProvider.notifier).setThemeMode(loaded.themeMode);
       ref.read(localeProvider.notifier).setLocale(Locale(loaded.languageCode));
+      if (loaded.appLock.enabled) {
+        final security = ref.read(pinSecurityServiceProvider);
+        final storedHash = await security.readStoredPinHash();
+        final storedLength = await security.readStoredPinLength();
+        if (!ref.mounted) return;
+        state = state.copyWith(
+          appLock: state.appLock.copyWith(
+            pinHash: storedHash,
+            pinLength: storedHash != null ? storedLength : state.appLock.pinLength,
+          ),
+        );
+        unawaited(security.setSecureScreen(true));
+      }
     } catch (_) {
       // Keep clean default state if store closes during disposal.
     }
+  }
+
+  Future<void> setAgentName(String name) async {
+    final trimmed = name.trim();
+    state = state.copyWith(agentName: trimmed);
+    await ref.read(driftSettingsStoreProvider).setAgentName(trimmed);
+  }
+
+  Future<void> completeOnboarding({String? name}) async {
+    final trimmed = (name ?? '').trim();
+    state = state.copyWith(
+      onboardingCompleted: true,
+      agentName: trimmed.isNotEmpty ? trimmed : state.agentName,
+    );
+    final store = ref.read(driftSettingsStoreProvider);
+    if (trimmed.isNotEmpty) {
+      await store.setAgentName(trimmed);
+    }
+    await store.setOnboardingCompleted(true);
   }
 
   void setThemeMode(ThemeMode mode) {
@@ -131,39 +163,60 @@ class SettingsController extends Notifier<AppSettingsState> {
 
   Future<void> enableAppLockWithPin(String pin) async {
     final security = ref.read(pinSecurityServiceProvider);
+    final length = pin.trim().length.clamp(4, 6);
     final hash = await security.savePin(pin);
     state = state.copyWith(
       appLock: state.appLock.copyWith(
         enabled: true,
         pinHash: hash,
+        pinLength: length,
       ),
     );
-    await ref.read(driftSettingsStoreProvider).setAppLockEnabled(true);
+    final store = ref.read(driftSettingsStoreProvider);
+    await store.setAppLockEnabled(true);
+    await store.setPinLength(length);
+    unawaited(security.setSecureScreen(true));
   }
 
   Future<void> disableAppLock() async {
-    await ref.read(pinSecurityServiceProvider).clearPin();
+    final security = ref.read(pinSecurityServiceProvider);
+    await security.clearPin();
     state = state.copyWith(
       appLock: state.appLock.copyWith(
         enabled: false,
+        pinLength: 4,
         clearPinHash: true,
       ),
     );
     await ref.read(driftSettingsStoreProvider).setAppLockEnabled(false);
+    unawaited(security.setSecureScreen(false));
   }
 
   bool verifyCurrentPinSync(String candidatePin) {
+    final lock = state.appLock;
+    if (lock.enabled && (lock.pinHash == null || lock.pinHash!.isEmpty)) {
+      return false;
+    }
     return ref.read(pinSecurityServiceProvider).verifyPinSync(
           candidatePin,
-          expectedHash: state.appLock.pinHash,
+          expectedHash: lock.pinHash,
         );
   }
 
   Future<bool> verifyCurrentPin(String candidatePin) async {
-    return ref.read(pinSecurityServiceProvider).verifyPin(
-          candidatePin,
-          expectedHash: state.appLock.pinHash,
-        );
+    final lock = state.appLock;
+    final security = ref.read(pinSecurityServiceProvider);
+    if (lock.enabled) {
+      final targetHash = lock.pinHash ?? await security.readStoredPinHash();
+      if (targetHash == null || targetHash.isEmpty) {
+        return false;
+      }
+      return security.verifyPin(candidatePin, expectedHash: targetHash);
+    }
+    return security.verifyPin(
+      candidatePin,
+      expectedHash: lock.pinHash,
+    );
   }
 
   void setFingerprintUnlock(bool enabled) {
@@ -178,6 +231,14 @@ class SettingsController extends Notifier<AppSettingsState> {
       appLock: state.appLock.copyWith(lockAfter: timeout),
     );
     unawaited(ref.read(driftSettingsStoreProvider).setLockAfter(timeout));
+  }
+
+  Future<void> refreshStorageUsage() async {
+    try {
+      final loaded = await ref.read(driftSettingsStoreProvider).loadInitialState();
+      if (!ref.mounted) return;
+      state = state.copyWith(storage: loaded.storage);
+    } catch (_) {}
   }
 
   Future<int> clearCache() async {

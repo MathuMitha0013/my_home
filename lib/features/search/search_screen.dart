@@ -27,8 +27,10 @@ class SearchScreen extends ConsumerStatefulWidget {
 }
 
 class _SearchScreenState extends ConsumerState<SearchScreen> {
+  static const int _pageSize = 25;
   late final TextEditingController _queryCtrl;
   Timer? _debounce;
+  int _pageLimit = _pageSize;
 
   @override
   void initState() {
@@ -47,6 +49,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 300), () {
       if (mounted) {
+        _pageLimit = _pageSize;
         ref.read(searchQueryProvider.notifier).setQuery(value);
       }
     });
@@ -57,6 +60,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     _debounce?.cancel();
     _queryCtrl.text = value;
     _queryCtrl.selection = TextSelection.collapsed(offset: value.length);
+    _pageLimit = _pageSize;
     ref.read(searchQueryProvider.notifier).setQuery(value);
     setState(() {});
   }
@@ -110,6 +114,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       service: service,
     );
     if (updated != null && mounted) {
+      setState(() => _pageLimit = _pageSize);
       ref.read(searchFiltersProvider.notifier).setFilters(updated);
     }
   }
@@ -382,6 +387,42 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           onRemove: () =>
               ref.read(searchFiltersProvider.notifier).clearPrice(),
         ),
+      if (filters.hasLocationQuery)
+        _RemovableFilterChip(
+          label: filters.locationQuery.trim(),
+          onRemove: () =>
+              ref.read(searchFiltersProvider.notifier).clearLocationQuery(),
+        ),
+      if (filters.hasAreaFilter)
+        _RemovableFilterChip(
+          label: l10n.filterAreaRange,
+          onRemove: () =>
+              ref.read(searchFiltersProvider.notifier).clearArea(),
+        ),
+      for (final f in filters.facings)
+        _RemovableFilterChip(
+          label: PropertyFormatters.facingLabel(l10n, f),
+          onRemove: () =>
+              ref.read(searchFiltersProvider.notifier).removeFacing(f),
+        ),
+      if (filters.bankLoanOnly)
+        _RemovableFilterChip(
+          label: l10n.filterBankLoanOnly,
+          onRemove: () =>
+              ref.read(searchFiltersProvider.notifier).clearBankLoanOnly(),
+        ),
+      if (filters.legalDocsAvailableOnly)
+        _RemovableFilterChip(
+          label: l10n.filterLegalDocsOnly,
+          onRemove: () =>
+              ref.read(searchFiltersProvider.notifier).clearLegalDocsOnly(),
+        ),
+      if (filters.hasDateFilter)
+        _RemovableFilterChip(
+          label: l10n.filterAddedDate,
+          onRemove: () =>
+              ref.read(searchFiltersProvider.notifier).clearDateRange(),
+        ),
       if (filters.activeFilterCount > 1)
         AppButton(
           label: l10n.searchClearAll,
@@ -517,6 +558,11 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           );
         }
 
+        final visibleItems = items.length > _pageLimit
+            ? items.sublist(0, _pageLimit)
+            : items;
+        final hasMore = items.length > visibleItems.length;
+
         return ListView.separated(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(
@@ -525,14 +571,26 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             AppSpacing.screenMargin,
             AppSpacing.section,
           ),
-          itemCount: items.length,
+          itemCount: visibleItems.length + (hasMore ? 1 : 0),
           separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.cardGap),
-          itemBuilder: (context, i) => _SearchResultCard(
-            property: items[i],
-            selected: selectedIds.contains(items[i].id),
-            onToggleCompare: () => _toggleCompare(items[i]),
-            onTap: () => context.push(AppRoutes.propertyDetail(items[i].id)),
-          ),
+          itemBuilder: (context, i) {
+            if (i >= visibleItems.length) {
+              return AppButton(
+                label: l10n.searchShowMore(items.length - visibleItems.length),
+                variant: AppButtonVariant.secondary,
+                expanded: true,
+                onPressed: () =>
+                    setState(() => _pageLimit += _pageSize),
+              );
+            }
+            final prop = visibleItems[i];
+            return _SearchResultCard(
+              property: prop,
+              selected: selectedIds.contains(prop.id),
+              onToggleCompare: () => _toggleCompare(prop),
+              onTap: () => context.push(AppRoutes.propertyDetail(prop.id)),
+            );
+          },
         );
       },
     );

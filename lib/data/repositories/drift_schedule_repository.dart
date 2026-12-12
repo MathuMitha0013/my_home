@@ -100,6 +100,16 @@ class DriftScheduleRepository implements ScheduleRepository {
   }
 
   @override
+  Future<void> deleteVisit(String id) async {
+    try {
+      await _dao.deleteVisit(id);
+    } catch (e, st) {
+      AppLogger.error('ScheduleRepo', 'deleteVisit failed', error: e, stackTrace: st);
+      throw AppDatabaseException('Could not delete visit.', cause: e);
+    }
+  }
+
+  @override
   Stream<List<BrokerageEntity>> watchBrokerages() => _dao.watchBrokerages();
 
   @override
@@ -109,6 +119,16 @@ class DriftScheduleRepository implements ScheduleRepository {
     } catch (e, st) {
       AppLogger.error('ScheduleRepo', 'saveBrokerage failed', error: e, stackTrace: st);
       throw AppDatabaseException('Could not save brokerage record.', cause: e);
+    }
+  }
+
+  @override
+  Future<void> deleteBrokerage(String id) async {
+    try {
+      await _dao.deleteBrokerage(id);
+    } catch (e, st) {
+      AppLogger.error('ScheduleRepo', 'deleteBrokerage failed', error: e, stackTrace: st);
+      throw AppDatabaseException('Could not delete brokerage record.', cause: e);
     }
   }
 

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -166,5 +167,50 @@ class AppDatabase extends _$AppDatabase {
       ),
       mode: InsertMode.insertOrIgnore,
     );
+  }
+
+  /// Resolves the live main SQLite file path (`null` for in-memory test DBs).
+  Future<String?> resolveMainDatabasePath() async {
+    final rows = await customSelect('PRAGMA database_list').get();
+    for (final row in rows) {
+      final name = row.data['name']?.toString();
+      final filePath = row.data['file']?.toString();
+      if (name == 'main' && filePath != null && filePath.trim().isNotEmpty) {
+        return filePath;
+      }
+    }
+    return null;
+  }
+
+  /// Creates a transactionally consistent snapshot via `VACUUM INTO` (`MASTER_SPEC.md` §18).
+  Future<File?> exportVacuumSnapshot(File targetFile) async {
+    final dbPath = await resolveMainDatabasePath();
+    if (dbPath == null) return null;
+    if (await targetFile.exists()) {
+      await targetFile.delete();
+    }
+    await targetFile.parent.create(recursive: true);
+    final escaped = targetFile.path.replaceAll("'", "''");
+    await customStatement("VACUUM INTO '$escaped'");
+    return targetFile;
+  }
+
+  /// Validates a staged SQLite backup file with `PRAGMA integrity_check` before swap.
+  static Future<bool> verifySqliteIntegrity(File candidateFile) async {
+    if (!await candidateFile.exists()) return false;
+    final prevWarn = driftRuntimeOptions.dontWarnAboutMultipleDatabases;
+    driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+    final probe = AppDatabase(NativeDatabase(candidateFile));
+    try {
+      final rows = await probe.customSelect('PRAGMA integrity_check').get();
+      if (rows.isEmpty) return false;
+      final first = rows.first.data.values.first?.toString().toLowerCase();
+      return first == 'ok';
+    } catch (_) {
+      return false;
+    } finally {
+      await probe.close();
+      driftRuntimeOptions.dontWarnAboutMultipleDatabases = prevWarn;
+    }
   }
 }

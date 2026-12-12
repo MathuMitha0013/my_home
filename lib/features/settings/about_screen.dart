@@ -40,7 +40,7 @@ class AboutScreen extends StatelessWidget {
                     padding: const EdgeInsets.all(AppSpacing.screenMargin),
                     child: Row(
                       children: [
-                        const SettingsAvatar(letter: 'M'),
+                        const MyHomeAppIcon(size: 48),
                         const SizedBox(width: AppSpacing.cardGap),
                         Expanded(
                           child: Column(

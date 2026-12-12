@@ -20,9 +20,15 @@ import 'widgets/pdf_a4_preview.dart';
 import 'widgets/pdf_share_sheet.dart';
 
 final pdfGeneratorServiceProvider = Provider<PdfGeneratorService>(
-  (ref) => PdfGeneratorService(
-    mediaStorageService: ref.watch(mediaStorageServiceProvider),
-  ),
+  (ref) {
+    final isWidgetTestBinding = WidgetsBinding.instance.runtimeType
+        .toString()
+        .contains('TestWidgetsFlutterBinding');
+    return PdfGeneratorService(
+      mediaStorageService: ref.watch(mediaStorageServiceProvider),
+      useBackgroundIsolate: !isWidgetTestBinding,
+    );
+  },
 );
 
 /// 4-step PDF report wizard matching `MY HOME batch 7_ PDF wizard.html`.
@@ -108,9 +114,14 @@ class _PdfWizardScreenState extends ConsumerState<PdfWizardScreen> {
       PdfFieldKey.area => l10n.pdfFieldArea,
       PdfFieldKey.askingPrice => l10n.pdfFieldAskingPrice,
       PdfFieldKey.unitPrice => l10n.pdfFieldPricePerUnit,
+      PdfFieldKey.guidelineValue => l10n.pdfFieldGuidelineValue,
+      PdfFieldKey.marketValue => l10n.pdfFieldMarketValue,
+      PdfFieldKey.bankLoan => l10n.pdfFieldBankLoan,
       PdfFieldKey.facilities => l10n.pdfFieldFacilities,
       PdfFieldKey.documents => l10n.pdfFieldDocuments,
       PdfFieldKey.description => l10n.pdfFieldDescription,
+      PdfFieldKey.mapLink => l10n.pdfFieldMapLink,
+      PdfFieldKey.videoThumbnail => l10n.pdfFieldVideoThumb,
       PdfFieldKey.ownerContact => l10n.pdfFieldOwnerContact,
       PdfFieldKey.remarks => l10n.pdfFieldRemarks,
       PdfFieldKey.negotiationPrice => l10n.pdfFieldNegotiation,
@@ -121,6 +132,7 @@ class _PdfWizardScreenState extends ConsumerState<PdfWizardScreen> {
   Future<void> _savePdf(
     List<PropertyEntity> reportProps,
     List<PropertyMediaItem> photos,
+    List<PropertyMediaItem> videos,
     String fileName,
   ) async {
     final l10n = context.l10n;
@@ -135,8 +147,12 @@ class _PdfWizardScreenState extends ConsumerState<PdfWizardScreen> {
         config: _config,
         properties: reportProps,
         propertyPhotos: photos,
+        propertyVideos: videos,
         agentName: branding.businessName,
+        agentTagline: branding.tagline,
         agentPhone: branding.phone,
+        agentLogoPath: branding.logoPath,
+        showMyHomeMark: branding.showMyHomeMark,
       );
       await svc.saveToAppDocuments(bytes: bytes, fileName: fileName);
       if (!mounted) return;
@@ -158,6 +174,7 @@ class _PdfWizardScreenState extends ConsumerState<PdfWizardScreen> {
   Future<void> _printPdf(
     List<PropertyEntity> reportProps,
     List<PropertyMediaItem> photos,
+    List<PropertyMediaItem> videos,
     String fileName,
   ) async {
     final l10n = context.l10n;
@@ -168,8 +185,12 @@ class _PdfWizardScreenState extends ConsumerState<PdfWizardScreen> {
         config: _config,
         properties: reportProps,
         propertyPhotos: photos,
+        propertyVideos: videos,
         agentName: branding.businessName,
+        agentTagline: branding.tagline,
         agentPhone: branding.phone,
+        agentLogoPath: branding.logoPath,
+        showMyHomeMark: branding.showMyHomeMark,
       );
       await svc.printPdf(bytes: bytes, fileName: fileName);
       if (!mounted) return;
@@ -191,6 +212,7 @@ class _PdfWizardScreenState extends ConsumerState<PdfWizardScreen> {
   Future<void> _sharePdfFlow(
     List<PropertyEntity> reportProps,
     List<PropertyMediaItem> photos,
+    List<PropertyMediaItem> videos,
     String fileName,
   ) async {
     final l10n = context.l10n;
@@ -202,14 +224,15 @@ class _PdfWizardScreenState extends ConsumerState<PdfWizardScreen> {
         .map((f) => _fieldLabel(l10n, f))
         .toList();
 
-    final proceed = await showPdfShareSheet(
+    final confirmation = await showPdfShareSheet(
       context,
       config: safe,
       fileName: fileName,
       includedFieldLabels: includedLabels,
       excludedPrivateLabels: excludedLabels,
+      propertyVideos: videos,
     );
-    if (proceed != true || !mounted) return;
+    if (confirmation == null || !mounted) return;
 
     try {
       final svc = ref.read(pdfGeneratorServiceProvider);
@@ -218,13 +241,38 @@ class _PdfWizardScreenState extends ConsumerState<PdfWizardScreen> {
         config: safe,
         properties: reportProps,
         propertyPhotos: photos,
+        propertyVideos: videos,
         agentName: branding.businessName,
+        agentTagline: branding.tagline,
         agentPhone: branding.phone,
+        agentLogoPath: branding.logoPath,
+        showMyHomeMark: branding.showMyHomeMark,
       );
-      final res = await svc.sharePdf(bytes: bytes, fileName: fileName);
+      final extraPaths = <String>[];
+      if (confirmation.attachVideos) {
+        final storage = ref.read(mediaStorageServiceProvider);
+        for (final v in videos) {
+          if (!v.isMissing && v.relativePath.trim().isNotEmpty) {
+            final f = await storage.resolveRelativeFile(v.relativePath);
+            if (await f.exists()) {
+              extraPaths.add(f.path);
+            }
+          }
+        }
+      }
+      final res = await svc.sharePdf(
+        bytes: bytes,
+        fileName: fileName,
+        extraFilePaths: extraPaths,
+      );
       if (!mounted) return;
-      if (res.status == ShareResultStatus.success ||
-          res.status == ShareResultStatus.dismissed ||
+      if (res.status == ShareResultStatus.success) {
+        showAppSnackBar(
+          context: context,
+          message: l10n.pdfShareSuccess,
+          actionLabel: l10n.actionDismiss,
+        );
+      } else if (res.status == ShareResultStatus.dismissed ||
           res.status == ShareResultStatus.unavailable) {
         showAppSnackBar(
           context: context,
@@ -271,6 +319,8 @@ class _PdfWizardScreenState extends ConsumerState<PdfWizardScreen> {
         : ref.watch(propertyMediaBundleProvider(singleProp.id));
     final propertyPhotos =
         photosAsync?.asData?.value.photos ?? const <PropertyMediaItem>[];
+    final propertyVideos =
+        photosAsync?.asData?.value.videos ?? const <PropertyMediaItem>[];
 
     final fileName = PdfGeneratorService.buildFileName(
       type: _config.type,
@@ -358,6 +408,7 @@ class _PdfWizardScreenState extends ConsumerState<PdfWizardScreen> {
               colors,
               reportProps,
               propertyPhotos,
+              propertyVideos,
               fileName,
             ),
           ],
@@ -834,6 +885,7 @@ class _PdfWizardScreenState extends ConsumerState<PdfWizardScreen> {
     AppColors colors,
     List<PropertyEntity> reportProps,
     List<PropertyMediaItem> photos,
+    List<PropertyMediaItem> videos,
     String fileName,
   ) {
     return Container(
@@ -885,7 +937,12 @@ class _PdfWizardScreenState extends ConsumerState<PdfWizardScreen> {
                         variant: AppButtonVariant.secondary,
                         onPressed: _generating
                             ? null
-                            : () => _savePdf(reportProps, photos, fileName),
+                            : () => _savePdf(
+                                  reportProps,
+                                  photos,
+                                  videos,
+                                  fileName,
+                                ),
                       ),
                     ),
                     const SizedBox(width: AppSpacing.unit),
@@ -897,7 +954,12 @@ class _PdfWizardScreenState extends ConsumerState<PdfWizardScreen> {
                         variant: AppButtonVariant.secondary,
                         onPressed: _generating
                             ? null
-                            : () => _printPdf(reportProps, photos, fileName),
+                            : () => _printPdf(
+                                  reportProps,
+                                  photos,
+                                  videos,
+                                  fileName,
+                                ),
                       ),
                     ),
                     const SizedBox(width: AppSpacing.unit),
@@ -908,7 +970,12 @@ class _PdfWizardScreenState extends ConsumerState<PdfWizardScreen> {
                         leadingIcon: AppIconType.share,
                         onPressed: _generating
                             ? null
-                            : () => _sharePdfFlow(reportProps, photos, fileName),
+                            : () => _sharePdfFlow(
+                                  reportProps,
+                                  photos,
+                                  videos,
+                                  fileName,
+                                ),
                       ),
                     ),
                   ],

@@ -12,12 +12,36 @@ enum CustomerLookFor {
 /// Reason type behind a property-customer match score.
 enum MatchReasonKind {
   categoryMatch,
+  categoryMismatch,
   budgetExact,
   budgetNear,
+  budgetMismatch,
   preferredVillage,
   sameDistrict,
+  districtMismatch,
   sizeExact,
   sizeDiffers,
+  facingMatch,
+  facingMismatch,
+  loanMatch,
+  loanMismatch,
+  additionalMatch,
+  additionalMismatch,
+}
+
+/// Mandatory criteria that must pass for a match to qualify as "Full match".
+enum MandatoryCriterion {
+  category,
+  budgetMax,
+  district,
+}
+
+/// Interest stage between a customer and a linked property.
+enum CustomerInterestStatus {
+  interested,
+  shortlisted,
+  visited,
+  rejected,
 }
 
 /// Customer entity with contact info and property requirement preferences.
@@ -29,6 +53,7 @@ class CustomerEntity {
     required this.id,
     required this.name,
     required this.phone,
+    this.email = '',
     required this.place,
     required this.district,
     required this.lookFor,
@@ -38,6 +63,9 @@ class CustomerEntity {
     this.preferredVillages = const <String>[],
     this.minAreaSqFtX100 = 0,
     this.maxAreaSqFtX100 = 0,
+    this.preferredFacing,
+    this.bankLoanRequired = false,
+    this.additionalRequirements = '',
     this.lastContactLabel = '',
     this.notes = '',
     required this.createdAtUtc,
@@ -47,6 +75,7 @@ class CustomerEntity {
   final String id;
   final String name;
   final String phone;
+  final String email;
   final String place;
   final String district;
   final CustomerLookFor lookFor;
@@ -56,6 +85,9 @@ class CustomerEntity {
   final List<String> preferredVillages;
   final int minAreaSqFtX100;
   final int maxAreaSqFtX100;
+  final PropertyFacing? preferredFacing;
+  final bool bankLoanRequired;
+  final String additionalRequirements;
   final String lastContactLabel;
   final String notes;
   final DateTime createdAtUtc;
@@ -68,6 +100,7 @@ class CustomerEntity {
     String? id,
     String? name,
     String? phone,
+    String? email,
     String? place,
     String? district,
     CustomerLookFor? lookFor,
@@ -77,6 +110,10 @@ class CustomerEntity {
     List<String>? preferredVillages,
     int? minAreaSqFtX100,
     int? maxAreaSqFtX100,
+    PropertyFacing? preferredFacing,
+    bool clearPreferredFacing = false,
+    bool? bankLoanRequired,
+    String? additionalRequirements,
     String? lastContactLabel,
     String? notes,
     DateTime? createdAtUtc,
@@ -86,6 +123,7 @@ class CustomerEntity {
       id: id ?? this.id,
       name: name ?? this.name,
       phone: phone ?? this.phone,
+      email: email ?? this.email,
       place: place ?? this.place,
       district: district ?? this.district,
       lookFor: lookFor ?? this.lookFor,
@@ -95,6 +133,11 @@ class CustomerEntity {
       preferredVillages: preferredVillages ?? this.preferredVillages,
       minAreaSqFtX100: minAreaSqFtX100 ?? this.minAreaSqFtX100,
       maxAreaSqFtX100: maxAreaSqFtX100 ?? this.maxAreaSqFtX100,
+      preferredFacing:
+          clearPreferredFacing ? null : (preferredFacing ?? this.preferredFacing),
+      bankLoanRequired: bankLoanRequired ?? this.bankLoanRequired,
+      additionalRequirements:
+          additionalRequirements ?? this.additionalRequirements,
       lastContactLabel: lastContactLabel ?? this.lastContactLabel,
       notes: notes ?? this.notes,
       createdAtUtc: createdAtUtc ?? this.createdAtUtc,
@@ -110,7 +153,9 @@ class OwnerEntity {
     required this.id,
     required this.name,
     required this.phone,
+    this.whatsapp = '',
     this.alternatePhone = '',
+    this.address = '',
     required this.villageOrArea,
     required this.district,
     this.linkedPropertyCodes = const <String>[],
@@ -122,7 +167,9 @@ class OwnerEntity {
   final String id;
   final String name;
   final String phone;
+  final String whatsapp;
   final String alternatePhone;
+  final String address;
   final String villageOrArea;
   final String district;
   final List<String> linkedPropertyCodes;
@@ -140,7 +187,9 @@ class OwnerEntity {
     String? id,
     String? name,
     String? phone,
+    String? whatsapp,
     String? alternatePhone,
+    String? address,
     String? villageOrArea,
     String? district,
     List<String>? linkedPropertyCodes,
@@ -152,7 +201,9 @@ class OwnerEntity {
       id: id ?? this.id,
       name: name ?? this.name,
       phone: phone ?? this.phone,
+      whatsapp: whatsapp ?? this.whatsapp,
       alternatePhone: alternatePhone ?? this.alternatePhone,
+      address: address ?? this.address,
       villageOrArea: villageOrArea ?? this.villageOrArea,
       district: district ?? this.district,
       linkedPropertyCodes: linkedPropertyCodes ?? this.linkedPropertyCodes,
@@ -163,7 +214,31 @@ class OwnerEntity {
   }
 }
 
-/// Adjustable weights (normalised to 100%) for customer-property matching.
+/// Persisted customer-property link with tracked interest status.
+@immutable
+class CustomerPropertyLink {
+  const CustomerPropertyLink({
+    required this.id,
+    required this.customerId,
+    required this.propertyId,
+    required this.propertyCode,
+    required this.propertyName,
+    required this.askingPricePaise,
+    required this.interest,
+    required this.updatedAtUtc,
+  });
+
+  final String id;
+  final String customerId;
+  final String propertyId;
+  final String propertyCode;
+  final String propertyName;
+  final int askingPricePaise;
+  final CustomerInterestStatus interest;
+  final DateTime updatedAtUtc;
+}
+
+/// Adjustable weights (normalised to 100%) and mandatory rules for matching.
 @immutable
 class MatchingWeights {
   const MatchingWeights({
@@ -171,6 +246,13 @@ class MatchingWeights {
     this.budget = 30,
     this.location = 25,
     this.size = 15,
+    this.facing = 0,
+    this.bankLoan = 0,
+    this.additionalRequirements = 0,
+    this.mandatoryCategory = true,
+    this.mandatoryBudgetMax = true,
+    this.mandatoryDistrict = true,
+    this.budgetTolerancePercent = 10,
   });
 
   static const MatchingWeights defaults = MatchingWeights();
@@ -179,8 +261,22 @@ class MatchingWeights {
   final int budget;
   final int location;
   final int size;
+  final int facing;
+  final int bankLoan;
+  final int additionalRequirements;
+  final bool mandatoryCategory;
+  final bool mandatoryBudgetMax;
+  final bool mandatoryDistrict;
+  final int budgetTolerancePercent;
 
-  int get total => category + budget + location + size;
+  int get total =>
+      category +
+      budget +
+      location +
+      size +
+      facing +
+      bankLoan +
+      additionalRequirements;
 
   bool get isValid => total > 0;
 
@@ -194,12 +290,28 @@ class MatchingWeights {
     int? budget,
     int? location,
     int? size,
+    int? facing,
+    int? bankLoan,
+    int? additionalRequirements,
+    bool? mandatoryCategory,
+    bool? mandatoryBudgetMax,
+    bool? mandatoryDistrict,
+    int? budgetTolerancePercent,
   }) {
     return MatchingWeights(
       category: category ?? this.category,
       budget: budget ?? this.budget,
       location: location ?? this.location,
       size: size ?? this.size,
+      facing: facing ?? this.facing,
+      bankLoan: bankLoan ?? this.bankLoan,
+      additionalRequirements:
+          additionalRequirements ?? this.additionalRequirements,
+      mandatoryCategory: mandatoryCategory ?? this.mandatoryCategory,
+      mandatoryBudgetMax: mandatoryBudgetMax ?? this.mandatoryBudgetMax,
+      mandatoryDistrict: mandatoryDistrict ?? this.mandatoryDistrict,
+      budgetTolerancePercent:
+          budgetTolerancePercent ?? this.budgetTolerancePercent,
     );
   }
 
@@ -210,10 +322,29 @@ class MatchingWeights {
           other.category == category &&
           other.budget == budget &&
           other.location == location &&
-          other.size == size;
+          other.size == size &&
+          other.facing == facing &&
+          other.bankLoan == bankLoan &&
+          other.additionalRequirements == additionalRequirements &&
+          other.mandatoryCategory == mandatoryCategory &&
+          other.mandatoryBudgetMax == mandatoryBudgetMax &&
+          other.mandatoryDistrict == mandatoryDistrict &&
+          other.budgetTolerancePercent == budgetTolerancePercent;
 
   @override
-  int get hashCode => Object.hash(category, budget, location, size);
+  int get hashCode => Object.hash(
+        category,
+        budget,
+        location,
+        size,
+        facing,
+        bankLoan,
+        additionalRequirements,
+        mandatoryCategory,
+        mandatoryBudgetMax,
+        mandatoryDistrict,
+        budgetTolerancePercent,
+      );
 }
 
 /// Single reason chip attached to a match score.
@@ -233,10 +364,12 @@ class PropertyMatchResult {
     required this.scorePercent,
     required this.isFullMatch,
     required this.reasons,
+    this.mandatoryFailures = const <MandatoryCriterion>[],
   });
 
   final PropertyEntity property;
   final int scorePercent;
   final bool isFullMatch;
   final List<MatchReason> reasons;
+  final List<MandatoryCriterion> mandatoryFailures;
 }

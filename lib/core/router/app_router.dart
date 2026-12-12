@@ -252,6 +252,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             (k) => k.name == rawKind,
             orElse: () => ScheduleFormKind.reminder,
           );
+          final editId = state.uri.queryParameters['id'];
           final propId = state.uri.queryParameters['propertyId'];
           final custId = state.uri.queryParameters['customerId'];
           final rawDate = state.uri.queryParameters['date'];
@@ -259,6 +260,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               rawDate != null ? DateTime.tryParse(rawDate) : null;
           return ScheduleFormScreen(
             kind: kind,
+            editId: editId,
             propertyId: propId,
             customerId: custId,
             initialDate: parsedDate,

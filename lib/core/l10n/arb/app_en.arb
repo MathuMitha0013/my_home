@@ -189,6 +189,8 @@
   "welcomeSkip": "Skip",
   "welcomeNext": "Next",
   "welcomeGetStarted": "Get started",
+  "welcomeNameLabel": "Your name",
+  "welcomeNameHint": "Enter your name (optional)",
   "welcomeSlide1Title": "Keep every property record in one place",
   "welcomeSlide1Body": "Land, plots, houses, apartments and rentals with photos, documents and owner details.",
   "welcomeSlide2Title": "Works offline. Data stays on this phone",
@@ -218,6 +220,25 @@
   "pinBackspaceTooltip": "Delete",
   "homeGreeting": "Good morning, {name}",
   "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingMorning": "Good morning",
+  "homeGreetingAfternoon": "Good afternoon",
+  "homeGreetingEvening": "Good evening",
+  "homeGreetingAfternoonNamed": "Good afternoon, {name}",
+  "@homeGreetingAfternoonNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingEveningNamed": "Good evening, {name}",
+  "@homeGreetingEveningNamed": {
     "placeholders": {
       "name": {
         "type": "String"
@@ -1288,6 +1309,40 @@
     "placeholders": { "item": { "type": "String" } }
   },
   "scheduleNotificationInexactNotice": "Reminder saved. Exact alarms are disabled on this device, so notifications may arrive slightly later.",
+  "scheduleNotificationDeniedNotice": "Reminder saved. Notification permission is off, so alerts will not ring until enabled in Settings.",
+  "scheduleEditReminder": "Edit reminder",
+  "scheduleEditVisit": "Edit visit",
+  "scheduleEditBrokerage": "Edit brokerage",
+  "scheduleReminderUpdatedToast": "Reminder updated",
+  "scheduleVisitUpdatedToast": "Visit updated",
+  "scheduleBrokerageUpdatedToast": "Brokerage updated",
+  "scheduleDeleteVisitTitle": "Delete visit for {name}?",
+  "@scheduleDeleteVisitTitle": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "scheduleDeleteVisitBody": "This visit record and feedback will be removed. This cannot be undone.",
+  "scheduleDeleteVisitConfirm": "Delete visit",
+  "scheduleVisitDeletedToast": "Visit deleted",
+  "scheduleDeleteBrokerageTitle": "Delete brokerage for {code}?",
+  "@scheduleDeleteBrokerageTitle": {
+    "placeholders": { "code": { "type": "String" } }
+  },
+  "scheduleDeleteBrokerageBody": "This brokerage deal and its payment history will be removed. This cannot be undone.",
+  "scheduleDeleteBrokerageConfirm": "Delete brokerage",
+  "scheduleBrokerageDeletedToast": "Brokerage deleted",
+  "scheduleFieldDealDate": "Deal date",
+  "scheduleBrokeragePaymentsEditHint": "Total from installments: {amount}. Use Record payment to add more.",
+  "@scheduleBrokeragePaymentsEditHint": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "brokerageYearChipLabel": "{year} all",
+  "@brokerageYearChipLabel": {
+    "placeholders": { "year": { "type": "int" } }
+  },
+  "homeOverdueCountBadge": "{count} overdue",
+  "@homeOverdueCountBadge": {
+    "placeholders": { "count": { "type": "int" } }
+  },
   "scheduleNotificationChannelName": "Reminders",
   "scheduleNotificationChannelDesc": "Follow-up calls, site visits, documents and brokerage reminders",
   "moreScheduleTitle": "Schedule",
@@ -1297,7 +1352,9 @@
   "moreSectionWork": "Work",
   "moreSectionData": "Data",
   "moreSectionApp": "App",
-  "moreAgentSubtitle": "MY HOME 1.0.0 · Offline · Data stays on this phone",
+  "moreAgentSubtitle": "MY HOME 2.0.0 · Offline · Data stays on this phone",
+  "moreDefaultAgentName": "MY HOME Agent",
+  "moreEditNameTitle": "Your name",
   "moreRemindersAndVisits": "Reminders and visits",
   "moreBrokerage": "Brokerage",
   "moreBackupAndRestore": "Backup and restore",
@@ -1425,6 +1482,17 @@
   "pinConfirmPrompt": "Enter the PIN again to confirm.",
   "pinMismatchError": "PINs do not match. Try again.",
   "pinBackspaceLabel": "Delete",
+  "pinLengthFour": "4 digits",
+  "pinLengthSix": "6 digits",
+  "pinCreatePromptCount": "Choose a {digits}-digit PIN.",
+  "@pinCreatePromptCount": {
+    "placeholders": { "digits": { "type": "int" } }
+  },
+  "backupCancelledToast": "Backup cancelled",
+  "restoreCancelledToast": "Restore cancelled",
+  "restoreDeviceLabel": "Device",
+  "restoreDatabaseCheck": "Database integrity",
+  "restoreRollbackFailed": "Restore failed safely. Your existing data is untouched.",
   "storageUsingLabel": "MY HOME is using",
   "storagePhotos": "Photos",
   "storageVideos": "Videos",
@@ -1534,7 +1602,7 @@
   "aboutTagline": "Your Property. Your Records. Your Business.",
   "aboutDetailsHeading": "Details",
   "aboutVersion": "Version",
-  "aboutVersionValue": "1.0.0 (build 1)",
+  "aboutVersionValue": "2.0.0 (build 2)",
   "aboutStorage": "Data storage",
   "aboutStorageValue": "This phone only",
   "aboutNetwork": "Network access",
@@ -1611,5 +1679,68 @@
   "mediaEditCaption": "Edit caption",
   "mediaCaptionHint": "Add a note or label (optional)",
   "mediaCaptionSaved": "Caption saved",
-  "mediaLowStorageAddWarn": "Low storage on this phone (< 200 MB free). Free up space if saving fails."
+  "mediaLowStorageAddWarn": "Low storage on this phone (< 200 MB free). Free up space if saving fails.",
+  "customerEmail": "Email",
+  "ownerWhatsApp": "WhatsApp number",
+  "ownerAddress": "Address",
+  "customerPreferredFacing": "Facing preference",
+  "customerBankLoanRequired": "Bank loan required",
+  "customerAdditionalRequirements": "Additional requirements",
+  "customerRequiredMinArea": "Min required area",
+  "customerRequiredMaxArea": "Max required area",
+  "customerVisitHistory": "Visit history",
+  "customerNoVisits": "No visits recorded yet.",
+  "customerLinkedProperties": "Linked properties",
+  "customerLinkProperty": "Link property",
+  "customerNoLinkedProperties": "No properties linked yet.",
+  "customerInterestStatus": "Interest status",
+  "interestInterested": "Interested",
+  "interestShortlisted": "Shortlisted",
+  "interestVisited": "Visited",
+  "interestRejected": "Rejected",
+  "weightsLabelFacing": "Facing",
+  "weightsLabelBankLoan": "Bank loan",
+  "weightsLabelAdditional": "Extra notes",
+  "weightsMandatoryTitle": "Mandatory rules (must match for Full match)",
+  "weightsBudgetTolerance": "Budget tolerance",
+  "weightsUseGlobalDefault": "Use global default",
+  "matchHidePartial": "Full matches only",
+  "matchReasonCategoryMismatch": "Category differs",
+  "matchReasonBudgetMismatch": "Above budget",
+  "matchReasonDistrictMismatch": "District differs",
+  "matchReasonFacingMatch": "Facing fits",
+  "matchReasonFacingMismatch": "Facing differs",
+  "matchReasonLoanMatch": "Loan available",
+  "matchReasonLoanMismatch": "No bank loan",
+  "matchReasonAdditionalMatch": "Extras match",
+  "matchReasonAdditionalMismatch": "Extras differ",
+  "formErrEmailInvalid": "Enter a valid email address",
+  "sortOldest": "Oldest first",
+  "sortNameAZ": "Name: A to Z",
+  "filterAreaRange": "Area range",
+  "filterLocationHint": "Village or city",
+  "filterBankLoanOnly": "Bank loan available",
+  "filterLegalDocsOnly": "Legal documents available",
+  "filterAddedDate": "Added date",
+  "filterLast7Days": "Last 7 days",
+  "filterLast30Days": "Last 30 days",
+  "filterLast90Days": "Last 90 days",
+  "searchShowMore": "Show more ({count} left)",
+  "@searchShowMore": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "compareRowRoadWidth": "Road width",
+  "compareRowWater": "Water",
+  "compareRowElectricity": "Electricity",
+  "compareRowBankLoan": "Bank loan",
+  "compareDifferencesOnly": "Differences only",
+  "pdfFieldGuidelineValue": "Guideline value",
+  "pdfFieldMarketValue": "Market value",
+  "pdfFieldBankLoan": "Bank loan",
+  "pdfFieldVideoThumb": "Video thumbnail",
+  "pdfFieldMapLink": "Google Maps link",
+  "pdfShareFilesList": "Files to share",
+  "pdfShareAttachVideos": "Also attach property video files",
+  "pdfShareSuccess": "Share sheet completed",
+  "pdfVideoSeparateNote": "Video preview — share video file separately"
 }
