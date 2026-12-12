@@ -1,0 +1,1615 @@
+{
+  "@@locale": "en",
+  "appName": "MY HOME",
+  "@appName": {
+    "description": "Application display name"
+  },
+  "appTagline": "Your Property. Your Records. Your Business.",
+  "navHome": "Home",
+  "navProperties": "Properties",
+  "navCustomers": "Customers",
+  "navSearch": "Search",
+  "navMore": "More",
+  "navAddProperty": "Add property",
+  "statusAvailable": "Available",
+  "statusReserved": "Reserved",
+  "statusSold": "Sold",
+  "statusRented": "Rented",
+  "statusOnHold": "On hold",
+  "statusWithdrawn": "Withdrawn",
+  "categoryAll": "All",
+  "categoryLand": "Land",
+  "categoryPlots": "Plots",
+  "categoryHouses": "Independent houses",
+  "categoryApartments": "Apartments",
+  "categoryRentals": "Rental houses",
+  "categoryCommercial": "Commercial",
+  "categoryCustom": "Custom category",
+  "actionAddProperty": "Add property",
+  "actionShareReport": "Share report",
+  "actionClearFilters": "Clear filters",
+  "actionDeleteProperty": "Delete property",
+  "actionSaveProperty": "Save property",
+  "actionSave": "Save",
+  "actionCancel": "Cancel",
+  "actionDelete": "Delete",
+  "actionRetry": "Retry",
+  "actionShow": "Show",
+  "actionHide": "Hide",
+  "actionUndo": "Undo",
+  "actionDismiss": "Dismiss",
+  "actionSeeAll": "See all",
+  "actionUpdateStatus": "Update status",
+  "actionSelect": "Select",
+  "actionDone": "Done",
+  "actionBack": "Back",
+  "actionClose": "Close",
+  "actionFavourite": "Favourite",
+  "autoSaved": "Auto-saved",
+  "autoSavedAt": "Auto-saved {time}",
+  "@autoSavedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "saving": "Saving",
+  "saved": "Saved",
+  "ownerContactHidden": "Owner contact hidden",
+  "privacyNoteCustomerPdf": "Private. Not included in customer PDFs.",
+  "emptyPropertiesMessage": "No properties yet. Add your first property to get started.",
+  "errorLoadPropertiesMessage": "Could not load properties. Check storage access and try again.",
+  "comingInLaterStage": "Coming in a later stage",
+  "stateContent": "Content",
+  "stateLoading": "Loading",
+  "stateEmpty": "Empty",
+  "stateError": "Error",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "languageEnglish": "English",
+  "languageTamil": "தமிழ்",
+  "galleryTitle": "MY HOME design system",
+  "gallerySubtitle": "Stage 1 · Tokens, type, icons and components",
+  "galleryColorTokens": "Colour tokens",
+  "galleryTypeScale": "Type scale",
+  "galleryIcons": "Icons",
+  "galleryIconsCaption": "24 px grid, 1.75 px stroke, rounded caps. Outline only; the active bottom-nav tab alone gets a tinted fill.",
+  "galleryButtons": "Buttons",
+  "galleryButtonsVariants": "Primary, secondary, text, destructive",
+  "galleryButtonsPressed": "Pressed",
+  "galleryButtonsDisabledLoading": "Disabled and loading",
+  "galleryButtonsWrapNote": "Labels wrap to two lines instead of truncating, so Tamil text up to 30% longer still fits.",
+  "galleryRunLoadingDemo": "Run loading demo",
+  "galleryInputs": "Inputs",
+  "galleryInputsStates": "Focused, error, disabled",
+  "galleryInputsPrivate": "Private field",
+  "gallerySaveBarNote": "Sticky save bar with auto-saved indicator.",
+  "galleryChips": "Chips",
+  "galleryChipsStatus": "Status (text only)",
+  "galleryChipsFilter": "Filter chips (tap to toggle)",
+  "gallerySegmentedControl": "Segmented control",
+  "galleryTabs": "Tabs",
+  "galleryPropertyCardAndList": "Property card and list item",
+  "galleryOverlays": "Overlays",
+  "galleryOpenBottomSheet": "Open bottom sheet",
+  "galleryOpenDeleteDialog": "Open delete dialog",
+  "galleryShowSnackbar": "Show snackbar",
+  "galleryBottomNav": "Bottom navigation",
+  "galleryBottomNavNote": "Five tabs plus a centre Add property button.",
+  "galleryListStates": "List states",
+  "gallerySectionHeaderPrivacy": "Section header and privacy label",
+  "galleryCollapsibleSection": "Collapsible section",
+  "galleryChangeStatus": "Change status",
+  "galleryRecentlyAdded": "Recently added",
+  "galleryReminders": "Reminders",
+  "gallerySampleTabOverview": "Overview",
+  "gallerySampleTabMedia": "Media",
+  "gallerySampleTabDocuments": "Documents",
+  "gallerySampleTabVisits": "Visits",
+  "gallerySampleTabContent": "{tab} content appears here.",
+  "@gallerySampleTabContent": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "galleryUnitCents": "Cents",
+  "galleryUnitAcres": "Acres",
+  "galleryUnitSqft": "Sq.ft",
+  "galleryUnitGrounds": "Grounds",
+  "galleryFieldVillage": "Village",
+  "galleryFieldVillageHelp": "As written in the patta.",
+  "galleryFieldArea": "Area",
+  "galleryFieldAreaHelp": "1 cent = 435.6 sq.ft",
+  "galleryFieldAskingPrice": "Asking price",
+  "galleryFieldAskingPriceHint": "e.g. 3800000",
+  "galleryFieldAskingPriceHelp": "Total price in rupees.",
+  "galleryFieldAskingPriceError": "Enter the asking price",
+  "galleryValidatePrice": "Validate price",
+  "galleryFieldSurveyNumber": "Survey number",
+  "galleryFieldPincode": "Pincode",
+  "galleryFieldPincodeHelp": "6 digits",
+  "galleryFieldPincodeError": "Pincode must have 6 digits",
+  "galleryFieldPropertyCode": "Property code",
+  "galleryFieldPropertyCodeHelp": "Generated by the app.",
+  "galleryFieldOwnerPhone": "Owner phone",
+  "galleryDeleteTitle": "Delete PL-0142?",
+  "galleryDeleteBody": "Corner plot near bypass, Sulur will be removed with its photos and documents. This cannot be undone.",
+  "galleryPropertySaved": "Property saved",
+  "galleryColorBg": "Background",
+  "galleryColorSurface": "Surface",
+  "galleryColorBorder": "Border",
+  "galleryColorPrimary": "Primary",
+  "galleryColorPrimaryPressed": "Primary pressed",
+  "galleryColorPrimaryTint": "Primary tint",
+  "galleryColorText": "Text",
+  "galleryColorTextSecondary": "Secondary text",
+  "galleryColorDisabled": "Disabled",
+  "galleryColorSuccess": "Success",
+  "galleryColorSuccessTint": "Success tint",
+  "galleryColorWarning": "Warning",
+  "galleryColorWarningTint": "Warning tint",
+  "galleryColorError": "Error",
+  "galleryColorErrorTint": "Error tint",
+  "gallerySampleTitle": "Title 24/32 · ₹38,00,000",
+  "gallerySampleTitleMeta": "24 / 32 · weight 600",
+  "gallerySampleHeading": "Heading 20/28 · 4.5 cents",
+  "gallerySampleHeadingMeta": "20 / 28 · weight 600",
+  "gallerySampleBodyStrong": "Body strong 16/24 · Sulur, Coimbatore",
+  "gallerySampleBodyStrongMeta": "16 / 24 · weight 500",
+  "gallerySampleBody": "Body 14/20 · Corner plot near bypass road",
+  "gallerySampleBodyMeta": "14 / 20 · weight 400",
+  "gallerySampleCaption": "Caption 12/16 · Updated 14 Mar 2026",
+  "galleryTypeNote1": "Tabular numbers on all prices, areas and counts. Weights 400, 500, 600 only.",
+  "galleryTypeNote2": "Radius: card 12, input and button 10, chip 8. Spacing: 8 grid, 16 margins, 12 card gap, 24 sections.",
+  "gallerySampleCardTitle": "Corner plot near bypass",
+  "gallerySampleCardLocation": "Sulur, Coimbatore",
+  "gallerySampleCardArea": "4.5 cents · 1,960 sq.ft",
+  "gallerySampleCardUnitPrice": "₹8,44,444 per cent",
+  "gallerySampleBuyerMeta": "Buyer · Erode · Budget ₹40 L to ₹60 L",
+  "gallerySampleAptTitle": "3 BHK apartment",
+  "gallerySampleAptMeta": "Perundurai, Erode · ₹1.25 Cr",
+  "gallerySampleHouseTitle": "2 BHK independent house",
+  "gallerySampleHouseMeta": "Annur, Coimbatore · ₹62,50,000",
+  "gallerySampleFarmTitle": "Farm land, 1.2 acres",
+  "gallerySampleFarmMeta": "Perundurai, Erode · ₹1.25 Cr",
+  "galleryErrorBadge": "{count, plural, =1{1 error} other{{count} errors}}",
+  "@galleryErrorBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stage1HomeTitle": "MY HOME · Stage 1",
+  "stage1HomeSubtitle": "Design system and localization are ready. Screens arrive in Stage 2A.",
+  "stage1OpenGallery": "Open design system gallery",
+  "welcomeSkip": "Skip",
+  "welcomeNext": "Next",
+  "welcomeGetStarted": "Get started",
+  "welcomeSlide1Title": "Keep every property record in one place",
+  "welcomeSlide1Body": "Land, plots, houses, apartments and rentals with photos, documents and owner details.",
+  "welcomeSlide2Title": "Works offline. Data stays on this phone",
+  "welcomeSlide2Body": "No account and no internet needed. Owner phone numbers stay private.",
+  "welcomeSlide3Title": "Share clean reports with customers",
+  "welcomeSlide3Body": "Choose what to include. Owner contact and internal remarks are never sent.",
+  "pinTitle": "Enter PIN",
+  "pinSubtitle": "Unlock MY HOME to see your records.",
+  "pinIncorrect": "{count, plural, =1{Incorrect PIN. 1 attempt left} other{Incorrect PIN. {count} attempts left}}",
+  "@pinIncorrect": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pinLockedOut": "Too many attempts. Try again in {seconds} seconds",
+  "@pinLockedOut": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "pinFingerprintUnavailable": "Fingerprint unlock is available after app lock setup",
+  "pinFingerprintTooltip": "Use fingerprint",
+  "pinBackspaceTooltip": "Delete",
+  "homeGreeting": "Good morning, {name}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSearchHint": "Search code, village or owner",
+  "homeStatTotal": "Total",
+  "homeStatAvailable": "Available",
+  "homeStatSold": "Sold",
+  "homeStatShortlisted": "Shortlisted",
+  "homeStatCustomers": "Customers",
+  "homeCategories": "Categories",
+  "homeRecentlyAdded": "Recently added",
+  "homeUpcomingReminders": "Upcoming reminders",
+  "homeNoReminders": "No reminders. Schedule a visit or add a reminder.",
+  "homeAddReminder": "Add reminder",
+  "homeRemindersError": "Could not load reminders.",
+  "chooseCategory": "Choose category",
+  "chooseCategorySubtitle": "Choose a category. The form changes to match it.",
+  "propertiesTitle": "Properties",
+  "propertiesHeaderSummary": "{count} total · {date}",
+  "@propertiesHeaderSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "propertiesCount": "{count, plural, =1{1 property} other{{count} properties}}",
+  "@propertiesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "propertiesEmptyInCategory": "No properties in {category}. Add a property to get started.",
+  "@propertiesEmptyInCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "switchToGrid": "Switch to grid view",
+  "switchToList": "Switch to list view",
+  "sortBy": "Sort by",
+  "sortNewest": "Newest first",
+  "sortPriceLowHigh": "Price: low to high",
+  "sortPriceHighLow": "Price: high to low",
+  "selectedCount": "{count} selected",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectedCompareMinHint": "{count} selected · Select at least 2 to compare",
+  "@selectedCompareMinHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectedCompareMaxHint": "{count} selected · Compare needs 2 to 5 properties",
+  "@selectedCompareMaxHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actionCompare": "Compare",
+  "actionShare": "Share",
+  "actionArchive": "Archive",
+  "actionEdit": "Edit",
+  "actionDuplicate": "Duplicate",
+  "actionCall": "Call",
+  "actionWhatsApp": "WhatsApp",
+  "moreOptions": "More options",
+  "archiveManyTitle": "Archive {count} properties?",
+  "@archiveManyTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "archiveManyBody": "{codes} will move to the archive. You can restore them later.",
+  "@archiveManyBody": {
+    "placeholders": {
+      "codes": {
+        "type": "String"
+      }
+    }
+  },
+  "propertiesArchived": "Properties archived",
+  "archiveOneTitle": "Archive {code}?",
+  "@archiveOneTitle": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "archiveOneBody": "{name} will move to the archive. You can restore it later.",
+  "@archiveOneBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "propertyArchived": "{code} archived",
+  "@propertyArchived": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "deletePropertyTitle": "Delete {code}?",
+  "@deletePropertyTitle": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "deletePropertyBody": "{name}, {location} will be removed with its photos and documents. This cannot be undone.",
+  "@deletePropertyBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "propertyDeleted": "{code} deleted",
+  "@propertyDeleted": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "propertyDuplicated": "Copy of {code} created as draft",
+  "@propertyDuplicated": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "statusChangedTo": "Status changed to {status}",
+  "@statusChangedTo": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "detailTabOverview": "Overview",
+  "detailTabMedia": "Media",
+  "detailTabDocuments": "Documents",
+  "detailTabVisits": "Visits",
+  "detailTabPriceHistory": "Price history",
+  "detailTabNotes": "Notes",
+  "detailTabBrokerage": "Brokerage",
+  "detailAskingPrice": "Asking price",
+  "detailNegotiationPrice": "Negotiation price",
+  "detailInternalPdfNote": "Internal. Not shown in customer PDFs.",
+  "detailCategory": "Category",
+  "detailArea": "Area",
+  "detailSurveyNumber": "Survey number",
+  "detailAdded": "Added",
+  "detailOwner": "Owner",
+  "detailOpenGallery": "Open gallery",
+  "detailScheduleVisit": "Schedule visit",
+  "detailCommission": "Commission",
+  "detailExpectedBrokerage": "Expected brokerage",
+  "detailStatus": "Status",
+  "detailAddBrokerage": "Add brokerage",
+  "docVerified": "Verified",
+  "docPending": "Pending",
+  "docMissing": "Missing",
+  "docAvailable": "Available",
+  "docNotAvailable": "Not available",
+  "brokerageNotReceived": "Not received",
+  "callingOwnerNotice": "Calling {name}. Owner number stays private",
+  "@callingOwnerNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "openingWhatsAppNotice": "Opening WhatsApp chat with the owner",
+  "categoryLandDesc": "Agricultural and open land",
+  "categoryPlotsDesc": "Layout and approved plots",
+  "categoryHousesDesc": "Houses with land",
+  "categoryApartmentsDesc": "Flats in a project",
+  "categoryRentalsDesc": "Houses and flats for rent",
+  "categoryCommercialDesc": "Shops, offices, warehouses",
+  "categoryCustomDesc": "Start with basic fields and add your own",
+  "formAddTitle": "Add {category}",
+  "@formAddTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "formEditTitle": "Edit {category}",
+  "@formEditTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "formNewProperty": "New property",
+  "formSaveChanges": "Save changes",
+  "formChangesSaved": "Changes saved",
+  "formFixFieldsToSave": "{count, plural, =1{Fix 1 field to save} other{Fix {count} fields to save}}",
+  "@formFixFieldsToSave": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "formDiscardTitle": "Discard changes?",
+  "formDiscardBody": "Your changes to {name} will be lost.",
+  "@formDiscardBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "formDiscardDefaultName": "this property",
+  "formKeepEditing": "Keep editing",
+  "formDiscardChanges": "Discard changes",
+  "formSectionBasic": "Basic information",
+  "formSectionLocation": "Location",
+  "formSectionMeasurements": "Measurements",
+  "formSectionDetails": "Details",
+  "formSectionPricing": "Pricing",
+  "formSectionFacilities": "Facilities",
+  "formSectionDocuments": "Legal documents",
+  "formSectionFinancial": "Financial",
+  "formSectionOwner": "Owner",
+  "formSectionRemarks": "Internal remarks",
+  "formSectionMedia": "Media",
+  "formFieldPropertyName": "Property name",
+  "formFieldPropertyNameHelp": "Shown on cards and reports",
+  "formFieldProjectName": "Project name",
+  "formFieldStatus": "Status",
+  "formFieldVillage": "Village or area",
+  "formFieldTaluk": "Taluk",
+  "formFieldDistrict": "District",
+  "formFieldPincode": "Pincode",
+  "formFieldPincodeHelp": "6 digits",
+  "formFieldSurvey": "Survey number",
+  "formFieldGps": "GPS location",
+  "formFieldGpsPlaceholder": "Not captured",
+  "formUseCurrentLocation": "Use current location",
+  "formLocationCaptured": "Location captured",
+  "formPrimaryUnit": "Primary unit",
+  "formAreaHelp": "Enter the area in the primary unit.",
+  "formConvertedUnits": "Converted units",
+  "formConversionFormula": "1 acre = 100 cents · 1 cent = 435.6 sq.ft · 1 ground = 2,400 sq.ft",
+  "formFieldFacing": "Facing",
+  "formFieldDimensions": "Dimensions",
+  "formFieldDimensionsHelp": "For example 40 x 60 ft",
+  "formFieldBuiltUpArea": "Built-up area",
+  "formFieldSuperBuiltUpArea": "Super built-up area",
+  "formFieldCarpetArea": "Carpet area",
+  "formFieldLandArea": "Land area",
+  "formFieldFrontage": "Frontage",
+  "formFieldBedrooms": "Bedrooms",
+  "formFieldBathrooms": "Bathrooms",
+  "formFieldFloors": "Floors",
+  "formFieldFloor": "Floor",
+  "formFieldTotalFloors": "Total floors",
+  "formFieldBuildingAge": "Age of building",
+  "formFieldParking": "Parking",
+  "formFieldFurnishing": "Furnishing",
+  "formFieldPreferredTenant": "Preferred tenant",
+  "formFieldCommercialType": "Type",
+  "formFieldMonthlyRent": "Monthly rent",
+  "formFieldSecurityDeposit": "Security deposit",
+  "formFieldMaintenance": "Maintenance",
+  "formFieldMaintenanceHelp": "Per month",
+  "formFieldExpectedRent": "Expected rent",
+  "formFieldExpectedRentHelp": "Optional, per month",
+  "formFieldPricePerCent": "Price per cent",
+  "formFieldPricePerSqft": "Price per sq.ft",
+  "formEnterPriceAndArea": "Enter price and area",
+  "formCalculatedReadOnly": "Calculated. Read only.",
+  "formFieldBrokeragePct": "Brokerage",
+  "formFieldBrokeragePctHelp": "Percentage of sale price",
+  "formFieldExpectedBrokerage": "Expected brokerage",
+  "formEnterPriceAndBrokerage": "Enter price and brokerage",
+  "formFieldAdvanceReceived": "Advance received",
+  "formFieldOwnerName": "Owner name",
+  "formFieldOwnerPhone": "Owner phone",
+  "formFieldAlternatePhone": "Alternate phone",
+  "formFieldRemarks": "Remarks",
+  "formAddPhotos": "Add photos",
+  "formAddDocuments": "Add documents",
+  "formMediaNote": "Photos and files are managed in the gallery.",
+  "formErrRequiredEnter": "Enter the {field}",
+  "@formErrRequiredEnter": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "formErrRequiredSelect": "Select the {field}",
+  "@formErrRequiredSelect": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "formErrPricePositive": "Price must be more than zero",
+  "formErrPincodeDigits": "Pincode must have 6 digits",
+  "formErrPhoneDigits": "Phone number must have 10 digits",
+  "formErrNegAboveAsking": "Negotiation price cannot exceed asking price",
+  "unitSqftShort": "sq.ft",
+  "unitCentsShort": "cents",
+  "unitFtShort": "ft",
+  "unitYearsShort": "years",
+  "unitPerCent": "{price} per cent",
+  "@unitPerCent": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "unitPerSqft": "{price} per sq.ft",
+  "@unitPerSqft": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "unitRentPerMonth": "Rent per month",
+  "facingEast": "East",
+  "facingWest": "West",
+  "facingNorth": "North",
+  "facingSouth": "South",
+  "optFiveOrMore": "5 or more",
+  "optParkingNone": "None",
+  "optParkingBike": "Bike",
+  "optParkingCar": "Car",
+  "optParkingBoth": "Bike and car",
+  "optFurnUnfurnished": "Unfurnished",
+  "optFurnSemi": "Semi-furnished",
+  "optFurnFull": "Furnished",
+  "optTenantFamily": "Family",
+  "optTenantBachelors": "Bachelors",
+  "optTenantAny": "Any",
+  "optCommShop": "Shop",
+  "optCommOffice": "Office",
+  "optCommWarehouse": "Warehouse",
+  "optCommShowroom": "Showroom",
+  "facRoadAccess": "Road access",
+  "facElectricity": "Electricity",
+  "facWater": "Water",
+  "facBorewell": "Borewell",
+  "facDrainage": "Drainage",
+  "facFencing": "Fencing",
+  "facCompoundWall": "Compound wall",
+  "docPatta": "Patta",
+  "docChitta": "Chitta",
+  "docAdangal": "Adangal",
+  "docEc": "Encumbrance certificate (EC)",
+  "docFmb": "FMB sketch",
+  "docParent": "Parent document",
+  "docSaleDeed": "Sale deed",
+  "docApprovals": "Approvals",
+  "placeholderScreenBody": "{screen} screen is coming in a later stage.",
+  "@placeholderScreenBody": {
+    "placeholders": {
+      "screen": {
+        "type": "String"
+      }
+    }
+  },
+  "backToHome": "Back to Home",
+  "featureComingInStage": "{feature} is coming in a later stage.",
+  "@featureComingInStage": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "distCoimbatore": "Coimbatore",
+  "distErode": "Erode",
+  "distSalem": "Salem",
+  "distTiruppur": "Tiruppur",
+  "distMadurai": "Madurai",
+  "mediaTitle": "Media",
+  "mediaTabPhotos": "Photos {count}",
+  "@mediaTabPhotos": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mediaTabVideos": "Videos {count}",
+  "@mediaTabVideos": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mediaTabDocuments": "Documents {count}",
+  "@mediaTabDocuments": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mediaAdd": "Add media",
+  "mediaCoverChip": "Cover",
+  "mediaMissingBadge": "Missing",
+  "mediaFileMissingChip": "File missing",
+  "mediaLoadError": "Could not load media. Check storage access and try again.",
+  "mediaEmpty": "No media yet. Add photos, videos or documents.",
+  "mediaPermissionMsg": "Allow access to photos and files to view media for this property.",
+  "mediaOpenSettings": "Open settings",
+  "mediaLowStorageTitle": "Storage almost full",
+  "mediaLowStorageBody": "{mb} MB left. Videos may fail to save.",
+  "@mediaLowStorageBody": {
+    "placeholders": {
+      "mb": { "type": "int" }
+    }
+  },
+  "mediaManageStorage": "Manage storage",
+  "mediaMissingBannerTitle": "{count, plural, =1{1 file is missing} other{{count} files are missing}}",
+  "@mediaMissingBannerTitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mediaMissingBannerBody": "They were moved or deleted outside MY HOME.",
+  "mediaReview": "Review",
+  "mediaUploadingTitle": "{count, plural, =1{Adding 1 item} other{Adding {count} items}}",
+  "@mediaUploadingTitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mediaUploadingPct": "{pct}% complete",
+  "@mediaUploadingPct": {
+    "placeholders": {
+      "pct": { "type": "int" }
+    }
+  },
+  "mediaItemsAdded": "{count, plural, =1{1 item added} other{{count} items added}}",
+  "@mediaItemsAdded": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mediaUploadCancelled": "Upload cancelled",
+  "mediaViewerCounter": "{current} / {total}",
+  "@mediaViewerCounter": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "mediaPrevious": "Previous",
+  "mediaNext": "Next",
+  "mediaSetAsCover": "Set as cover",
+  "mediaAlreadyCover": "Already the cover photo",
+  "mediaCoverUpdated": "Cover photo updated",
+  "mediaDeletePhotoTitle": "Delete {name}?",
+  "@mediaDeletePhotoTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "mediaDeletePhotoBody": "This photo will be removed from {code} and from this phone. This cannot be undone.",
+  "@mediaDeletePhotoBody": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "mediaDeletePhotoConfirm": "Delete photo",
+  "mediaItemDeleted": "{name} deleted",
+  "@mediaItemDeleted": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "mediaDeleteVideoTitle": "Delete {name}?",
+  "@mediaDeleteVideoTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "mediaDeleteVideoBody": "This video will be removed from {code} and from this phone. This cannot be undone.",
+  "@mediaDeleteVideoBody": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "mediaDeleteVideoConfirm": "Delete video",
+  "mediaPlay": "Play",
+  "mediaPause": "Pause",
+  "mediaRewind10": "Back 10 seconds",
+  "mediaForward10": "Forward 10 seconds",
+  "mediaSeek": "Seek",
+  "mediaSrcTakePhoto": "Take photo",
+  "mediaSrcChooseGallery": "Choose from gallery",
+  "mediaSrcRecordVideo": "Record video",
+  "mediaSrcChooseVideo": "Choose video",
+  "mediaSrcAttachPdf": "Attach PDF",
+  "mediaPermSheetTitle": "Camera and photo access is off",
+  "mediaPermSheetBody": "Allow access in Android settings to {action}.",
+  "@mediaPermSheetBody": {
+    "placeholders": {
+      "action": { "type": "String" }
+    }
+  },
+  "mediaNotNow": "Not now",
+  "mediaLowSpaceVideoErr": "Not enough space to save a video. Free up space first.",
+  "mediaLargeVideoWarn": "Video is larger than 200 MB ({mb} MB) and may take extra storage.",
+  "@mediaLargeVideoWarn": {
+    "placeholders": {
+      "mb": { "type": "int" }
+    }
+  },
+  "mediaFileNotFoundTitle": "File not found",
+  "mediaFileNotFoundBody": "{name} is no longer on this phone. It may have been moved or deleted.",
+  "@mediaFileNotFoundBody": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "mediaLocateFile": "Locate file",
+  "mediaRemoveFromRecord": "Remove from record",
+  "mediaRemovePhotoTitle": "Remove {name}?",
+  "@mediaRemovePhotoTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "mediaRemovePhotoBody": "The record for this file will be removed from {code}. This cannot be undone.",
+  "@mediaRemovePhotoBody": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "mediaRemoveConfirm": "Remove file",
+  "mediaItemRemoved": "{name} removed",
+  "@mediaItemRemoved": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "mediaFileRelinked": "{name} linked",
+  "@mediaFileRelinked": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "mediaPdfMissingNotice": "{name} was not found on this phone",
+  "@mediaPdfMissingNotice": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "mediaOpensPdfNotice": "Opens {name} in your PDF app",
+  "@mediaOpensPdfNotice": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "mediaShareNotice": "Share sheet shows {name} before sending",
+  "@mediaShareNotice": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "mediaSavePropertyFirst": "Save the property first to open the media gallery.",
+  "mediaPdfBadge": "PDF",
+  "mediaPickerFailed": "Could not import selected media. Please try again.",
+  "contactsTitle": "Contacts",
+  "contactsOwnersTab": "Owners",
+  "contactsAddCustomer": "Add customer",
+  "contactsAddOwner": "Add owner",
+  "contactsEditCustomer": "Edit customer",
+  "contactsEditOwner": "Edit owner",
+  "contactsSaveCustomer": "Save customer",
+  "contactsSaveOwner": "Save owner",
+  "contactsCustomerSingular": "Customer",
+  "contactsOwnerSingular": "Owner",
+  "contactsDefaultCustomer": "this customer",
+  "contactsDefaultOwner": "this owner",
+  "contactsSaved": "Saved",
+  "contactsLoadCustomersError": "Could not load customers. Check storage access and try again.",
+  "contactsLoadOwnersError": "Could not load owners. Check storage access and try again.",
+  "contactsEmptyCustomers": "No customers yet. Add your first customer to get started.",
+  "contactsEmptyOwners": "No owners yet. Add your first owner to get started.",
+  "contactsMatchesCountChip": "{count, plural, =1{1 match} other{{count} matches}}",
+  "@contactsMatchesCountChip": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "contactsOwnerPropsChip": "{count, plural, =1{1 property} other{{count} properties}}",
+  "@contactsOwnerPropsChip": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "contactsOwnerPropertiesHeader": "Properties ({count})",
+  "@contactsOwnerPropertiesHeader": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "customerLookingTo": "Looking to",
+  "customerBuy": "Buy",
+  "customerRent": "Rent",
+  "customerBuyLong": "Buy a property",
+  "customerRentLong": "Rent a property",
+  "customerLastContact": "Last contact",
+  "customerPlace": "Place",
+  "customerPhone": "Phone",
+  "customerAlternate": "Alternate",
+  "customerNotes": "Notes",
+  "customerTabOverview": "Overview",
+  "customerTabRequirements": "Requirements",
+  "customerTabMatches": "Matches",
+  "customerBudget": "Budget",
+  "customerRentBudget": "Rent budget",
+  "customerPreferredVillages": "Preferred villages",
+  "customerSize": "Size",
+  "customerBudgetRange": "{min} to {max}",
+  "@customerBudgetRange": {
+    "placeholders": {
+      "min": { "type": "String" },
+      "max": { "type": "String" }
+    }
+  },
+  "customerSizeSqftRange": "{min} to {max} sq.ft",
+  "@customerSizeSqftRange": {
+    "placeholders": {
+      "min": { "type": "String" },
+      "max": { "type": "String" }
+    }
+  },
+  "customerSizeAcresRange": "{min} to {max} acres",
+  "@customerSizeAcresRange": {
+    "placeholders": {
+      "min": { "type": "String" },
+      "max": { "type": "String" }
+    }
+  },
+  "customerMatchesBestFirst": "{count, plural, =1{1 match, best first} other{{count} matches, best first}}",
+  "@customerMatchesBestFirst": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "customerNoMatches": "No matches yet. Add properties that fit this requirement.",
+  "customerFullMatch": "Full match",
+  "customerPartialMatch": "Partial match",
+  "matchReasonCategory": "Category match",
+  "matchReasonBudgetExact": "Budget fits",
+  "matchReasonBudgetNear": "Slightly outside budget",
+  "matchReasonVillage": "Preferred village",
+  "matchReasonDistrict": "Same district",
+  "matchReasonSizeExact": "Size fits",
+  "matchReasonSizeDiff": "Size differs",
+  "weightsButton": "Weights",
+  "weightsSheetTitle": "Matching weights",
+  "weightsSheetSubtitle": "Weights are normalised to 100%.",
+  "weightsLabelCategory": "Category",
+  "weightsLabelBudget": "Budget",
+  "weightsLabelLocation": "Location",
+  "weightsLabelSize": "Size",
+  "weightsSave": "Save weights",
+  "weightsReset": "Reset to default",
+  "weightsSaved": "Matching weights saved",
+  "weightsErrorZero": "Set at least one weight above zero",
+  "callingCustomerNotice": "Calling {name}",
+  "@callingCustomerNotice": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "openingWhatsAppChatNotice": "Opening WhatsApp chat with {name}",
+  "@openingWhatsAppChatNotice": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "contactSecContact": "Contact",
+  "contactSecRequirement": "Requirement",
+  "contactSecAddress": "Address",
+  "contactFieldFullName": "Full name",
+  "contactFieldMinBudget": "Minimum budget",
+  "contactFieldMaxBudget": "Maximum budget",
+  "contactFieldVillagesHelp": "Separate with commas",
+  "contactFieldPhoneHelp": "10 digits",
+  "contactErrMaxBudget": "Maximum budget must be at least the minimum",
+  "contactRentPerMonth": "{price} per month",
+  "@contactRentPerMonth": {
+    "placeholders": { "price": { "type": "String" } }
+  },
+  "sortAreaLargeSmall": "Area: large to small",
+  "searchHint": "Code, village, district or category",
+  "searchSemanticLabel": "Search properties",
+  "searchClear": "Clear search",
+  "searchFilters": "Filters",
+  "searchRecentTitle": "Recent searches",
+  "searchClearAll": "Clear all",
+  "searchNoRecent": "No recent searches. Search by code, village or district.",
+  "searchSavedRecent": "Search saved to recent",
+  "searchRemoveRecent": "Remove {query}",
+  "@searchRemoveRecent": {
+    "placeholders": { "query": { "type": "String" } }
+  },
+  "searchResultsCount": "{count, plural, =1{1 result} other{{count} results}}",
+  "@searchResultsCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "searchSearching": "Searching",
+  "searchError": "Could not search properties. Check storage access and try again.",
+  "searchNoMatchesQuery": "No properties match \"{query}\". Try fewer filters.",
+  "@searchNoMatchesQuery": {
+    "placeholders": { "query": { "type": "String" } }
+  },
+  "searchNoMatchesFilters": "No properties match these filters. Try fewer filters.",
+  "searchClearFiltersBtn": "Clear search and filters",
+  "searchSelectCompareAria": "Select {code} to compare",
+  "@searchSelectCompareAria": {
+    "placeholders": { "code": { "type": "String" } }
+  },
+  "searchCompareHintMax": "Maximum of 5 reached",
+  "searchCompareHintUpTo5": "Up to 5 can be compared",
+  "searchCompareLimitMsg": "You can compare up to 5 properties. Remove one to add another.",
+  "searchCompareMinMsg": "At least 2 properties are needed to compare",
+  "filterReset": "Reset",
+  "filterDistrict": "District",
+  "filterPriceRange": "Price range",
+  "filterMinHint": "Min",
+  "filterMaxHint": "Max",
+  "filterMinPriceLabel": "Minimum price",
+  "filterMaxPriceLabel": "Maximum price",
+  "filterAny": "Any",
+  "filterPriceHelperEmpty": "Leave empty for any price.",
+  "filterShowResults": "{count, plural, =1{Show 1 result} other{Show {count} results}}",
+  "@filterShowResults": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "compareTitleCount": "Compare ({count})",
+  "@compareTitleCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "compareBestSubtitle": "Highlighted cell is the best value in that row.",
+  "compareBestTag": "Best",
+  "compareRowPhoto": "Photo",
+  "compareRowAskingPrice": "Asking price",
+  "compareRowPricePerSqft": "Price per sq.ft",
+  "compareRowArea": "Area",
+  "compareRowCategory": "Category",
+  "compareRowLocation": "Location",
+  "compareRowStatus": "Status",
+  "compareRowVerifiedDocs": "Verified documents",
+  "compareDocsOfEight": "{count} of 8",
+  "@compareDocsOfEight": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "compareRowFacing": "Facing",
+  "compareAddAnother": "Add another",
+  "compareExportPdf": "Export PDF",
+  "comparePdfComingNotice": "PDF wizard opens with Comparison selected (Batch 7)",
+  "pdfStepSubtitle": "Step {step} of 4 · {label}",
+  "@pdfStepSubtitle": {
+    "placeholders": {
+      "step": { "type": "int" },
+      "label": { "type": "String" }
+    }
+  },
+  "pdfStepType": "Report type",
+  "pdfStepFields": "Fields",
+  "pdfStepPhotos": "Photos",
+  "pdfStepPreview": "Preview",
+  "pdfFromProperty": "From {code} · {name}",
+  "@pdfFromProperty": {
+    "placeholders": {
+      "code": { "type": "String" },
+      "name": { "type": "String" }
+    }
+  },
+  "pdfFromCompare": "Compare screen · {count} properties",
+  "@pdfFromCompare": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "pdfTypeSingleTitle": "Single property",
+  "pdfTypeSingleDesc": "Details and photos for one property, for a customer.",
+  "pdfTypeCompareTitle": "Comparison",
+  "pdfTypeCompareDesc": "Side-by-side table of 2 to 5 properties, for a customer.",
+  "pdfTypeBrochureTitle": "Brochure",
+  "pdfTypeBrochureDesc": "One-page marketing sheet with a hero photo, for a customer.",
+  "pdfTypeInternalTitle": "Internal",
+  "pdfTypeInternalDesc": "Full record with owner and remarks. Marked CONFIDENTIAL.",
+  "pdfConfidentialChip": "CONFIDENTIAL",
+  "pdfInternalTypeWarning": "Internal reports include owner contact and private remarks. Do not share them with customers.",
+  "pdfContinue": "Continue",
+  "pdfIncludeInPdf": "Include in the PDF",
+  "pdfRowsToShow": "Rows to show",
+  "pdfPrivateFieldsHeading": "Private fields",
+  "pdfPrivateTag": "Private",
+  "pdfResetSafeDefaults": "Reset to safe defaults",
+  "pdfFieldNameAndCode": "Name and code",
+  "pdfFieldLocation": "Location",
+  "pdfFieldArea": "Area",
+  "pdfFieldAskingPrice": "Asking price",
+  "pdfFieldPricePerUnit": "Price per unit",
+  "pdfFieldFacilities": "Facilities",
+  "pdfFieldDocuments": "Legal document status",
+  "pdfFieldDescription": "Description",
+  "pdfFieldOwnerContact": "Owner name and phone",
+  "pdfFieldRemarks": "Internal remarks",
+  "pdfFieldNegotiation": "Negotiation price",
+  "pdfFieldBrokerage": "Brokerage details",
+  "pdfInternalConfidentialNote": "This report is marked CONFIDENTIAL on every page.",
+  "pdfCustomerPrivacyNote": "Owner contact, internal remarks, negotiation price and brokerage are never included in customer PDFs. Choose the Internal report type if you need them.",
+  "pdfChoosePhotos": "Choose photos",
+  "pdfPhotosLimitNote": "Up to {limit}. The first photo is the cover. {selected} selected.",
+  "@pdfPhotosLimitNote": {
+    "placeholders": {
+      "limit": { "type": "int" },
+      "selected": { "type": "int" }
+    }
+  },
+  "pdfComparePhotosNote": "Comparison reports use the cover photo of each property. No photo selection is needed.",
+  "pdfKeepOnePhoto": "Keep at least 1 photo, or go back and choose another type",
+  "pdfMaxPhotosNotice": "You can include up to {limit} photos in this report",
+  "@pdfMaxPhotosNotice": {
+    "placeholders": { "limit": { "type": "int" } }
+  },
+  "pdfPageOf": "Page {page} of {total}",
+  "@pdfPageOf": {
+    "placeholders": {
+      "page": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "pdfPrevPage": "Previous page",
+  "pdfNextPage": "Next page",
+  "pdfGenerating": "Generating preview",
+  "pdfGenerateError": "Could not generate the PDF. Check free storage and try again.",
+  "pdfPagesCount": "{count, plural, =1{1 page} other{{count} pages}}",
+  "@pdfPagesCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "pdfBtnSave": "Save",
+  "pdfBtnPrint": "Print",
+  "pdfSavedTo": "Saved to Documents/MY HOME/{filename}",
+  "@pdfSavedTo": {
+    "placeholders": { "filename": { "type": "String" } }
+  },
+  "pdfPrintNotice": "Android print dialog opened. Nothing prints until you confirm.",
+  "pdfPrintFailed": "Could not open print dialog on this device.",
+  "pdfConfidentialBanner": "CONFIDENTIAL · INTERNAL USE ONLY",
+  "pdfHeaderInternal": "Internal property record",
+  "pdfHeaderSingle": "Property report",
+  "pdfHeaderBrochure": "Property brochure",
+  "pdfHeaderCompare": "Property comparison",
+  "pdfComparisonOfCount": "Comparison of {count} properties",
+  "@pdfComparisonOfCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "pdfInternalBoxTitle": "Internal. Not for customers",
+  "pdfEnquiriesTitle": "Enquiries",
+  "pdfGeneratedOn": "Generated {date}",
+  "@pdfGeneratedOn": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "pdfShareThisIncludes": "This PDF includes",
+  "pdfShareNotIncluded": "Not included",
+  "pdfSharePrivateExcluded": "{fields}. These stay private in customer PDFs.",
+  "@pdfSharePrivateExcluded": {
+    "placeholders": { "fields": { "type": "String" } }
+  },
+  "pdfShareInternalWarn": "Marked CONFIDENTIAL. It includes owner contact and internal remarks.",
+  "pdfShareInternalAck": "I understand this report is for internal use only",
+  "pdfShareDisclaimer": "MY HOME opens the Android share sheet. It cannot send the file itself or confirm that it was sent.",
+  "pdfShareChooseApp": "Choose app",
+  "pdfShareOpened": "Android share sheet opened. MY HOME cannot confirm whether the file was sent.",
+  "pdfCompareUnavailable": "Select 2 to 5 properties from Search or Properties to build a comparison PDF.",
+  "scheduleTitle": "Schedule",
+  "scheduleTodayDate": "Today, {date}",
+  "@scheduleTodayDate": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "scheduleTabReminders": "Reminders",
+  "scheduleTabVisits": "Visits",
+  "scheduleTabBrokerage": "Brokerage",
+  "scheduleAddReminder": "Add reminder",
+  "scheduleScheduleVisit": "Schedule visit",
+  "scheduleAddBrokerage": "Add brokerage",
+  "scheduleAllUpcoming": "All upcoming",
+  "scheduleFilterDay": "Day",
+  "scheduleFilterAll": "All",
+  "scheduleAllDay": "All day",
+  "scheduleOverdue": "Overdue",
+  "scheduleGroupCalls": "Calls",
+  "scheduleGroupVisits": "Site visits",
+  "scheduleGroupDocuments": "Documents",
+  "scheduleGroupPayments": "Payments",
+  "scheduleDone": "Done",
+  "scheduleSnooze": "Snooze",
+  "scheduleDelete": "Delete",
+  "scheduleMarkDoneLabel": "Mark done",
+  "scheduleMarkNotDoneLabel": "Mark not done",
+  "scheduleMarkedDoneToast": "Marked done: {title}",
+  "@scheduleMarkedDoneToast": {
+    "placeholders": { "title": { "type": "String" } }
+  },
+  "scheduleSnoozeInOneHour": "In 1 hour",
+  "scheduleSnoozeTomorrowMorning": "Tomorrow, 9:00 AM",
+  "scheduleSnoozeNextWeek": "Next week",
+  "scheduleSnoozedToast": "Snoozed to {when}",
+  "@scheduleSnoozedToast": {
+    "placeholders": { "when": { "type": "String" } }
+  },
+  "scheduleDeleteReminderTitle": "Delete \"{title}\"?",
+  "@scheduleDeleteReminderTitle": {
+    "placeholders": { "title": { "type": "String" } }
+  },
+  "scheduleDeleteReminderBody": "This reminder will be removed. This cannot be undone.",
+  "scheduleDeleteReminderConfirm": "Delete reminder",
+  "scheduleReminderDeletedToast": "Reminder deleted",
+  "scheduleEmptyDay": "Nothing scheduled for {date}. Add a reminder for this day.",
+  "@scheduleEmptyDay": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "scheduleEmptyReminders": "No reminders yet. Add a reminder to follow up on time.",
+  "scheduleEmptyVisits": "No visits yet. Schedule your first site visit.",
+  "scheduleEmptyBrokerage": "No brokerage records yet. Add your first deal.",
+  "scheduleLoadError": "Could not load {section}. Check storage access and try again.",
+  "@scheduleLoadError": {
+    "placeholders": { "section": { "type": "String" } }
+  },
+  "scheduleUpcomingSection": "Upcoming · {count}",
+  "@scheduleUpcomingSection": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "schedulePastSection": "Past · {count}",
+  "@schedulePastSection": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "scheduleNoUpcomingVisits": "No upcoming visits.",
+  "scheduleVisitUpcomingChip": "Upcoming",
+  "scheduleVisitNoFeedbackChip": "No feedback",
+  "scheduleVisitAddFeedback": "Add feedback",
+  "scheduleVisitMarkAndFeedback": "Mark visited and add feedback",
+  "scheduleFeedbackSheetTitle": "Visit feedback",
+  "scheduleFeedbackPrompt": "How did the visit go",
+  "scheduleFeedbackRatingLabel": "Rating from 1 to 5",
+  "scheduleFeedbackStarCount": "{rating} of 5",
+  "@scheduleFeedbackStarCount": {
+    "placeholders": { "rating": { "type": "int" } }
+  },
+  "scheduleFeedbackRatingError": "Select a rating from 1 to 5",
+  "scheduleFeedbackOutcome": "Outcome",
+  "scheduleOutcomeInterested": "Interested",
+  "scheduleOutcomeNeedsTime": "Needs time",
+  "scheduleOutcomeLowerPrice": "Wants lower price",
+  "scheduleOutcomeNotInterested": "Not interested",
+  "scheduleFeedbackComments": "Comments",
+  "scheduleFeedbackCommentsHelp": "Internal. Not included in customer PDFs.",
+  "scheduleFeedbackSave": "Save feedback",
+  "scheduleFeedbackSavedToast": "Feedback saved for {customer}",
+  "@scheduleFeedbackSavedToast": {
+    "placeholders": { "customer": { "type": "String" } }
+  },
+  "brokerageStatExpected": "Expected",
+  "brokerageStatReceived": "Received",
+  "brokerageStatPending": "Pending",
+  "brokerageCollectedSoFar": "Collected so far",
+  "brokerageDealsHeading": "Deals",
+  "brokerageAllTime": "All months",
+  "brokerageBuyer": "Buyer",
+  "brokerageSeller": "Seller",
+  "brokerageStatusReceived": "Received",
+  "brokerageStatusPartial": "Partial",
+  "brokerageStatusPending": "Pending",
+  "brokerageSalePriceSummary": "Sale price {price} · {rate}",
+  "@brokerageSalePriceSummary": {
+    "placeholders": {
+      "price": { "type": "String" },
+      "rate": { "type": "String" }
+    }
+  },
+  "brokerageRecordPayment": "Record payment",
+  "brokerageRecordPaymentTitle": "Record brokerage payment",
+  "brokerageAmountRupees": "Payment amount",
+  "brokeragePaymentExceedsPending": "Amount cannot exceed pending brokerage ({pending})",
+  "@brokeragePaymentExceedsPending": {
+    "placeholders": { "pending": { "type": "String" } }
+  },
+  "brokeragePaymentRecordedToast": "Payment recorded",
+  "scheduleSectionReminder": "Reminder",
+  "scheduleSectionVisit": "Visit",
+  "scheduleSectionDeal": "Deal",
+  "scheduleSectionBrokerage": "Brokerage",
+  "scheduleSectionNotes": "Notes",
+  "scheduleFieldTitle": "Title",
+  "scheduleFieldType": "Type",
+  "scheduleFieldDate": "Date",
+  "scheduleFieldTime": "Time",
+  "scheduleFieldRelatedProperty": "Related property",
+  "scheduleFieldRepeat": "Repeat",
+  "scheduleFieldProperty": "Property",
+  "scheduleFieldCustomer": "Customer",
+  "scheduleFieldBrokerageFrom": "Brokerage from",
+  "scheduleFieldSalePrice": "Sale price",
+  "scheduleFieldCalculatedAs": "Calculated as",
+  "scheduleFieldRateOrAmount": "Rate or amount",
+  "scheduleFieldBrokerageAmount": "Brokerage amount",
+  "scheduleFieldReceivedSoFar": "Received so far",
+  "scheduleTypeCall": "Call",
+  "scheduleTypeVisit": "Visit",
+  "scheduleTypeDocument": "Document",
+  "scheduleTypePayment": "Payment",
+  "scheduleRepeatNone": "Does not repeat",
+  "scheduleRepeatDaily": "Daily",
+  "scheduleRepeatWeekly": "Weekly",
+  "scheduleCalcPercentage": "Percentage",
+  "scheduleCalcFixed": "Fixed amount",
+  "scheduleNoneOption": "None",
+  "scheduleDateHelpMin": "Not earlier than {date}",
+  "@scheduleDateHelpMin": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "scheduleDateBeforeTodayError": "Date cannot be before {date}",
+  "@scheduleDateBeforeTodayError": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "scheduleRateHelpPct": "Percentage of sale price",
+  "scheduleBrokerageAutoHint": "Enter sale price and rate",
+  "scheduleSaveReminderBtn": "Save reminder",
+  "scheduleSaveBrokerageBtn": "Save brokerage",
+  "scheduleReminderAddedToast": "Reminder added",
+  "scheduleVisitScheduledToast": "Visit scheduled",
+  "scheduleBrokerageSavedToast": "Brokerage saved",
+  "scheduleValidationEnterTitle": "Enter the title",
+  "scheduleValidationSelectProperty": "Select the property",
+  "scheduleValidationSelectCustomer": "Select the customer",
+  "scheduleValidationEnterDate": "Enter the date",
+  "scheduleValidationEnterTime": "Enter the time",
+  "scheduleValidationEnterAboveZero": "Enter a number above zero",
+  "scheduleValidationReceivedExceeds": "Received amount cannot be more than the brokerage",
+  "scheduleDiscardBody": "Your changes to this {item} will be lost.",
+  "@scheduleDiscardBody": {
+    "placeholders": { "item": { "type": "String" } }
+  },
+  "scheduleNotificationInexactNotice": "Reminder saved. Exact alarms are disabled on this device, so notifications may arrive slightly later.",
+  "scheduleNotificationChannelName": "Reminders",
+  "scheduleNotificationChannelDesc": "Follow-up calls, site visits, documents and brokerage reminders",
+  "moreScheduleTitle": "Schedule",
+  "moreScheduleSubtitle": "Reminders, site visits and brokerage tracking",
+  "moreSettingsPlaceholder": "Settings & Backup",
+  "moreSettingsSubtitle": "Preferences, backup and security (coming in Batch 9)",
+  "moreSectionWork": "Work",
+  "moreSectionData": "Data",
+  "moreSectionApp": "App",
+  "moreAgentSubtitle": "MY HOME 1.0.0 · Offline · Data stays on this phone",
+  "moreRemindersAndVisits": "Reminders and visits",
+  "moreBrokerage": "Brokerage",
+  "moreBackupAndRestore": "Backup and restore",
+  "moreLastBackupLabel": "Last {date}",
+  "@moreLastBackupLabel": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "moreBackupNever": "Not yet",
+  "moreStorageUsage": "Storage usage",
+  "moreSettings": "Settings",
+  "moreAppLock": "App lock",
+  "moreAbout": "About",
+  "moreStatusOn": "On",
+  "moreStatusOff": "Off",
+  "settingsSectionAppearance": "Appearance",
+  "settingsSectionDefaults": "Defaults",
+  "settingsSectionCustomise": "Customise",
+  "settingsSectionAlertsSecurity": "Alerts and security",
+  "settingsSectionAbout": "About",
+  "settingsTheme": "Theme",
+  "settingsThemeSystem": "System",
+  "settingsThemeLight": "Light",
+  "settingsThemeDark": "Dark",
+  "settingsLanguage": "Language",
+  "settingsLangEnglish": "English",
+  "settingsLangTamil": "தமிழ்",
+  "settingsCurrency": "Currency",
+  "settingsCurrencyIndian": "Indian grouping (₹12,50,000)",
+  "settingsCurrencyIndianShort": "Indian grouping",
+  "settingsCurrencyPlain": "Plain digits (₹1250000)",
+  "settingsCurrencyPlainShort": "Plain digits",
+  "settingsDefaultAreaUnit": "Default area unit",
+  "settingsMatchingWeights": "Matching weights",
+  "settingsCustomCategories": "Custom categories and fields",
+  "settingsCategoriesCount": "{count, plural, =1{1 category} other{{count} categories}}",
+  "@settingsCategoriesCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "settingsPdfBranding": "PDF branding",
+  "settingsNotifications": "Notifications",
+  "settingsAboutVersion": "Version 1.0.0",
+  "notifPermissionNote": "Notification permission is allowed in Android settings.",
+  "notifSectionTitle": "Remind me about",
+  "notifReminders": "Reminders",
+  "notifRemindersDesc": "At the scheduled time",
+  "notifSiteVisits": "Site visits",
+  "notifSiteVisitsDesc": "1 hour before",
+  "notifOverdueSummary": "Overdue summary",
+  "notifOverdueSummaryDesc": "Every day at 9:00 AM",
+  "notifPendingBrokerage": "Pending brokerage",
+  "notifPendingBrokerageDesc": "Every Monday",
+  "catsIntro": "Add your own property categories with the fields you need. They appear in Add property.",
+  "catsYourCategories": "Your categories",
+  "catsEmpty": "No custom categories yet. Add one to get started.",
+  "catsAddButton": "Add category",
+  "catsNewTitle": "New category",
+  "catsEditTitle": "Edit category",
+  "catsFieldsCount": "{count, plural, =1{1 field} other{{count} fields}}",
+  "@catsFieldsCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "catsNameLabel": "Category name",
+  "catsNameHelp": "For example Farm houses",
+  "catsFieldsHeading": "Fields",
+  "catsFieldNameHint": "Field name",
+  "catsFieldTypeLabel": "Field type",
+  "catsFieldRequired": "Required",
+  "catsRemoveFieldLabel": "Remove field",
+  "catsAddField": "Add field",
+  "catsDeleteCategory": "Delete category",
+  "catsSaveCategory": "Save category",
+  "catsMaxFieldsToast": "A category can have up to 12 fields",
+  "catsMinFieldsToast": "A category needs at least 1 field",
+  "catsDeleteDialogTitle": "Delete {name}?",
+  "@catsDeleteDialogTitle": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "catsDeleteDialogBody": "This category and its field setup will be removed. Properties already saved in it keep their data.",
+  "catsDeletedToast": "Category deleted",
+  "catsSavedToast": "Category saved",
+  "catsErrNameEmpty": "Enter the category name",
+  "catsErrNameDuplicate": "A category with this name already exists",
+  "catsErrFieldEmpty": "Enter the field name",
+  "catsErrFieldDuplicate": "Field names must be different",
+  "catsTypeText": "Text",
+  "catsTypeNumber": "Number",
+  "catsTypeDate": "Date",
+  "catsTypeYesNo": "Yes or no",
+  "catsTypeChoice": "Choice",
+  "brandPreviewLabel": "Preview",
+  "brandBusinessName": "Business name",
+  "brandBusinessNameHelp": "Shown at the top of every customer PDF",
+  "brandTagline": "Tagline",
+  "brandPhone": "Phone",
+  "brandPhoneHelp": "Your own number, not the owner's",
+  "brandLogo": "Logo",
+  "brandLogoAdded": "Added",
+  "brandLogoNotAdded": "Not added",
+  "brandShowMark": "Show MY HOME mark in footer",
+  "brandSave": "Save branding",
+  "brandSavedToast": "PDF branding saved",
+  "brandErrName": "Enter the business name",
+  "brandErrPhone": "Phone number must have 10 digits",
+  "lockInfoNote": "Lock MY HOME with a 4-digit PIN. Owner numbers and records stay hidden until you unlock.",
+  "lockStatusHeading": "Status",
+  "lockWarnNote": "If you forget the PIN, the data cannot be recovered without a backup. Create a backup first.",
+  "lockWarnNoteShort": "If you forget the PIN, the data cannot be recovered without a backup.",
+  "lockSetupButton": "Set up app lock",
+  "lockChangePin": "Change PIN",
+  "lockFingerprintToggle": "Unlock with fingerprint",
+  "lockAfterLabel": "Lock after",
+  "lockAfterImmediately": "Immediately",
+  "lockAfterOneMinute": "1 minute",
+  "lockAfterFiveMinutes": "5 minutes",
+  "lockTurnOffButton": "Turn off app lock",
+  "lockTurnOffDialogTitle": "Turn off app lock?",
+  "lockTurnOffDialogBody": "Anyone who opens this phone will be able to see your records and owner numbers.",
+  "lockTurnOffKeep": "Keep lock on",
+  "lockTurnOffConfirm": "Turn off",
+  "lockOnToast": "App lock is on",
+  "lockOffToast": "App lock is off",
+  "pinCreateTitle": "Create PIN",
+  "pinConfirmTitle": "Confirm PIN",
+  "pinCreatePrompt": "Choose a 4-digit PIN.",
+  "pinConfirmPrompt": "Enter the PIN again to confirm.",
+  "pinMismatchError": "PINs do not match. Try again.",
+  "pinBackspaceLabel": "Delete",
+  "storageUsingLabel": "MY HOME is using",
+  "storagePhotos": "Photos",
+  "storageVideos": "Videos",
+  "storageDocuments": "Documents",
+  "storageDatabase": "Database",
+  "storageFreeOnPhone": "Free on this phone",
+  "storageReviewLargeVideos": "Review large videos",
+  "storageLargeVideosInfo": "{count} large videos on this phone",
+  "@storageLargeVideosInfo": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "storageClearCache": "Clear cache ({mb} MB)",
+  "@storageClearCache": {
+    "placeholders": { "mb": { "type": "int" } }
+  },
+  "storageClearCacheZero": "Clear cache",
+  "storageClearCacheTitle": "Clear cache?",
+  "storageClearCacheBody": "{mb} MB of temporary files will be removed. Your records and media are not affected.",
+  "@storageClearCacheBody": {
+    "placeholders": { "mb": { "type": "int" } }
+  },
+  "storageClearCacheConfirm": "Clear cache",
+  "storageCacheClearedToast": "Cache cleared. {mb} MB freed",
+  "@storageCacheClearedToast": {
+    "placeholders": { "mb": { "type": "int" } }
+  },
+  "backupReminderWarn": "Back up regularly. All data lives only on this phone.",
+  "backupLastBackup": "Last backup",
+  "backupSizeLabel": "Size",
+  "backupSizePhoneSuffix": "{size} · stored on this phone",
+  "@backupSizePhoneSuffix": {
+    "placeholders": { "size": { "type": "String" } }
+  },
+  "backupCreateSection": "Create backup",
+  "backupIncludeMedia": "Include photos and videos",
+  "backupEstimateWithMedia": "About {size}",
+  "@backupEstimateWithMedia": {
+    "placeholders": { "size": { "type": "String" } }
+  },
+  "backupEstimateNoMedia": "About {size}, without media",
+  "@backupEstimateNoMedia": {
+    "placeholders": { "size": { "type": "String" } }
+  },
+  "backupProtectPassword": "Protect with a password",
+  "backupOptional": "Optional",
+  "backupPasswordLabel": "Password",
+  "backupPasswordHelp": "At least 6 characters",
+  "backupConfirmPasswordLabel": "Confirm password",
+  "backupPasswordWarn": "If you forget this password, the backup cannot be opened. MY HOME cannot reset it.",
+  "backupRestoreFromButton": "Restore from a backup",
+  "backupCreateButton": "Create backup",
+  "backupCreatingLabel": "Creating backup",
+  "backupCreatedTitle": "Backup created",
+  "backupPasswordProtectedTag": "Password protected",
+  "backupSavedOnPhoneNote": "Saved on this phone. Copy it to another place to keep it safe.",
+  "backupShareFileButton": "Share backup file",
+  "backupShareNotice": "Android share sheet opened. MY HOME cannot confirm the file was sent.",
+  "backupErrPasswordLength": "Password must have at least 6 characters",
+  "backupErrPasswordMatch": "Passwords do not match",
+  "restoreTitle": "Restore",
+  "restoreWarnBanner": "Restoring replaces all data on this phone. Create a backup of the current data first.",
+  "restoreChooseCardPrompt": "Choose a MY HOME backup file from this phone.",
+  "restoreChooseFileButton": "Choose backup file",
+  "restorePasswordPrompt": "This backup is password protected.",
+  "restorePasswordField": "Backup password",
+  "restoreContinueButton": "Continue",
+  "restoreErrPasswordEmpty": "Enter the backup password",
+  "restoreErrPasswordWrong": "Incorrect password. Try again.",
+  "restoreCheckFormat": "File format",
+  "restoreCheckChecksum": "Checksum",
+  "restoreCheckVersion": "Data version",
+  "restoreStatusWaiting": "Waiting",
+  "restoreStatusPassed": "Passed",
+  "restoreStatusFailed": "Failed",
+  "restoreDamagedTitle": "This backup file is damaged",
+  "restoreDamagedBody": "It cannot be restored. Your current data was not changed.",
+  "restoreNewerVersionBody": "This backup was created by a newer version of MY HOME and cannot be restored here.",
+  "restoreChooseAnotherButton": "Choose another file",
+  "restoreContainsHeading": "This backup contains",
+  "restoreCreatedLabel": "Created",
+  "restoreAppVersionLabel": "App version",
+  "restoreReplaceWarn": "Current data on this phone will be replaced. This cannot be undone.",
+  "restoreConfirmButton": "Restore this backup",
+  "restoreDialogTitle": "Restore {filename}?",
+  "@restoreDialogTitle": {
+    "placeholders": { "filename": { "type": "String" } }
+  },
+  "restoreDialogBody": "Your current {properties} properties, {customers} customers and all media will be replaced by this backup. This cannot be undone.",
+  "@restoreDialogBody": {
+    "placeholders": {
+      "properties": { "type": "int" },
+      "customers": { "type": "int" }
+    }
+  },
+  "restoreDialogConfirm": "Replace data",
+  "restoreRestoringLabel": "Restoring",
+  "restoreCompleteTitle": "Restore complete",
+  "restoreCompleteBody": "{properties} properties, {customers} customers and {owners} owners are back on this phone.",
+  "@restoreCompleteBody": {
+    "placeholders": {
+      "properties": { "type": "int" },
+      "customers": { "type": "int" },
+      "owners": { "type": "int" }
+    }
+  },
+  "restoreDoneButton": "Done",
+  "aboutTagline": "Your Property. Your Records. Your Business.",
+  "aboutDetailsHeading": "Details",
+  "aboutVersion": "Version",
+  "aboutVersionValue": "1.0.0 (build 1)",
+  "aboutStorage": "Data storage",
+  "aboutStorageValue": "This phone only",
+  "aboutNetwork": "Network access",
+  "aboutNetworkValue": "None",
+  "aboutOfflineNote": "MY HOME works fully offline. No record leaves this phone unless you share a file yourself.",
+  "formFieldPurpose": "Purpose",
+  "purposeSale": "Sale",
+  "purposeRent": "Rent",
+  "purposeLease": "Lease",
+  "formFieldDescription": "Description",
+  "formFieldCity": "City / town",
+  "formFieldStreet": "Street / area",
+  "formFieldLandmark": "Landmark",
+  "formFieldMapLink": "Map link",
+  "formFieldRoadWidth": "Road width",
+  "formFieldRoadAccess": "Road access",
+  "formFieldLandShape": "Land shape",
+  "formFieldPlotNumber": "Plot number",
+  "formFieldLayoutName": "Layout name",
+  "formFieldFlatNumber": "Flat number",
+  "formFieldUds": "UDS",
+  "formFieldBuilder": "Builder name",
+  "formFieldRera": "RERA number",
+  "formFieldLeaseDuration": "Lease duration",
+  "formFieldGuidelineValue": "Guideline value",
+  "formFieldMarketValue": "Market value",
+  "formFieldBankLoan": "Bank loan available",
+  "formFieldBankName": "Bank name",
+  "formFieldLoanNotes": "Loan notes",
+  "formCustomFieldsSection": "Custom category fields",
+  "formErrGpsRange": "Enter valid coordinates (lat -90 to 90, lng -180 to 180)",
+  "formErrConstructionYear": "Year must be between 1900 and {year}",
+  "@formErrConstructionYear": {
+    "placeholders": { "year": { "type": "int" } }
+  },
+  "formYes": "Yes",
+  "formNo": "No",
+  "formUnknown": "Unknown",
+  "formDraftFoundTitle": "Saved draft found",
+  "formDraftFoundBody": "Restore your unfinished changes saved at {time}?",
+  "@formDraftFoundBody": {
+    "placeholders": { "time": { "type": "String" } }
+  },
+  "formRestoreDraft": "Restore draft",
+  "formStartFresh": "Start fresh",
+  "formDraftRestored": "Draft restored",
+  "formGpsUnavailable": "Location unavailable on this device. Enter coordinates manually if needed.",
+  "propertiesActiveTab": "Active",
+  "propertiesArchivedTab": "Archived",
+  "actionUnarchive": "Unarchive",
+  "actionShortlist": "Shortlist",
+  "actionShortlisted": "Shortlisted",
+  "propertyUnarchived": "{code} moved back to active properties",
+  "@propertyUnarchived": {
+    "placeholders": { "code": { "type": "String" } }
+  },
+  "propertiesUnarchived": "Properties restored",
+  "detailAddNote": "Add note",
+  "detailNoteHint": "Write an observation or follow-up note",
+  "detailNoteSaved": "Note saved",
+  "detailSaveNote": "Save note",
+  "detailStatusSnapshot": "Status · {status}",
+  "@detailStatusSnapshot": {
+    "placeholders": { "status": { "type": "String" } }
+  },
+  "categoryCustomSavedTitle": "Your custom categories",
+  "categoryFieldsCountLabel": "{count, plural, =1{1 field} other{{count} fields}}",
+  "@categoryFieldsCountLabel": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "categoryManageCustom": "Manage custom categories",
+  "docOther": "Other",
+  "mediaChooseDocType": "Document type",
+  "mediaEditCaption": "Edit caption",
+  "mediaCaptionHint": "Add a note or label (optional)",
+  "mediaCaptionSaved": "Caption saved",
+  "mediaLowStorageAddWarn": "Low storage on this phone (< 200 MB free). Free up space if saving fails."
+}

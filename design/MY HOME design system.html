@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MY HOME design system</title>
+<style>
+/* SAMPLE DATA FOR DESIGN ONLY */
+/* ===== DESIGN CORE (identical in every file) ===== */
+:root{
+--bg:#F5F7FA;--surface:#FFFFFF;--border:#E3E8EF;--primary:#1B4DB1;--primary-press:#153C8C;--primary-tint:#E8EFFB;--on-primary:#FFFFFF;
+--text:#0F2342;--text2:#5B6B82;--disabled:#9AA6B8;--success:#1E8E5A;--success-tint:#E6F4EC;--warning:#B7791F;--warning-tint:#FBF1DD;
+--error:#C53030;--error-tint:#FBE9E9;--on-error:#FFFFFF;--neutral-tint:#EDF0F5;--sold-bg:#0F2342;--sold-fg:#FFFFFF;--ph:#E9EDF3;--ph-line:#B8C2D1;
+--scrim:rgba(15,35,66,.45);--shadow:0 1px 2px rgba(15,35,66,.06);
+--r-card:12px;--r-ctl:10px;--r-chip:8px;--sp-1:8px;--sp-2:16px;--sp-3:24px;--gap-card:12px;--margin:16px;--touch:48px;
+--fs-title:24px;--lh-title:32px;--fs-head:20px;--lh-head:28px;--fs-strong:16px;--lh-strong:24px;--fs-body:14px;--lh-body:20px;--fs-cap:12px;--lh-cap:16px;
+--dur:180ms;--font:Roboto,"Noto Sans","Noto Sans Tamil",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme="dark"]{
+--bg:#0E1013;--surface:#171A1F;--border:#2A2F37;--primary:#5B8DEF;--primary-press:#7BA3F5;--primary-tint:#1B2740;--on-primary:#0E1013;
+--text:#E9ECF1;--text2:#A1A9B6;--disabled:#5E6672;--success:#3DB27D;--success-tint:#12301F;--warning:#E0A94A;--warning-tint:#33280F;
+--error:#EF7B7B;--error-tint:#3A1A1E;--on-error:#0E1013;--neutral-tint:#20242B;--sold-bg:#E9ECF1;--sold-fg:#0E1013;--ph:#1D2127;--ph-line:#3E4551;
+--scrim:rgba(0,0,0,.6);--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-body)/var(--lh-body) var(--font);font-variant-numeric:tabular-nums;
+padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+button,input{font:inherit;color:inherit}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.sm{width:20px;height:20px}
+.t-title{font:600 var(--fs-title)/var(--lh-title) var(--font)}.t-head{font:600 var(--fs-head)/var(--lh-head) var(--font)}
+.t-strong{font:500 var(--fs-strong)/var(--lh-strong) var(--font)}.t-body{font:400 var(--fs-body)/var(--lh-body) var(--font)}
+.t-cap{font:400 var(--fs-cap)/var(--lh-cap) var(--font);color:var(--text2)}.muted{color:var(--text2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--touch);padding:12px 16px;border-radius:var(--r-ctl);border:1px solid transparent;
+background:none;font-weight:600;cursor:pointer;text-align:center;transition:background var(--dur),border-color var(--dur)}
+.btn:focus-visible,.inp:focus-visible,.chip:focus-visible,.tab:focus-visible,.nav-i:focus-visible,.seg button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.btn-p{background:var(--primary);color:var(--on-primary)}.btn-p:hover,.btn-p.is-pressed{background:var(--primary-press)}
+.btn-s{border-color:var(--border);background:var(--surface);color:var(--primary)}.btn-s:hover,.btn-s.is-pressed{background:var(--primary-tint);border-color:var(--primary)}
+.btn-t{color:var(--primary);padding:12px 8px}.btn-t:hover,.btn-t.is-pressed{background:var(--primary-tint)}
+.btn-d{background:var(--error);color:var(--on-error)}.btn-d:hover,.btn-d.is-pressed{filter:brightness(.88)}
+.btn[disabled]{background:var(--neutral-tint);color:var(--disabled);border-color:transparent;cursor:not-allowed;filter:none}
+.btn.is-loading::before{content:"";width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:var(--sp-2)}
+.field>label{font-weight:500;font-size:var(--fs-body)}
+.inp-w{display:flex;align-items:center;min-height:var(--touch);border:1px solid var(--border);border-radius:var(--r-ctl);background:var(--surface);padding:0 12px;gap:8px;transition:border-color var(--dur),box-shadow var(--dur)}
+.inp-w:focus-within,.inp-w.is-focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-tint)}
+.inp-w.is-error{border-color:var(--error)}.inp-w.is-disabled{background:var(--neutral-tint);color:var(--disabled)}
+.inp{flex:1;min-width:0;border:0;outline:0;background:none;height:46px;font-size:16px}
+.inp::placeholder{color:var(--disabled)}.fix{color:var(--text2)}
+.help{font-size:var(--fs-cap);line-height:var(--lh-cap);color:var(--text2)}.err{font-size:var(--fs-cap);line-height:var(--lh-cap);color:var(--error);display:none}
+.inp-w.is-error~.err{display:block}.inp-w.is-error~.help{display:none}
+.chip{display:inline-flex;align-items:center;min-height:24px;padding:4px 8px;border-radius:var(--r-chip);font-size:var(--fs-cap);line-height:var(--lh-cap);font-weight:500;white-space:nowrap;border:0}
+.c-av{background:var(--success-tint);color:var(--success)}.c-rs{background:var(--warning-tint);color:var(--warning)}.c-sd{background:var(--sold-bg);color:var(--sold-fg)}
+.c-rt{background:var(--primary-tint);color:var(--primary)}.c-hd{background:var(--neutral-tint);color:var(--text2)}
+.chip-f{min-height:40px;padding:8px 12px;font-size:var(--fs-body);line-height:var(--lh-body);background:var(--surface);color:var(--text);border:1px solid var(--border);cursor:pointer;gap:6px;transition:background var(--dur),border-color var(--dur)}
+.chip-f[aria-pressed="true"]{background:var(--primary-tint);color:var(--primary);border-color:var(--primary)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);box-shadow:var(--shadow)}
+.pcard{display:flex;gap:12px;padding:12px}
+.photo{width:96px;min-height:112px;border-radius:8px;flex:none;background:var(--ph);display:flex;align-items:center;justify-content:center;color:var(--ph-line)}
+.photo .ic{width:40px;height:40px;stroke-width:1.5}
+.pc-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font:600 20px/28px var(--font);color:var(--text)}
+.star{width:40px;height:40px;margin:-8px -8px -8px 0;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--text2);cursor:pointer;border-radius:10px}
+.star[aria-pressed="true"]{color:var(--warning)}.star[aria-pressed="true"] .ic{fill:currentColor}
+.li{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-bottom:1px solid var(--border);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.li:last-child{border-bottom:0}.li:hover{background:var(--primary-tint)}
+.li-i{width:40px;height:40px;border-radius:10px;background:var(--neutral-tint);color:var(--text2);display:flex;align-items:center;justify-content:center;flex:none}
+.li-t{flex:1;min-width:0}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--border);scrollbar-width:none}
+.tab{position:relative;min-height:var(--touch);padding:0 16px;background:none;border:0;font-weight:500;color:var(--text2);white-space:nowrap;cursor:pointer}
+.tab::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--primary);transform:scaleX(0);transition:transform var(--dur)}
+.tab[aria-selected="true"]{color:var(--primary)}.tab[aria-selected="true"]::after{transform:scaleX(1)}
+.seg{display:inline-flex;flex-wrap:wrap;padding:2px;border:1px solid var(--border);border-radius:var(--r-ctl);background:var(--neutral-tint)}
+.seg button{min-height:40px;padding:0 14px;border:0;background:none;border-radius:8px;font-weight:500;color:var(--text2);cursor:pointer;transition:background var(--dur)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.stage{position:relative;height:430px;max-width:390px;overflow:hidden;border:1px solid var(--border);border-radius:var(--r-card);background:var(--bg)}
+.scrim{position:absolute;inset:0;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity var(--dur)}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:16px 16px 0 0;border-top:1px solid var(--border);padding:8px 16px 16px;transform:translateY(105%);transition:transform var(--dur) ease-out}
+.sheet.on{transform:none}.grab{width:36px;height:4px;border-radius:2px;background:var(--border);margin:0 auto 12px}
+.dlg{position:absolute;left:16px;right:16px;top:50%;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px;transform:translateY(-50%) scale(.96);opacity:0;pointer-events:none;transition:opacity var(--dur),transform var(--dur)}
+.dlg.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.dlg-a{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.snack{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 4px 16px;min-height:48px;border-radius:var(--r-ctl);background:var(--sold-bg);color:var(--sold-fg);transform:translateY(160%);transition:transform var(--dur) ease-out}
+.snack.on{transform:none}.snack .btn-t{color:inherit;text-decoration:underline}
+.nav{display:flex;align-items:flex-end;background:var(--surface);border-top:1px solid var(--border);padding:4px 4px 8px;max-width:390px}
+.nav-i{flex:1;min-width:0;min-height:var(--touch);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;color:var(--text2);font-size:var(--fs-cap);line-height:var(--lh-cap);cursor:pointer;border-radius:10px}
+.nav-i[aria-current="page"]{color:var(--primary);font-weight:600}.nav-i[aria-current="page"] .ic{fill:var(--primary-tint)}
+.nav-add{flex:none;width:52px;height:52px;margin:0 4px 6px;border-radius:var(--r-card);border:0;background:var(--primary);color:var(--on-primary);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.nav-add:hover{background:var(--primary-press)}
+.sk{border-radius:6px;background:linear-gradient(90deg,var(--neutral-tint) 25%,var(--border) 50%,var(--neutral-tint) 75%);background-size:200% 100%;animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.empty{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:var(--sp-3) var(--margin);color:var(--text2)}
+.empty .ic{width:32px;height:32px;color:var(--disabled)}
+.sec-h{display:flex;align-items:center;justify-content:space-between;min-height:var(--touch);margin-top:var(--sp-1)}
+.priv{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.savebar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--surface);border-top:1px solid var(--border)}
+.auto{display:inline-flex;align-items:center;gap:4px;color:var(--success);font-size:var(--fs-cap);line-height:var(--lh-cap)}
+.auto .ic{width:16px;height:16px}
+/* ===== END DESIGN CORE ===== */
+
+/* page-only layout */
+.wrap{max-width:1040px;margin:0 auto;padding:var(--sp-2)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:var(--sp-2) 0 var(--sp-3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--sp-2);align-items:start}
+.panel{padding:var(--sp-2);margin-bottom:var(--sp-2)}
+.panel>h2{margin:0 0 var(--sp-2)}
+.row{display:flex;flex-wrap:wrap;gap:var(--sp-1);align-items:center;margin-bottom:var(--sp-2)}
+.lbl{margin:var(--sp-2) 0 var(--sp-1)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sw div{display:flex;align-items:center;gap:8px;font-size:var(--fs-cap);line-height:var(--lh-cap)}
+.sw i{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);flex:none}
+.sw b{display:block;font-weight:500}
+.scroll{overflow-x:auto}
+pre{margin:0;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r-ctl);font:12px/16px ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+<symbol id="i-bld" viewBox="0 0 24 24"><path d="M4 21V5l8-2 8 2v16M9 8h2M13 8h2M9 12h2M13 12h2M9 21v-5h6v5"/></symbol>
+<symbol id="i-usr" viewBox="0 0 24 24"><path d="M16 20v-1.5a3.5 3.5 0 00-3.5-3.5h-5A3.5 3.5 0 004 18.5V20M10 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7M20 20v-1.5a3.5 3.5 0 00-2.5-3.3M15.5 4.2a3.5 3.5 0 010 6.6"/></symbol>
+<symbol id="i-srch" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+<symbol id="i-chk" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-alt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></symbol>
+<symbol id="i-ref" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2 6M20 4v7h-7"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-ph" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+<header class="top">
+ <div><div class="t-title">MY HOME design system</div><div class="t-cap">Batch 0 · Tokens, type, icons and components · Flutter reference</div></div>
+ <div class="seg" id="theme" role="group" aria-label="Theme">
+  <button aria-pressed="true" data-t="light"><svg class="ic sm"><use href="#i-sun"/></svg> Light</button>
+  <button aria-pressed="false" data-t="dark"><svg class="ic sm"><use href="#i-moon"/></svg> Dark</button>
+ </div>
+</header>
+
+<section class="card panel"><h2 class="t-head">Colour tokens</h2><div class="sw" id="sw"></div></section>
+
+<div class="grid">
+<section class="card panel"><h2 class="t-head">Type scale</h2>
+ <div class="t-title">Title 24/32 · ₹38,00,000</div><div class="t-cap">24 / 32 · weight 600</div>
+ <div class="t-head lbl">Heading 20/28 · 4.5 cents</div><div class="t-cap">20 / 28 · weight 600</div>
+ <div class="t-strong lbl">Body strong 16/24 · Sulur, Coimbatore</div><div class="t-cap">16 / 24 · weight 500</div>
+ <div class="t-body lbl">Body 14/20 · Corner plot near bypass road</div><div class="t-cap">14 / 20 · weight 400</div>
+ <div class="t-cap lbl">Caption 12/16 · Updated 14 Mar 2026</div>
+ <p class="t-cap">Tabular numbers on all prices, areas and counts. Weights 400, 500, 600 only.</p>
+ <div class="t-cap">Radius: card 12, input and button 10, chip 8. Spacing: 8 grid, 16 margins, 12 card gap, 24 sections.</div>
+</section>
+
+<section class="card panel"><h2 class="t-head">Icons</h2>
+ <div class="row" style="gap:16px">
+  <svg class="ic"><use href="#i-home"/></svg><svg class="ic"><use href="#i-bld"/></svg><svg class="ic"><use href="#i-usr"/></svg><svg class="ic"><use href="#i-srch"/></svg><svg class="ic"><use href="#i-menu"/></svg><svg class="ic"><use href="#i-plus"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-lock"/></svg><svg class="ic"><use href="#i-chk"/></svg><svg class="ic"><use href="#i-x"/></svg><svg class="ic"><use href="#i-chv"/></svg><svg class="ic"><use href="#i-alt"/></svg><svg class="ic"><use href="#i-ref"/></svg><svg class="ic"><use href="#i-pin"/></svg>
+ </div>
+ <div class="t-cap">24 px grid, 1.75 px stroke, rounded caps. Outline only; the active bottom-nav tab alone gets a tinted fill.</div>
+</section>
+</div>
+
+<section class="card panel"><h2 class="t-head">Buttons</h2>
+ <div class="t-cap lbl">Primary, secondary, text, destructive</div>
+ <div class="row"><button class="btn btn-p">Add property</button><button class="btn btn-s">Share report</button><button class="btn btn-t">Clear filters</button><button class="btn btn-d">Delete property</button></div>
+ <div class="t-cap">Pressed</div>
+ <div class="row"><button class="btn btn-p is-pressed">Add property</button><button class="btn btn-s is-pressed">Share report</button><button class="btn btn-t is-pressed">Clear filters</button><button class="btn btn-d is-pressed">Delete property</button></div>
+ <div class="t-cap">Disabled and loading</div>
+ <div class="row"><button class="btn btn-p" disabled>Add property</button><button class="btn btn-s" disabled>Share report</button><button class="btn btn-p is-loading" id="ld">Saving</button><button class="btn btn-s" id="ldb">Run loading demo</button></div>
+ <div class="t-cap">Labels wrap to two lines instead of truncating, so Tamil text up to 30% longer still fits.</div>
+</section>
+
+<div class="grid">
+<section class="card panel"><h2 class="t-head">Inputs</h2>
+ <div class="field"><label for="v">Village</label><div class="inp-w"><input class="inp" id="v" value="Sulur"></div><span class="help">As written in the patta.</span></div>
+ <div class="field"><label for="a">Area</label><div class="inp-w"><input class="inp" id="a" inputmode="decimal" value="4.5"><span class="fix">cents</span></div><span class="help">1 cent = 435.6 sq.ft</span></div>
+ <div class="field"><label for="p">Asking price</label><div class="inp-w" id="pw"><span class="fix">₹</span><input class="inp" id="p" inputmode="numeric" placeholder="e.g. 3800000"></div><span class="help">Total price in rupees.</span><span class="err" id="pe">Enter the asking price</span></div>
+ <button class="btn btn-s" id="vb">Validate price</button>
+ <div class="t-cap lbl">Focused, error, disabled</div>
+ <div class="field"><label>Survey number</label><div class="inp-w is-focus"><input class="inp" value="214/3B"></div></div>
+ <div class="field"><label>Pincode</label><div class="inp-w is-error"><input class="inp" value="6410"></div><span class="help">6 digits</span><span class="err">Pincode must have 6 digits</span></div>
+ <div class="field"><label>Property code</label><div class="inp-w is-disabled"><input class="inp" value="PL-0142" disabled></div><span class="help">Generated by the app.</span></div>
+ <div class="t-cap lbl">Private field</div>
+ <div class="field"><label>Owner phone</label>
+  <div class="inp-w"><svg class="ic sm fix"><use href="#i-lock"/></svg><span class="inp" id="ph" style="display:flex;align-items:center">98••••••10</span><button class="btn btn-t" id="phb" style="min-height:40px">Show</button></div>
+  <span class="help">Private. Not included in customer PDFs.</span></div>
+ <div class="card" style="overflow:hidden;box-shadow:none"><div class="savebar"><span class="auto"><svg class="ic"><use href="#i-chk"/></svg>Auto-saved 10:42</span><button class="btn btn-p">Save property</button></div></div>
+ <div class="t-cap" style="margin-top:8px">Sticky save bar with auto-saved indicator.</div>
+</section>
+
+<section>
+<div class="card panel"><h2 class="t-head">Chips</h2>
+ <div class="t-cap">Status (text only)</div>
+ <div class="row"><span class="chip c-av">Available</span><span class="chip c-rs">Reserved</span><span class="chip c-sd">Sold</span><span class="chip c-rt">Rented</span><span class="chip c-hd">On hold</span></div>
+ <div class="t-cap">Filter chips (tap to toggle)</div>
+ <div class="row" id="fc"><button class="chip chip-f" aria-pressed="true">All</button><button class="chip chip-f" aria-pressed="false">Land</button><button class="chip chip-f" aria-pressed="false">Plots</button><button class="chip chip-f" aria-pressed="false">Apartments</button></div>
+ <div class="t-cap">Segmented control</div>
+ <div class="seg" id="sg"><button aria-pressed="true">Cents</button><button aria-pressed="false">Acres</button><button aria-pressed="false">Sq.ft</button><button aria-pressed="false">Grounds</button></div>
+</div>
+<div class="card panel"><h2 class="t-head">Tabs</h2>
+ <div class="tabs" id="tb" role="tablist"><button class="tab" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Media</button><button class="tab" role="tab" aria-selected="false">Documents</button><button class="tab" role="tab" aria-selected="false">Visits</button></div>
+ <p class="t-body muted" id="tbc" style="margin:12px 0 0">Overview content appears here.</p>
+</div>
+</section>
+</div>
+
+<section class="card panel"><h2 class="t-head">Property card and list item</h2>
+ <div class="grid">
+  <div class="card pcard"><div class="photo"><svg class="ic"><use href="#i-ph"/></svg></div>
+   <div class="pc-b">
+    <div class="pc-top"><span class="t-cap">PL-0142</span><button class="star" aria-pressed="false" aria-label="Favourite"><svg class="ic"><use href="#i-star"/></svg></button></div>
+    <div class="t-strong">Corner plot near bypass</div>
+    <div class="t-cap"><svg class="ic" style="width:14px;height:14px;vertical-align:-2px"><use href="#i-pin"/></svg> Sulur, Coimbatore</div>
+    <div class="t-body">4.5 cents · 1,960 sq.ft</div>
+    <div class="price">₹38,00,000</div>
+    <div class="pc-top"><span class="t-cap">₹8,44,444 per cent</span><span class="chip c-av">Available</span></div>
+   </div></div>
+  <div class="card" style="overflow:hidden">
+   <button class="li"><span class="li-i"><svg class="ic"><use href="#i-usr"/></svg></span><span class="li-t"><span class="t-strong" style="display:block">Murugan K</span><span class="t-cap">Buyer · Erode · Budget ₹40 L to ₹60 L</span></span><svg class="ic sm fix"><use href="#i-chv"/></svg></button>
+   <button class="li"><span class="li-i"><svg class="ic"><use href="#i-bld"/></svg></span><span class="li-t"><span class="t-strong" style="display:block">3 BHK apartment</span><span class="t-cap">Perundurai, Erode · ₹1.25 Cr</span></span><svg class="ic sm fix"><use href="#i-chv"/></svg></button>
+   <div class="sec-h" style="padding:0 12px;border-top:1px solid var(--border);margin:0"><span class="t-strong">Reminders</span><button class="btn btn-t">See all</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="card panel"><h2 class="t-head">Overlays</h2>
+ <div class="row"><button class="btn btn-p" id="os">Open bottom sheet</button><button class="btn btn-d" id="od">Open delete dialog</button><button class="btn btn-s" id="on">Show snackbar</button></div>
+ <div class="stage" id="stg">
+  <div class="t-cap" style="padding:16px">Screen content sits behind overlays.</div>
+  <div class="scrim" id="scr"></div>
+  <div class="sheet" id="sh"><div class="grab"></div><div class="t-strong" style="margin-bottom:8px">Change status</div>
+   <div class="row" style="margin:0 0 12px"><span class="chip c-av">Available</span><span class="chip c-rs">Reserved</span><span class="chip c-sd">Sold</span><span class="chip c-hd">On hold</span></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-p" data-close>Update status</button><button class="btn btn-s" data-close>Cancel</button></div></div>
+  <div class="dlg" id="dg" role="alertdialog"><div class="t-strong">Delete PL-0142?</div>
+   <p class="t-body muted" style="margin:8px 0 0">Corner plot near bypass, Sulur will be removed with its photos and documents. This cannot be undone.</p>
+   <div class="dlg-a"><button class="btn btn-s" data-close>Cancel</button><button class="btn btn-d" data-close>Delete property</button></div></div>
+  <div class="snack" id="sn"><span>Property saved</span><button class="btn btn-t">Undo</button></div>
+ </div>
+</section>
+
+<div class="grid">
+<section class="card panel"><h2 class="t-head">Bottom navigation</h2>
+ <nav class="nav" id="nv" aria-label="Main">
+  <button class="nav-i" aria-current="page"><svg class="ic"><use href="#i-home"/></svg>Home</button>
+  <button class="nav-i"><svg class="ic"><use href="#i-bld"/></svg>Properties</button>
+  <button class="nav-add" aria-label="Add property"><svg class="ic"><use href="#i-plus"/></svg></button>
+  <button class="nav-i"><svg class="ic"><use href="#i-usr"/></svg>Customers</button>
+  <button class="nav-i"><svg class="ic"><use href="#i-srch"/></svg>Search</button>
+  <button class="nav-i"><svg class="ic"><use href="#i-menu"/></svg>More</button>
+ </nav>
+ <div class="t-cap" style="margin-top:8px">Five tabs plus a centre Add property button, all in the bottom half.</div>
+</section>
+
+<section class="card panel"><h2 class="t-head">List states</h2>
+ <div class="seg" id="st" style="margin-bottom:12px"><button aria-pressed="true">Content</button><button aria-pressed="false">Loading</button><button aria-pressed="false">Empty</button><button aria-pressed="false">Error</button></div>
+ <div class="card" id="sv" style="overflow:hidden"></div>
+</section>
+</div>
+
+<section class="card panel"><h2 class="t-head">Section header and privacy label</h2>
+ <div class="sec-h"><span class="t-strong">Recently added</span><button class="btn btn-t">See all</button></div>
+ <div class="priv"><svg class="ic sm" style="color:var(--text2)"><use href="#i-lock"/></svg><span class="t-body">Owner contact hidden</span><span class="t-cap">Private. Not included in customer PDFs.</span></div>
+</section>
+
+<section class="card panel"><h2 class="t-head">design_tokens.json</h2>
+<pre id="js">{
+  "color": {
+    "light": {"bg":"#F5F7FA","surface":"#FFFFFF","border":"#E3E8EF","primary":"#1B4DB1","primaryPressed":"#153C8C","primaryTint":"#E8EFFB","text":"#0F2342","textSecondary":"#5B6B82","disabled":"#9AA6B8","success":"#1E8E5A","successTint":"#E6F4EC","warning":"#B7791F","warningTint":"#FBF1DD","error":"#C53030","errorTint":"#FBE9E9","neutralTint":"#EDF0F5","soldBg":"#0F2342","soldFg":"#FFFFFF"},
+    "dark": {"bg":"#0E1013","surface":"#171A1F","border":"#2A2F37","primary":"#5B8DEF","primaryPressed":"#7BA3F5","primaryTint":"#1B2740","text":"#E9ECF1","textSecondary":"#A1A9B6","disabled":"#5E6672","success":"#3DB27D","successTint":"#12301F","warning":"#E0A94A","warningTint":"#33280F","error":"#EF7B7B","errorTint":"#3A1A1E","neutralTint":"#20242B","soldBg":"#E9ECF1","soldFg":"#0E1013"}
+  },
+  "radius": {"card":12,"control":10,"chip":8},
+  "spacing": {"unit":8,"screenMargin":16,"cardGap":12,"section":24,"touchTarget":48},
+  "type": {
+    "title":{"size":24,"line":32,"weight":600},"heading":{"size":20,"line":28,"weight":600},
+    "bodyStrong":{"size":16,"line":24,"weight":500},"body":{"size":14,"line":20,"weight":400},"caption":{"size":12,"line":16,"weight":400},
+    "fontFamily":"Roboto, Noto Sans, Noto Sans Tamil", "tabularNumbers":true
+  },
+  "icon": {"grid":24,"stroke":1.75,"cap":"round"},
+  "motion": {"durationMs":180},
+  "shadow": {"card":"0 1 2 rgba(15,35,66,0.06)"}
+}</pre></section>
+</div>
+
+<script>
+/* SAMPLE DATA FOR DESIGN ONLY */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const toks=[["bg","Background"],["surface","Surface"],["border","Border"],["primary","Primary"],["primary-press","Primary pressed"],["primary-tint","Primary tint"],["text","Text"],["text2","Secondary text"],["disabled","Disabled"],["success","Success"],["success-tint","Success tint"],["warning","Warning"],["warning-tint","Warning tint"],["error","Error"],["error-tint","Error tint"]];
+function paint(){const cs=getComputedStyle(document.documentElement);
+ $("#sw").innerHTML=toks.map(([k,n])=>{const v=cs.getPropertyValue("--"+k).trim();return `<div><i style="background:${v}"></i><span><b>${n}</b>${v.toUpperCase()}</span></div>`}).join("")}
+function setTheme(t){document.documentElement.dataset.theme=t;$$("#theme button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));paint()}
+$$("#theme button").forEach(b=>b.onclick=()=>setTheme(b.dataset.t));
+setTheme("dark");
+function radio(sel,cb){$$(sel+" button").forEach((b,i,all)=>b.onclick=()=>{all.forEach(x=>x.setAttribute("aria-pressed",x===b));cb&&cb(i)})}
+radio("#sg");
+$$("#fc button").forEach(b=>b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true"));
+$$(".star").forEach(s=>s.onclick=()=>s.setAttribute("aria-pressed",s.getAttribute("aria-pressed")!=="true"));
+const tt=["Overview","Media","Documents","Visits"];
+$$("#tb .tab").forEach((t,i,all)=>t.onclick=()=>{all.forEach(x=>x.setAttribute("aria-selected",x===t));$("#tbc").textContent=tt[i]+" content appears here."});
+$$("#nv .nav-i").forEach((n,i,all)=>n.onclick=()=>all.forEach(x=>x.toggleAttribute("aria-current",x===n)||0)||n.setAttribute("aria-current","page"));
+$$("#nv .nav-i").forEach((n,i,all)=>n.onclick=()=>all.forEach(x=>x===n?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current")));
+$("#vb").onclick=()=>{const v=$("#p").value.trim();$("#pw").classList.toggle("is-error",!v||+v<=0)};
+$("#p").oninput=()=>$("#pw").classList.remove("is-error");
+let shown=false;$("#phb").onclick=()=>{shown=!shown;$("#ph").textContent=shown?"9843217610":"98••••••10";$("#phb").textContent=shown?"Hide":"Show"};
+$("#ldb").onclick=()=>{const l=$("#ld");l.classList.add("is-loading");l.textContent="Saving";setTimeout(()=>{l.classList.remove("is-loading");l.textContent="Saved"},1600)};
+const scr=$("#scr"),sh=$("#sh"),dg=$("#dg"),sn=$("#sn");
+function closeAll(){[scr,sh,dg].forEach(e=>e.classList.remove("on"))}
+$("#os").onclick=()=>{scr.classList.add("on");sh.classList.add("on")};
+$("#od").onclick=()=>{scr.classList.add("on");dg.classList.add("on")};
+$("#on").onclick=()=>{sn.classList.add("on");clearTimeout(window.t);window.t=setTimeout(()=>sn.classList.remove("on"),2600)};
+scr.onclick=closeAll;$$("[data-close]").forEach(b=>b.onclick=closeAll);
+const rows=[["Corner plot near bypass","Sulur, Coimbatore","₹38,00,000","c-av","Available"],["2 BHK independent house","Annur, Coimbatore","₹62,50,000","c-rs","Reserved"],["Farm land, 1.2 acres","Perundurai, Erode","₹1.25 Cr","c-sd","Sold"]];
+const states=[
+ ()=>rows.map(r=>`<button class="li"><span class="li-i"><svg class="ic"><use href="#i-bld"/></svg></span><span class="li-t"><span class="t-strong" style="display:block">${r[0]}</span><span class="t-cap">${r[1]} · ${r[2]}</span></span><span class="chip ${r[3]}">${r[4]}</span></button>`).join(""),
+ ()=>[1,2,3].map(()=>`<div class="li" style="cursor:default"><span class="sk" style="width:40px;height:40px"></span><span class="li-t"><div class="sk" style="height:14px;width:70%;margin-bottom:6px"></div><div class="sk" style="height:12px;width:45%"></div></span></div>`).join(""),
+ ()=>`<div class="empty"><svg class="ic"><use href="#i-bld"/></svg><span class="t-body">No properties yet. Add your first property to get started.</span><button class="btn btn-p">Add property</button></div>`,
+ ()=>`<div class="empty"><svg class="ic" style="color:var(--error)"><use href="#i-alt"/></svg><span class="t-body">Could not load properties. Check storage access and try again.</span><button class="btn btn-s"><svg class="ic sm"><use href="#i-ref"/></svg>Retry</button></div>`];
+function render(i){$("#sv").innerHTML=states[i]()}
+radio("#st",render);render(0);
+</script>
+</body>
+</html>

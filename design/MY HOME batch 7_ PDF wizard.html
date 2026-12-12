@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MY HOME batch 7 - PDF wizard</title>
+<style>
+/* SAMPLE DATA FOR DESIGN ONLY */
+/* ===== DESIGN CORE (identical in every file) ===== */
+:root{
+--bg:#F5F7FA;--surface:#FFFFFF;--border:#E3E8EF;--primary:#1B4DB1;--primary-press:#153C8C;--primary-tint:#E8EFFB;--on-primary:#FFFFFF;
+--text:#0F2342;--text2:#5B6B82;--disabled:#9AA6B8;--success:#1E8E5A;--success-tint:#E6F4EC;--warning:#B7791F;--warning-tint:#FBF1DD;
+--error:#C53030;--error-tint:#FBE9E9;--on-error:#FFFFFF;--neutral-tint:#EDF0F5;--sold-bg:#0F2342;--sold-fg:#FFFFFF;--ph:#E9EDF3;--ph-line:#B8C2D1;
+--scrim:rgba(15,35,66,.45);--shadow:0 1px 2px rgba(15,35,66,.06);
+--r-card:12px;--r-ctl:10px;--r-chip:8px;--sp-1:8px;--sp-2:16px;--sp-3:24px;--gap-card:12px;--margin:16px;--touch:48px;
+--fs-title:24px;--lh-title:32px;--fs-head:20px;--lh-head:28px;--fs-strong:16px;--lh-strong:24px;--fs-body:14px;--lh-body:20px;--fs-cap:12px;--lh-cap:16px;
+--dur:180ms;--font:Roboto,"Noto Sans","Noto Sans Tamil",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme="dark"]{
+--bg:#0E1013;--surface:#171A1F;--border:#2A2F37;--primary:#5B8DEF;--primary-press:#7BA3F5;--primary-tint:#1B2740;--on-primary:#0E1013;
+--text:#E9ECF1;--text2:#A1A9B6;--disabled:#5E6672;--success:#3DB27D;--success-tint:#12301F;--warning:#E0A94A;--warning-tint:#33280F;
+--error:#EF7B7B;--error-tint:#3A1A1E;--on-error:#0E1013;--neutral-tint:#20242B;--sold-bg:#E9ECF1;--sold-fg:#0E1013;--ph:#1D2127;--ph-line:#3E4551;
+--scrim:rgba(0,0,0,.6);--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-body)/var(--lh-body) var(--font);font-variant-numeric:tabular-nums;
+padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+button,input{font:inherit;color:inherit}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.sm{width:20px;height:20px}
+.t-title{font:600 var(--fs-title)/var(--lh-title) var(--font)}.t-head{font:600 var(--fs-head)/var(--lh-head) var(--font)}
+.t-strong{font:500 var(--fs-strong)/var(--lh-strong) var(--font)}.t-body{font:400 var(--fs-body)/var(--lh-body) var(--font)}
+.t-cap{font:400 var(--fs-cap)/var(--lh-cap) var(--font);color:var(--text2)}.muted{color:var(--text2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--touch);padding:12px 16px;border-radius:var(--r-ctl);border:1px solid transparent;
+background:none;font-weight:600;cursor:pointer;text-align:center;transition:background var(--dur),border-color var(--dur)}
+.btn:focus-visible,.inp:focus-visible,.chip:focus-visible,.tab:focus-visible,.nav-i:focus-visible,.seg button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.btn-p{background:var(--primary);color:var(--on-primary)}.btn-p:hover,.btn-p.is-pressed{background:var(--primary-press)}
+.btn-s{border-color:var(--border);background:var(--surface);color:var(--primary)}.btn-s:hover,.btn-s.is-pressed{background:var(--primary-tint);border-color:var(--primary)}
+.btn-t{color:var(--primary);padding:12px 8px}.btn-t:hover,.btn-t.is-pressed{background:var(--primary-tint)}
+.btn-d{background:var(--error);color:var(--on-error)}.btn-d:hover,.btn-d.is-pressed{filter:brightness(.88)}
+.btn[disabled]{background:var(--neutral-tint);color:var(--disabled);border-color:transparent;cursor:not-allowed;filter:none}
+.btn.is-loading::before{content:"";width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:var(--sp-2)}
+.field>label{font-weight:500;font-size:var(--fs-body)}
+.inp-w{display:flex;align-items:center;min-height:var(--touch);border:1px solid var(--border);border-radius:var(--r-ctl);background:var(--surface);padding:0 12px;gap:8px;transition:border-color var(--dur),box-shadow var(--dur)}
+.inp-w:focus-within,.inp-w.is-focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-tint)}
+.inp-w.is-error{border-color:var(--error)}.inp-w.is-disabled{background:var(--neutral-tint);color:var(--disabled)}
+.inp{flex:1;min-width:0;border:0;outline:0;background:none;height:46px;font-size:16px}
+.inp::placeholder{color:var(--disabled)}.fix{color:var(--text2)}
+.help{font-size:var(--fs-cap);line-height:var(--lh-cap);color:var(--text2)}.err{font-size:var(--fs-cap);line-height:var(--lh-cap);color:var(--error);display:none}
+.inp-w.is-error~.err{display:block}.inp-w.is-error~.help{display:none}
+.chip{display:inline-flex;align-items:center;min-height:24px;padding:4px 8px;border-radius:var(--r-chip);font-size:var(--fs-cap);line-height:var(--lh-cap);font-weight:500;white-space:nowrap;border:0}
+.c-av{background:var(--success-tint);color:var(--success)}.c-rs{background:var(--warning-tint);color:var(--warning)}.c-sd{background:var(--sold-bg);color:var(--sold-fg)}
+.c-rt{background:var(--primary-tint);color:var(--primary)}.c-hd{background:var(--neutral-tint);color:var(--text2)}
+.chip-f{min-height:40px;padding:8px 12px;font-size:var(--fs-body);line-height:var(--lh-body);background:var(--surface);color:var(--text);border:1px solid var(--border);cursor:pointer;gap:6px;transition:background var(--dur),border-color var(--dur)}
+.chip-f[aria-pressed="true"]{background:var(--primary-tint);color:var(--primary);border-color:var(--primary)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);box-shadow:var(--shadow)}
+.pcard{display:flex;gap:12px;padding:12px}
+.photo{width:96px;min-height:112px;border-radius:8px;flex:none;background:var(--ph);display:flex;align-items:center;justify-content:center;color:var(--ph-line)}
+.photo .ic{width:40px;height:40px;stroke-width:1.5}
+.pc-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font:600 20px/28px var(--font);color:var(--text)}
+.star{width:40px;height:40px;margin:-8px -8px -8px 0;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--text2);cursor:pointer;border-radius:10px}
+.star[aria-pressed="true"]{color:var(--warning)}.star[aria-pressed="true"] .ic{fill:currentColor}
+.li{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-bottom:1px solid var(--border);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.li:last-child{border-bottom:0}.li:hover{background:var(--primary-tint)}
+.li-i{width:40px;height:40px;border-radius:10px;background:var(--neutral-tint);color:var(--text2);display:flex;align-items:center;justify-content:center;flex:none}
+.li-t{flex:1;min-width:0}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--border);scrollbar-width:none}
+.tab{position:relative;min-height:var(--touch);padding:0 16px;background:none;border:0;font-weight:500;color:var(--text2);white-space:nowrap;cursor:pointer}
+.tab::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--primary);transform:scaleX(0);transition:transform var(--dur)}
+.tab[aria-selected="true"]{color:var(--primary)}.tab[aria-selected="true"]::after{transform:scaleX(1)}
+.seg{display:inline-flex;flex-wrap:wrap;padding:2px;border:1px solid var(--border);border-radius:var(--r-ctl);background:var(--neutral-tint)}
+.seg button{min-height:40px;padding:0 14px;border:0;background:none;border-radius:8px;font-weight:500;color:var(--text2);cursor:pointer;transition:background var(--dur)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.stage{position:relative;height:430px;max-width:390px;overflow:hidden;border:1px solid var(--border);border-radius:var(--r-card);background:var(--bg)}
+.scrim{position:absolute;inset:0;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity var(--dur)}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:16px 16px 0 0;border-top:1px solid var(--border);padding:8px 16px 16px;transform:translateY(105%);transition:transform var(--dur) ease-out}
+.sheet.on{transform:none}.grab{width:36px;height:4px;border-radius:2px;background:var(--border);margin:0 auto 12px}
+.dlg{position:absolute;left:16px;right:16px;top:50%;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px;transform:translateY(-50%) scale(.96);opacity:0;pointer-events:none;transition:opacity var(--dur),transform var(--dur)}
+.dlg.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.dlg-a{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.snack{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 4px 16px;min-height:48px;border-radius:var(--r-ctl);background:var(--sold-bg);color:var(--sold-fg);transform:translateY(160%);transition:transform var(--dur) ease-out}
+.snack.on{transform:none}.snack .btn-t{color:inherit;text-decoration:underline}
+.nav{display:flex;align-items:flex-end;background:var(--surface);border-top:1px solid var(--border);padding:4px 4px 8px;max-width:390px}
+.nav-i{flex:1;min-width:0;min-height:var(--touch);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;color:var(--text2);font-size:var(--fs-cap);line-height:var(--lh-cap);cursor:pointer;border-radius:10px}
+.nav-i[aria-current="page"]{color:var(--primary);font-weight:600}.nav-i[aria-current="page"] .ic{fill:var(--primary-tint)}
+.nav-add{flex:none;width:52px;height:52px;margin:0 4px 6px;border-radius:var(--r-card);border:0;background:var(--primary);color:var(--on-primary);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.nav-add:hover{background:var(--primary-press)}
+.sk{border-radius:6px;background:linear-gradient(90deg,var(--neutral-tint) 25%,var(--border) 50%,var(--neutral-tint) 75%);background-size:200% 100%;animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.empty{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:var(--sp-3) var(--margin);color:var(--text2)}
+.empty .ic{width:32px;height:32px;color:var(--disabled)}
+.sec-h{display:flex;align-items:center;justify-content:space-between;min-height:var(--touch);margin-top:var(--sp-1)}
+.priv{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.savebar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--surface);border-top:1px solid var(--border)}
+.auto{display:inline-flex;align-items:center;gap:4px;color:var(--success);font-size:var(--fs-cap);line-height:var(--lh-cap)}
+.auto .ic{width:16px;height:16px}
+/* ===== END DESIGN CORE ===== */
+/* page-only */
+:root{--paper:#FFFFFF;--ink:#0F2342;--ink2:#5B6B82;--pline:#E3E8EF;--pband:#1B4DB1;--pph:#E9EDF3;--pphl:#B8C2D1;--pwarn:#C53030}
+body{display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px 0}
+.phone{width:390px;height:844px;background:var(--bg);border:1px solid var(--border);border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column;flex:none}
+.sb{height:28px;padding:6px 16px 0;display:flex;justify-content:space-between;font-size:var(--fs-cap);font-weight:500;flex:none}
+.scr{flex:1;overflow-y:auto;padding:0 16px 16px}
+.ctl{width:390px;max-width:100%;padding:0 16px;display:flex;flex-direction:column;gap:12px}.ctl .seg{align-self:flex-start}
+.bar{display:flex;align-items:center;min-height:56px;padding:0 8px 0 4px;gap:4px;flex:none}
+.ib{width:48px;height:48px;border:0;background:none;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text);flex:none}.ib:hover{background:var(--primary-tint)}
+.steps{display:flex;gap:4px;padding:0 16px 4px;flex:none}.steps i{flex:1;height:4px;border-radius:2px;background:var(--border)}.steps i.on{background:var(--primary)}
+.foot{padding:12px 16px;background:var(--surface);border-top:1px solid var(--border);display:flex;gap:8px;flex:none}.foot .btn{flex:1;padding:12px 8px}
+.rc{display:flex;gap:12px;padding:12px;width:100%;text-align:left;cursor:pointer;align-items:flex-start;color:var(--text)}
+.rc .rd{width:20px;height:20px;border:2px solid var(--border);border-radius:50%;flex:none;margin-top:2px;display:flex;align-items:center;justify-content:center}
+.rc[aria-checked="true"]{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}.rc[aria-checked="true"] .rd{border-color:var(--primary)}.rc[aria-checked="true"] .rd::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--primary)}
+.cx{display:flex;align-items:center;gap:12px;min-height:48px;padding:4px 12px;border-bottom:1px solid var(--border);width:100%;background:none;border-left:0;border-right:0;border-top:0;cursor:pointer;text-align:left;color:var(--text)}
+.cx:last-child{border-bottom:0}.cx b{width:24px;height:24px;border:2px solid var(--border);border-radius:6px;background:var(--surface);display:flex;align-items:center;justify-content:center;color:transparent;flex:none}
+.cx[aria-checked="true"] b{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}.cx b .ic{width:16px;height:16px;stroke-width:2.5}
+.cx[disabled]{cursor:not-allowed;color:var(--disabled)}.cx[disabled] b{background:var(--neutral-tint)}.cx[disabled][aria-checked="true"] b{background:var(--disabled);border-color:var(--disabled);color:var(--surface)}
+.note{display:flex;gap:12px;padding:12px;margin:12px 0;align-items:flex-start}.note .ic{flex:none;color:var(--text2)}
+.note.w{background:var(--warning-tint);border-color:var(--warning)}.note.w .ic{color:var(--warning)}
+.ph3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pt{position:relative;aspect-ratio:1;border-radius:8px;background:var(--ph);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--ph-line);cursor:pointer;padding:0}
+.pt .ic{width:32px;height:32px;stroke-width:1.5}.pt[aria-pressed="true"]{border:2px solid var(--primary)}
+.pt .n{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:6px;background:var(--primary);color:var(--on-primary);font-size:var(--fs-cap);font-weight:600;display:none;align-items:center;justify-content:center}.pt[aria-pressed="true"] .n{display:flex}
+.pgnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+/* A4 mockup, always paper colours */
+.a4{background:var(--paper);color:var(--ink);aspect-ratio:210/297;width:100%;display:flex;flex-direction:column;padding:20px 20px 12px;font-size:10px;line-height:14px;border:1px solid var(--border);position:relative;overflow:hidden;font-variant-numeric:tabular-nums}
+.a4 .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--pband);padding-bottom:8px}
+.a4 .lg{display:flex;align-items:center;gap:6px;font-weight:600;font-size:12px}.a4 .lg i{width:20px;height:20px;border-radius:5px;background:var(--pband);display:block}
+.a4 .cf{background:var(--pwarn);color:#fff;font-weight:600;letter-spacing:.08em;text-align:center;padding:3px;margin:0 -20px 8px;font-size:10px}
+.a4 h1{font-size:20px;line-height:26px;margin:16px 0 4px;font-weight:600}.a4 h2{font-size:13px;line-height:18px;margin:12px 0 4px;font-weight:600}
+.a4 .ph{background:var(--pph);color:var(--pphl);display:flex;align-items:center;justify-content:center;border-radius:4px}.a4 .ph svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.a4 .pr{font-size:22px;line-height:28px;font-weight:600}.a4 .m{color:var(--ink2)}
+.a4 table{width:100%;table-layout:auto;min-width:0;border-collapse:collapse}.a4 th,.a4 td{border:0;border-bottom:1px solid var(--pline);padding:5px 4px;background:none;font-size:10px;line-height:14px;vertical-align:top;width:auto;min-width:0;max-width:none;position:static;color:var(--ink);text-align:left}
+.a4 th{font-weight:600;color:var(--ink2);width:34%}.a4 .tg{display:inline-block;border:1px solid var(--pline);border-radius:3px;padding:1px 5px;margin:0 3px 3px 0}
+.a4 .ft{margin-top:auto;border-top:1px solid var(--pline);padding-top:6px;display:flex;justify-content:space-between;color:var(--ink2);font-size:9px}
+.a4 .box{border:1px solid var(--pwarn);padding:6px 8px;border-radius:4px;margin-top:8px}
+.phone .sheet,.phone .dlg,.phone .snack{z-index:9}.phone .scrim{z-index:8}.phone .snack{bottom:92px}
+@media(max-width:430px){.phone{width:100%;height:calc(100dvh - 250px);border-radius:0;border-left:0;border-right:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+<symbol id="i-bld" viewBox="0 0 24 24"><path d="M4 21V5l8-2 8 2v16M9 8h2M13 8h2M9 12h2M13 12h2M9 21v-5h6v5"/></symbol>
+<symbol id="i-usr" viewBox="0 0 24 24"><path d="M16 20v-1.5a3.5 3.5 0 00-3.5-3.5h-5A3.5 3.5 0 004 18.5V20M10 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7M20 20v-1.5a3.5 3.5 0 00-2.5-3.3M15.5 4.2a3.5 3.5 0 010 6.6"/></symbol>
+<symbol id="i-srch" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+<symbol id="i-chk" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-alt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></symbol>
+<symbol id="i-ref" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2 6M20 4v7h-7"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-ph" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></symbol>
+</defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M5 12v8h14v-8"/></symbol>
+<symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></symbol>
+<symbol id="i-prn" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z"/></symbol>
+</defs></svg>
+
+<div class="phone">
+ <div class="sb"><span>10:42</span><span>82%</span></div>
+ <div class="bar"><button class="ib" id="hb" aria-label="Close"></button><div><div class="t-head">Share report</div><div class="t-cap" id="sc"></div></div></div>
+ <div class="steps" id="sp"><i></i><i></i><i></i><i></i></div>
+ <div class="scr" id="body" style="padding-top:12px"></div>
+ <div class="foot" id="ft"></div>
+ <div class="scrim" id="scr"></div><div class="sheet" id="sh"></div>
+ <div class="snack" id="sn"><span id="sm"></span><button class="btn btn-t" id="sx">Dismiss</button></div>
+</div>
+
+<div class="ctl">
+ <div><div class="t-cap" style="margin-bottom:4px">Open from</div><div class="seg" id="op"><button aria-pressed="true">Property detail</button><button aria-pressed="false">Compare screen</button></div></div>
+ <div><div class="t-cap" style="margin-bottom:4px">Preview state</div><div class="seg" id="st"><button aria-pressed="true">Content</button><button aria-pressed="false">Generating</button><button aria-pressed="false">Error</button></div></div>
+ <div><div class="t-cap" style="margin-bottom:4px">Theme</div><div class="seg" id="theme"><button data-t="light" aria-pressed="true">Light</button><button data-t="dark" aria-pressed="false">Dark</button></div></div>
+ <div class="t-cap">PDF pages stay on white paper in both themes, as they print.</div>
+</div>
+
+<script>
+/* SAMPLE DATA FOR DESIGN ONLY */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ic=(n,c="")=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
+const D={code:"PL-0142",name:"Corner plot near bypass",loc:"Sulur, Coimbatore",area:"4.5 cents · 1,960 sq.ft",price:"₹38,00,000",unit:"₹8,44,444 per cent · ₹1,939 per sq.ft",fac:["Road access","Electricity","Water","Drainage"],doc:"Patta verified · Chitta verified · EC pending",desc:"Corner plot with 40 ft road frontage, 2 km from Sulur bus stand.",owner:"Selvaraj M · 98430 17610",rem:"Owner will reduce by ₹2,00,000 if the sale closes this month.",neg:"₹36,50,000",brk:"2% · ₹76,000"};
+const CP=[{c:"PL-0142",n:"Corner plot near bypass",loc:"Sulur, Coimbatore",area:"4.5 cents",price:"₹38,00,000",unit:"₹1,939 per sq.ft",fac:"4 listed",doc:"Patta verified"},{c:"PL-0151",n:"Layout plot",loc:"Perundurai, Erode",area:"5 cents",price:"₹49,00,000",unit:"₹2,250 per sq.ft",fac:"5 listed",doc:"Patta verified"},{c:"PL-0150",n:"DTCP approved plot",loc:"Thirumangalam, Madurai",area:"1 ground",price:"₹32,00,000",unit:"₹1,333 per sq.ft",fac:"3 listed",doc:"Patta pending"}];
+const TYPES=[["single","Single property","Details and photos for one property, for a customer."],["compare","Comparison","Side-by-side table of 2 to 5 properties, for a customer."],["brochure","Brochure","One-page marketing sheet with a hero photo, for a customer."],["internal","Internal","Full record with owner and remarks. Marked CONFIDENTIAL."]];
+const BASE=[["name","Name and code",1],["loc","Location"],["area","Area"],["price","Asking price"],["unit","Price per unit"],["fac","Facilities"],["doc","Legal document status"],["desc","Description"]],PRIV=[["owner","Owner name and phone"],["rem","Internal remarks"],["neg","Negotiation price"],["brk","Brokerage details"]];
+const LIM={single:4,brochure:3,internal:4,compare:0};
+let type="single",on=new Set(BASE.map(f=>f[0])),photos=[0],step=0,pst=0,pg=0,gen=false;
+const isInt=()=>type==="internal";
+function setType(t){type=t;on=new Set(BASE.map(f=>f[0]));if(t==="internal")PRIV.forEach(f=>on.add(f[0]));photos=LIM[t]?[0]:[]}
+function toast(m){$("#sm").textContent=m;$("#sn").classList.add("on");clearTimeout(window._t);window._t=setTimeout(()=>$("#sn").classList.remove("on"),3200)}
+$("#sx").onclick=()=>$("#sn").classList.remove("on");
+const closeAll=()=>["scr","sh"].forEach(i=>$("#"+i).classList.remove("on"));$("#scr").onclick=closeAll;
+function sheet(h){$("#sh").innerHTML='<div class="grab"></div>'+h;$("#scr").classList.add("on");$("#sh").classList.add("on")}
+const fname=()=>type==="compare"?"Comparison-3-properties.pdf":D.code+(type==="brochure"?"-brochure.pdf":isInt()?"-internal-CONFIDENTIAL.pdf":"-report.pdf");
+/* steps */
+function draw(){$$("#sp i").forEach((i,j)=>i.classList.toggle("on",j<=step));$("#sc").textContent="Step "+(step+1)+" of 4 · "+["Report type","Fields","Photos","Preview"][step];
+ $("#hb").innerHTML=ic(step?"back":"x");$("#hb").setAttribute("aria-label",step?"Back":"Close");
+ const B=$("#body");
+ if(step===0)B.innerHTML=`<div class="t-cap" style="margin-bottom:12px">From ${$("#op .seg,#op").children[0].getAttribute("aria-pressed")==="true"?D.code+" · "+D.name:"Compare screen · 3 properties"}</div><div style="display:flex;flex-direction:column;gap:12px" role="radiogroup">${TYPES.map(t=>`<button class="card rc" role="radio" aria-checked="${t[0]===type}" data-type="${t[0]}"><span class="rd"></span><span style="flex:1"><span class="t-strong" style="display:block">${t[1]}${t[0]==="internal"?' <span class="chip" style="background:var(--error-tint);color:var(--error);margin-left:4px">CONFIDENTIAL</span>':""}</span><span class="t-body muted">${t[2]}</span></span></button>`).join("")}</div>${isInt()?`<div class="card note w">${ic("alt")}<span class="t-body">Internal reports include owner contact and private remarks. Do not share them with customers.</span></div>`:""}`;
+ if(step===1){const row=(f,priv)=>{const lock=priv&&!isInt(),req=f[2];return `<button class="cx" role="checkbox" aria-checked="${on.has(f[0])&&!lock}" data-f="${f[0]}" ${lock||req?"disabled":""}><b>${ic("chk")}</b><span class="t-body" style="flex:1">${f[1]}</span>${priv?`<span class="prv" style="display:flex;align-items:center;gap:4px;color:var(--text2);font-size:var(--fs-cap)">${ic("lock","sm").replace('class="ic sm"','class="ic" style="width:14px;height:14px"')}Private</span>`:""}</button>`};
+  B.innerHTML=`<div class="t-strong" style="margin-bottom:8px">${type==="compare"?"Rows to show":"Include in the PDF"}</div><div class="card" style="overflow:hidden">${BASE.map(f=>row(f,0)).join("")}</div><div class="t-strong" style="margin:16px 0 8px">Private fields</div><div class="card" style="overflow:hidden">${PRIV.map(f=>row(f,1)).join("")}</div>${isInt()?`<div class="card note w">${ic("alt")}<span class="t-body">This report is marked CONFIDENTIAL on every page.</span></div>`:`<div class="card note">${ic("lock")}<span class="t-body">Owner contact, internal remarks, negotiation price and brokerage are never included in customer PDFs. Choose the Internal report type if you need them.</span></div>`}`}
+ if(step===2){const m=LIM[type];B.innerHTML=m?`<div class="t-strong">Choose photos</div><div class="t-cap" style="margin-bottom:12px">Up to ${m}. The first photo is the cover. ${photos.length} selected.</div><div class="ph3">${[0,1,2,3,4,5].map(i=>`<button class="pt" aria-pressed="${photos.includes(i)}" data-ph="${i}" aria-label="Photo ${i+1}">${ic("ph")}<span class="n">${photos.indexOf(i)+1}</span></button>`).join("")}</div>`:`<div class="card empty">${ic("ph")}<span class="t-body">Comparison reports use the cover photo of each property. No photo selection is needed.</span></div>`}
+ if(step===3)preview();
+ const F=$("#ft");
+ F.innerHTML=step===0?`<button class="btn btn-p" data-next>Continue</button>`:step<3?`<button class="btn btn-s" data-prev>Back</button><button class="btn btn-p" data-next>Continue</button>`:`<button class="btn btn-s" id="sv" style="flex:1">${ic("save","sm")}Save</button><button class="btn btn-s" id="pr" style="flex:1">${ic("prn","sm")}Print</button><button class="btn btn-p" id="sh2" style="flex:1.6">${ic("share","sm")}Share report</button>`;
+ if(step===3){const dis=pst!==0;["sv","pr","sh2"].forEach(i=>$("#"+i).disabled=dis);
+  $("#sv").onclick=()=>toast("Saved to Documents/MY HOME/"+fname());$("#pr").onclick=()=>toast("Android print dialog opens next. Nothing prints until you confirm.");$("#sh2").onclick=shareSheet}
+ B.scrollTop=0}
+/* A4 pages */
+const ft=(n,t)=>`<div class="ft"><span>MY HOME · ${D.code==="x"?"":"Your Property. Your Records. Your Business."}</span><span>Page ${n} of ${t} · Generated 14 Mar 2026</span></div>`;
+const hd=l=>`${isInt()?'<div class="cf">CONFIDENTIAL · INTERNAL USE ONLY</div>':""}<div class="hd"><span class="lg"><i></i>MY HOME</span><span class="m">${l}</span></div>`;
+const PH=`<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg>`;
+const tr=(l,v)=>`<tr><th>${l}</th><td>${v}</td></tr>`;
+function pages(){const h=x=>on.has(x);let P=[];
+ if(type==="single"||isInt()){
+  P.push(`${hd(isInt()?"Internal property record":"Property report")}<h1>${D.name}</h1><div class="m">${h("loc")?D.loc+" · ":""}${D.code}</div>${photos.length?`<div class="ph" style="height:170px;margin:12px 0">${PH}</div>`:""}${h("price")?`<div class="m">Asking price</div><div class="pr">${D.price}</div>`:""}${h("unit")?`<div class="m">${D.unit}</div>`:""}${h("area")?`<h2>Area</h2><div>${D.area}</div>`:""}${ft(1,2)}`);
+  P.push(`${hd(D.code)}<h2>Details</h2><table>${h("loc")?tr("Location",D.loc):""}${h("area")?tr("Area",D.area):""}${h("price")?tr("Asking price",D.price):""}${h("unit")?tr("Price per unit",D.unit):""}${h("fac")?tr("Facilities",D.fac.map(f=>`<span class="tg">${f}</span>`).join("")):""}${h("doc")?tr("Legal documents",D.doc):""}${h("desc")?tr("Description",D.desc):""}</table>${isInt()?`<div class="box"><b>Internal. Not for customers</b><table>${h("owner")?tr("Owner",D.owner):""}${h("neg")?tr("Negotiation price",D.neg):""}${h("brk")?tr("Brokerage",D.brk):""}${h("rem")?tr("Remarks",D.rem):""}</table></div>`:""}${ft(2,2)}`)}
+ else if(type==="brochure")P.push(`${hd("Property brochure")}<div class="ph" style="height:150px;margin-top:10px">${PH}</div><h1 style="margin-top:10px">${D.name}</h1><div class="m">${h("loc")?D.loc:""}</div>${h("price")?`<div class="pr" style="margin-top:6px">${D.price}</div>`:""}${h("unit")?`<div class="m">${D.unit}</div>`:""}${h("area")?`<h2>Area</h2><div>${D.area}</div>`:""}${h("fac")?`<h2>Facilities</h2><div>${D.fac.map(f=>`<span class="tg">${f}</span>`).join("")}</div>`:""}${h("doc")?`<h2>Documents</h2><div>${D.doc}</div>`:""}${h("desc")?`<h2>About</h2><div>${D.desc}</div>`:""}<div class="box" style="border-color:var(--pband);margin-top:10px"><b>Enquiries</b><br>Karthik Raman · MY HOME · 98400 12345</div>${ft(1,1)}`);
+ else P.push(`${hd("Property comparison")}<h2>Comparison of 3 properties</h2><table><tr><th></th>${CP.map(p=>`<td><b>${p.c}</b><br>${p.n}</td>`).join("")}</tr>${h("loc")?`<tr><th>Location</th>${CP.map(p=>`<td>${p.loc}</td>`).join("")}</tr>`:""}${h("area")?`<tr><th>Area</th>${CP.map(p=>`<td>${p.area}</td>`).join("")}</tr>`:""}${h("price")?`<tr><th>Asking price</th>${CP.map(p=>`<td><b>${p.price}</b></td>`).join("")}</tr>`:""}${h("unit")?`<tr><th>Price per sq.ft</th>${CP.map(p=>`<td>${p.unit}</td>`).join("")}</tr>`:""}${h("fac")?`<tr><th>Facilities</th>${CP.map(p=>`<td>${p.fac}</td>`).join("")}</tr>`:""}${h("doc")?`<tr><th>Documents</th>${CP.map(p=>`<td>${p.doc}</td>`).join("")}</tr>`:""}</table>${ft(1,1)}`);
+ return P}
+function preview(){const B=$("#body");pg=0;
+ if(pst===1)return B.innerHTML=`<div class="card empty">${ic("pdf")}<span class="t-body">Generating preview</span><div class="sk" style="height:8px;width:100%"></div></div>`;
+ if(pst===2)return B.innerHTML=`<div class="card empty">${ic("alt")}<span class="t-body">Could not generate the PDF. Check free storage and try again.</span><button class="btn btn-s" data-retry>${ic("ref","sm")}Retry</button></div>`;
+ const P=pages();B.innerHTML=`<div class="pgnav"><span class="t-cap" id="pn"></span><div style="display:flex"><button class="ib" id="pp" aria-label="Previous page" style="width:40px;height:40px"><svg class="ic" style="transform:rotate(180deg)"><use href="#i-chv"/></svg></button><button class="ib" id="pnx" aria-label="Next page" style="width:40px;height:40px">${ic("chv")}</button></div></div><div class="a4" id="a4"></div><div class="t-cap" style="margin-top:8px">${fname()} · ${P.length} ${P.length>1?"pages":"page"}</div>`;
+ const go=d=>{pg=Math.max(0,Math.min(P.length-1,pg+d));$("#a4").innerHTML=P[pg];$("#pn").textContent="Page "+(pg+1)+" of "+P.length};go(0);$("#pp").onclick=()=>go(-1);$("#pnx").onclick=()=>go(1)}
+/* share sheet */
+function shareSheet(){const inc=BASE.filter(f=>on.has(f[0])).map(f=>f[1]),priv=PRIV.filter(f=>on.has(f[0])&&isInt()).map(f=>f[1]),out=PRIV.filter(f=>!isInt()).map(f=>f[1]);
+ sheet(`<div class="t-head">Share report</div><div class="li" style="cursor:default;padding:8px 0"><span class="li-i">${ic("pdf")}</span><span class="li-t"><span class="t-strong" style="display:block">${fname()}</span><span class="t-cap">${pages().length} pages · about 1.4 MB · Generated 14 Mar 2026</span></span></div>
+ <div class="t-strong" style="margin:8px 0 4px">This PDF includes</div><div class="t-body muted">${inc.join(", ")}${LIM[type]?". "+photos.length+(photos.length===1?" photo":" photos"):""}${priv.length?"; also "+priv.join(", ").toLowerCase():""}.</div>
+ ${isInt()?`<div class="card note w">${ic("alt")}<span class="t-body">Marked CONFIDENTIAL. It includes owner contact and internal remarks.</span></div><button class="cx" role="checkbox" aria-checked="false" id="ack" style="border:0"><b>${ic("chk")}</b><span class="t-body">I understand this report is for internal use only</span></button>`:`<div class="t-strong" style="margin:12px 0 4px">Not included</div><div class="t-body muted" style="display:flex;align-items:flex-start;gap:8px">${ic("lock","sm")}<span>${out.join(", ")}. These stay private in customer PDFs.</span></div>`}
+ <div class="t-cap" style="margin:12px 0">MY HOME opens the Android share sheet. It cannot send the file itself or confirm that it was sent.</div>
+ <div style="display:flex;gap:8px"><button class="btn btn-s" style="flex:1" data-close>Cancel</button><button class="btn btn-p" style="flex:1.4" id="ch" ${isInt()?"disabled":""}>Choose app</button></div>`);
+ $("#ch").onclick=()=>{closeAll();toast("Android share sheet opened. MY HOME cannot confirm whether the file was sent.")};
+ const a=$("#ack");if(a)a.onclick=()=>{const v=a.getAttribute("aria-checked")!=="true";a.setAttribute("aria-checked",v);$("#ch").disabled=!v}}
+/* events */
+document.addEventListener("click",e=>{const t=e.target;let x;
+ if(x=t.closest("[data-type]")){setType(x.dataset.type);return draw()}
+ if(x=t.closest("[data-f]")){const k=x.dataset.f;on.has(k)?on.delete(k):on.add(k);return draw()}
+ if(x=t.closest("[data-ph]")){const i=+x.dataset.ph;if(photos.includes(i)){if(photos.length>1)photos=photos.filter(p=>p!==i);else toast("Keep at least 1 photo, or go back and choose another type")}else if(photos.length>=LIM[type])toast("You can include up to "+LIM[type]+" photos in this report");else photos.push(i);return draw()}
+ if(t.closest("[data-next]")){step++;return draw()}if(t.closest("[data-prev]")){step--;return draw()}
+ if(t.closest("[data-retry]")){pst=0;$$("#st button").forEach((b,i)=>b.setAttribute("aria-pressed",i===0));return draw()}
+ if(t.closest("[data-close]"))return closeAll()});
+$("#hb").onclick=()=>{if(step){step--;draw()}else toast("Returns to the previous screen")};
+$$("#op button").forEach((b,i)=>b.onclick=()=>{$$("#op button").forEach(x=>x.setAttribute("aria-pressed",x===b));setType(i?"compare":"single");step=0;draw()});
+$$("#st button").forEach((b,i)=>b.onclick=()=>{pst=i;$$("#st button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(step===3)draw();else{step=3;draw()}});
+$$("#theme button").forEach(b=>b.onclick=()=>{document.documentElement.dataset.theme=b.dataset.t;$$("#theme button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+if(matchMedia("(prefers-color-scheme: dark)").matches)$("#theme [data-t=dark]").click();
+draw();
+</script>
+</body>
+</html>

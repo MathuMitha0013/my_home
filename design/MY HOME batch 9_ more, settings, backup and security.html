@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MY HOME batch 9 - more, settings, backup and security</title>
+<style>
+/* SAMPLE DATA FOR DESIGN ONLY */
+/* ===== DESIGN CORE (identical in every file) ===== */
+:root{
+--bg:#F5F7FA;--surface:#FFFFFF;--border:#E3E8EF;--primary:#1B4DB1;--primary-press:#153C8C;--primary-tint:#E8EFFB;--on-primary:#FFFFFF;
+--text:#0F2342;--text2:#5B6B82;--disabled:#9AA6B8;--success:#1E8E5A;--success-tint:#E6F4EC;--warning:#B7791F;--warning-tint:#FBF1DD;
+--error:#C53030;--error-tint:#FBE9E9;--on-error:#FFFFFF;--neutral-tint:#EDF0F5;--sold-bg:#0F2342;--sold-fg:#FFFFFF;--ph:#E9EDF3;--ph-line:#B8C2D1;
+--scrim:rgba(15,35,66,.45);--shadow:0 1px 2px rgba(15,35,66,.06);
+--r-card:12px;--r-ctl:10px;--r-chip:8px;--sp-1:8px;--sp-2:16px;--sp-3:24px;--gap-card:12px;--margin:16px;--touch:48px;
+--fs-title:24px;--lh-title:32px;--fs-head:20px;--lh-head:28px;--fs-strong:16px;--lh-strong:24px;--fs-body:14px;--lh-body:20px;--fs-cap:12px;--lh-cap:16px;
+--dur:180ms;--font:Roboto,"Noto Sans","Noto Sans Tamil",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme="dark"]{
+--bg:#0E1013;--surface:#171A1F;--border:#2A2F37;--primary:#5B8DEF;--primary-press:#7BA3F5;--primary-tint:#1B2740;--on-primary:#0E1013;
+--text:#E9ECF1;--text2:#A1A9B6;--disabled:#5E6672;--success:#3DB27D;--success-tint:#12301F;--warning:#E0A94A;--warning-tint:#33280F;
+--error:#EF7B7B;--error-tint:#3A1A1E;--on-error:#0E1013;--neutral-tint:#20242B;--sold-bg:#E9ECF1;--sold-fg:#0E1013;--ph:#1D2127;--ph-line:#3E4551;
+--scrim:rgba(0,0,0,.6);--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-body)/var(--lh-body) var(--font);font-variant-numeric:tabular-nums;
+padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+button,input{font:inherit;color:inherit}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.sm{width:20px;height:20px}
+.t-title{font:600 var(--fs-title)/var(--lh-title) var(--font)}.t-head{font:600 var(--fs-head)/var(--lh-head) var(--font)}
+.t-strong{font:500 var(--fs-strong)/var(--lh-strong) var(--font)}.t-body{font:400 var(--fs-body)/var(--lh-body) var(--font)}
+.t-cap{font:400 var(--fs-cap)/var(--lh-cap) var(--font);color:var(--text2)}.muted{color:var(--text2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--touch);padding:12px 16px;border-radius:var(--r-ctl);border:1px solid transparent;
+background:none;font-weight:600;cursor:pointer;text-align:center;transition:background var(--dur),border-color var(--dur)}
+.btn:focus-visible,.inp:focus-visible,.chip:focus-visible,.tab:focus-visible,.nav-i:focus-visible,.seg button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.btn-p{background:var(--primary);color:var(--on-primary)}.btn-p:hover,.btn-p.is-pressed{background:var(--primary-press)}
+.btn-s{border-color:var(--border);background:var(--surface);color:var(--primary)}.btn-s:hover,.btn-s.is-pressed{background:var(--primary-tint);border-color:var(--primary)}
+.btn-t{color:var(--primary);padding:12px 8px}.btn-t:hover,.btn-t.is-pressed{background:var(--primary-tint)}
+.btn-d{background:var(--error);color:var(--on-error)}.btn-d:hover,.btn-d.is-pressed{filter:brightness(.88)}
+.btn[disabled]{background:var(--neutral-tint);color:var(--disabled);border-color:transparent;cursor:not-allowed;filter:none}
+.btn.is-loading::before{content:"";width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:var(--sp-2)}
+.field>label{font-weight:500;font-size:var(--fs-body)}
+.inp-w{display:flex;align-items:center;min-height:var(--touch);border:1px solid var(--border);border-radius:var(--r-ctl);background:var(--surface);padding:0 12px;gap:8px;transition:border-color var(--dur),box-shadow var(--dur)}
+.inp-w:focus-within,.inp-w.is-focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-tint)}
+.inp-w.is-error{border-color:var(--error)}.inp-w.is-disabled{background:var(--neutral-tint);color:var(--disabled)}
+.inp{flex:1;min-width:0;border:0;outline:0;background:none;height:46px;font-size:16px}
+.inp::placeholder{color:var(--disabled)}.fix{color:var(--text2)}
+.help{font-size:var(--fs-cap);line-height:var(--lh-cap);color:var(--text2)}.err{font-size:var(--fs-cap);line-height:var(--lh-cap);color:var(--error);display:none}
+.inp-w.is-error~.err{display:block}.inp-w.is-error~.help{display:none}
+.chip{display:inline-flex;align-items:center;min-height:24px;padding:4px 8px;border-radius:var(--r-chip);font-size:var(--fs-cap);line-height:var(--lh-cap);font-weight:500;white-space:nowrap;border:0}
+.c-av{background:var(--success-tint);color:var(--success)}.c-rs{background:var(--warning-tint);color:var(--warning)}.c-sd{background:var(--sold-bg);color:var(--sold-fg)}
+.c-rt{background:var(--primary-tint);color:var(--primary)}.c-hd{background:var(--neutral-tint);color:var(--text2)}
+.chip-f{min-height:40px;padding:8px 12px;font-size:var(--fs-body);line-height:var(--lh-body);background:var(--surface);color:var(--text);border:1px solid var(--border);cursor:pointer;gap:6px;transition:background var(--dur),border-color var(--dur)}
+.chip-f[aria-pressed="true"]{background:var(--primary-tint);color:var(--primary);border-color:var(--primary)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);box-shadow:var(--shadow)}
+.pcard{display:flex;gap:12px;padding:12px}
+.photo{width:96px;min-height:112px;border-radius:8px;flex:none;background:var(--ph);display:flex;align-items:center;justify-content:center;color:var(--ph-line)}
+.photo .ic{width:40px;height:40px;stroke-width:1.5}
+.pc-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font:600 20px/28px var(--font);color:var(--text)}
+.star{width:40px;height:40px;margin:-8px -8px -8px 0;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--text2);cursor:pointer;border-radius:10px}
+.star[aria-pressed="true"]{color:var(--warning)}.star[aria-pressed="true"] .ic{fill:currentColor}
+.li{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-bottom:1px solid var(--border);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.li:last-child{border-bottom:0}.li:hover{background:var(--primary-tint)}
+.li-i{width:40px;height:40px;border-radius:10px;background:var(--neutral-tint);color:var(--text2);display:flex;align-items:center;justify-content:center;flex:none}
+.li-t{flex:1;min-width:0}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--border);scrollbar-width:none}
+.tab{position:relative;min-height:var(--touch);padding:0 16px;background:none;border:0;font-weight:500;color:var(--text2);white-space:nowrap;cursor:pointer}
+.tab::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--primary);transform:scaleX(0);transition:transform var(--dur)}
+.tab[aria-selected="true"]{color:var(--primary)}.tab[aria-selected="true"]::after{transform:scaleX(1)}
+.seg{display:inline-flex;flex-wrap:wrap;padding:2px;border:1px solid var(--border);border-radius:var(--r-ctl);background:var(--neutral-tint)}
+.seg button{min-height:40px;padding:0 14px;border:0;background:none;border-radius:8px;font-weight:500;color:var(--text2);cursor:pointer;transition:background var(--dur)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.stage{position:relative;height:430px;max-width:390px;overflow:hidden;border:1px solid var(--border);border-radius:var(--r-card);background:var(--bg)}
+.scrim{position:absolute;inset:0;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity var(--dur)}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:16px 16px 0 0;border-top:1px solid var(--border);padding:8px 16px 16px;transform:translateY(105%);transition:transform var(--dur) ease-out}
+.sheet.on{transform:none}.grab{width:36px;height:4px;border-radius:2px;background:var(--border);margin:0 auto 12px}
+.dlg{position:absolute;left:16px;right:16px;top:50%;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px;transform:translateY(-50%) scale(.96);opacity:0;pointer-events:none;transition:opacity var(--dur),transform var(--dur)}
+.dlg.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.dlg-a{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.snack{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 4px 16px;min-height:48px;border-radius:var(--r-ctl);background:var(--sold-bg);color:var(--sold-fg);transform:translateY(160%);transition:transform var(--dur) ease-out}
+.snack.on{transform:none}.snack .btn-t{color:inherit;text-decoration:underline}
+.nav{display:flex;align-items:flex-end;background:var(--surface);border-top:1px solid var(--border);padding:4px 4px 8px;max-width:390px}
+.nav-i{flex:1;min-width:0;min-height:var(--touch);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;color:var(--text2);font-size:var(--fs-cap);line-height:var(--lh-cap);cursor:pointer;border-radius:10px}
+.nav-i[aria-current="page"]{color:var(--primary);font-weight:600}.nav-i[aria-current="page"] .ic{fill:var(--primary-tint)}
+.nav-add{flex:none;width:52px;height:52px;margin:0 4px 6px;border-radius:var(--r-card);border:0;background:var(--primary);color:var(--on-primary);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.nav-add:hover{background:var(--primary-press)}
+.sk{border-radius:6px;background:linear-gradient(90deg,var(--neutral-tint) 25%,var(--border) 50%,var(--neutral-tint) 75%);background-size:200% 100%;animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.empty{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:var(--sp-3) var(--margin);color:var(--text2)}
+.empty .ic{width:32px;height:32px;color:var(--disabled)}
+.sec-h{display:flex;align-items:center;justify-content:space-between;min-height:var(--touch);margin-top:var(--sp-1)}
+.priv{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.savebar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--surface);border-top:1px solid var(--border)}
+.auto{display:inline-flex;align-items:center;gap:4px;color:var(--success);font-size:var(--fs-cap);line-height:var(--lh-cap)}
+.auto .ic{width:16px;height:16px}
+/* ===== END DESIGN CORE ===== */
+/* page-only */
+:root{--paper:#FFFFFF;--ink:#0F2342;--ink2:#5B6B82;--pline:#E3E8EF}
+body{display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px 0}
+.phone{width:390px;height:844px;background:var(--bg);border:1px solid var(--border);border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column;flex:none}
+.sb{height:28px;padding:6px 16px 0;display:flex;justify-content:space-between;font-size:var(--fs-cap);font-weight:500;flex:none}
+.scr{flex:1;overflow-y:auto;padding:0 16px 24px}
+.ctl{width:390px;max-width:100%;padding:0 16px;display:flex;flex-direction:column;gap:12px}.ctl .seg{align-self:flex-start}
+.bar{display:flex;align-items:center;min-height:56px;padding:0 8px 0 4px;gap:4px;flex:none}
+.ib{width:48px;height:48px;border:0;background:none;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text);flex:none}.ib:hover{background:var(--primary-tint)}
+.foot{padding:12px 16px;background:var(--surface);border-top:1px solid var(--border);display:flex;gap:8px;flex:none}.foot .btn{flex:1}
+.grp{margin:0 0 16px}.grp>.t-cap{font-weight:600;padding:0 4px 8px;display:block}
+.row{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border:0;border-bottom:1px solid var(--border);background:none;width:100%;text-align:left;cursor:pointer;color:var(--text)}
+.row:last-child{border-bottom:0}.row:hover{background:var(--primary-tint)}.row .v{color:var(--text2);font-size:var(--fs-body);text-align:right;max-width:46%}
+.tg{width:48px;height:28px;border-radius:14px;border:1px solid var(--border);background:var(--neutral-tint);position:relative;cursor:pointer;flex:none;padding:0;transition:background var(--dur)}
+.tg i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--surface);border:1px solid var(--border);transition:transform var(--dur)}
+.tg[aria-checked="true"]{background:var(--primary);border-color:var(--primary)}.tg[aria-checked="true"] i{transform:translateX(20px);border-color:var(--surface)}
+.note{display:flex;gap:12px;padding:12px;margin:0 0 16px;align-items:flex-start}.note .ic{flex:none;color:var(--text2)}
+.note.w{background:var(--warning-tint);border-color:var(--warning)}.note.w .ic{color:var(--warning)}.note.e{background:var(--error-tint);border-color:var(--error)}.note.e .ic{color:var(--error)}
+.pb{height:8px;border-radius:4px;background:var(--neutral-tint);overflow:hidden}.pb i{display:block;height:100%;background:var(--primary);width:0;transition:width var(--dur)}
+.stk{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--neutral-tint);margin:8px 0 12px}.stk i{display:block;height:100%}
+.dot{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 0}.key{min-height:56px;border-radius:var(--r-card);border:1px solid var(--border);background:var(--surface);font-size:24px;font-weight:500;cursor:pointer;color:var(--text)}.key:active{background:var(--primary-tint)}
+.pin-d{display:flex;gap:16px;margin:8px 0}.pin-d i{width:16px;height:16px;border-radius:50%;border:2px solid var(--border)}.pin-d i.on{background:var(--primary);border-color:var(--primary)}
+.av{width:48px;height:48px;border-radius:10px;background:var(--primary-tint);color:var(--primary);font-weight:600;font-size:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.fr{display:flex;gap:8px;align-items:flex-start;padding:12px;border:1px solid var(--border);border-radius:var(--r-ctl);background:var(--surface);margin-bottom:8px}
+select.inp{appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
+.req{color:var(--error)}
+.paper{background:var(--paper);color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:12px}.paper .m{color:var(--ink2);font-size:var(--fs-cap)}
+.phone .sheet,.phone .dlg,.phone .snack{z-index:9}.phone .scrim{z-index:8}.phone .snack{bottom:92px}.sheet{max-height:84%;overflow-y:auto}
+@media(max-width:430px){.phone{width:100%;height:calc(100dvh - 270px);border-radius:0;border-left:0;border-right:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+<symbol id="i-bld" viewBox="0 0 24 24"><path d="M4 21V5l8-2 8 2v16M9 8h2M13 8h2M9 12h2M13 12h2M9 21v-5h6v5"/></symbol>
+<symbol id="i-usr" viewBox="0 0 24 24"><path d="M16 20v-1.5a3.5 3.5 0 00-3.5-3.5h-5A3.5 3.5 0 004 18.5V20M10 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7M20 20v-1.5a3.5 3.5 0 00-2.5-3.3M15.5 4.2a3.5 3.5 0 010 6.6"/></symbol>
+<symbol id="i-srch" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+<symbol id="i-chk" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-alt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></symbol>
+<symbol id="i-ref" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2 6M20 4v7h-7"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-ph" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></symbol>
+</defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+<symbol id="i-rs" viewBox="0 0 24 24"><path d="M7 5h10M7 9h10M7 5c5 0 5 7 0 7h-1l7 7"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></symbol>
+<symbol id="i-shd" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.3 7.7-8 9-4.7-1.3-8-4.5-8-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol>
+<symbol id="i-lng" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="i-sun2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></symbol>
+<symbol id="i-lyr" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+<symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></symbol>
+<symbol id="i-sld" viewBox="0 0 24 24"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4M5 20h14"/></symbol>
+<symbol id="i-dn" viewBox="0 0 24 24"><path d="M12 4v12M8 12l4 4 4-4M5 20h14"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-fp" viewBox="0 0 24 24"><path d="M5 12a7 7 0 0114 0c0 1.5-.1 3-.5 4.5M8 14c0-2.2 1.8-4 4-4s4 1.8 4 4c0 2-.3 3.5-1 5M12 11v3c0 2-.5 4-1.5 6"/></symbol>
+</defs></svg>
+
+<div class="phone">
+ <div class="sb"><span>10:42</span><span>82%</span></div>
+ <div class="bar" id="bar"></div>
+ <div class="scr" id="pg"></div>
+ <div class="foot" id="ft" style="display:none"></div>
+ <nav class="nav" id="nv" style="max-width:none" aria-label="Main"></nav>
+ <div class="scrim" id="scr"></div><div class="sheet" id="sh"></div><div class="dlg" id="dg" role="alertdialog"></div>
+ <div class="snack" id="sn"><span id="sm"></span><button class="btn btn-t" id="sx">Dismiss</button></div>
+</div>
+
+<div class="ctl">
+ <div><div class="t-cap" style="margin-bottom:4px">Jump to</div><div class="seg" id="jp"><button data-j="more">More</button><button data-j="settings">Settings</button><button data-j="cats">Categories</button><button data-j="brand">PDF branding</button><button data-j="notif">Notifications</button><button data-j="lock">App lock</button><button data-j="storage">Storage</button><button data-j="backup">Backup</button><button data-j="restore">Restore</button><button data-j="about">About</button></div></div>
+ <div><div class="t-cap" style="margin-bottom:4px">Restore file</div><div class="seg" id="rf"><button aria-pressed="true">Valid</button><button aria-pressed="false">Encrypted</button><button aria-pressed="false">Corrupted</button></div></div>
+ <div><div class="t-cap" style="margin-bottom:4px">Theme (also in Settings)</div><div class="seg" id="theme"><button data-t="light" aria-pressed="true">Light</button><button data-t="dark" aria-pressed="false">Dark</button></div></div>
+ <div class="t-cap">Demo values: app lock PIN can be any 4 digits. Backup password for the encrypted file is myhome123. Tamil strings are a draft for review by a native speaker.</div>
+</div>
+
+<script>
+/* SAMPLE DATA FOR DESIGN ONLY */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ic=(n,c="")=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
+const TA={"Home":"முகப்பு","Properties":"சொத்துகள்","Customers":"வாடிக்கையாளர்கள்","Search":"தேடல்","More":"மேலும்","Settings":"அமைப்புகள்","Backup and restore":"காப்பு மற்றும் மீட்டமைப்பு","App lock":"செயலி பூட்டு","Language":"மொழி","Theme":"தோற்றம்","Notifications":"அறிவிப்புகள்","Storage usage":"சேமிப்பக பயன்பாடு","About":"பற்றி","Currency":"நாணயம்","Default area unit":"இயல்பு பரப்பு அலகு","Reminders and visits":"நினைவூட்டல்கள் மற்றும் வருகைகள்","Brokerage":"தரகு","Custom categories and fields":"தனிப்பயன் வகைகள் மற்றும் புலங்கள்","PDF branding":"PDF பிராண்டிங்","Matching weights":"பொருத்த எடைகள்"};
+const S={lang:"en",theme:"light",cur:"Indian grouping (₹12,50,000)",unit:"Cents",n:{rem:1,vis:1,over:0,brk:1},lock:{on:false,pin:"",fp:true,after:"1 minute"},brand:{name:"Karthik Raman Properties",tag:"Land and homes in Coimbatore and Erode",phone:"98400 12345",mark:1},cats:[{n:"Farm houses",f:[["Water source","Choice",1],["Fruit trees","Number",0],["Farmhouse built-up","Number",0],["Fenced","Yes or no",0],["Power connection","Choice",1],["Road type","Choice",0]]},{n:"Warehouses",f:[["Clear height","Number",1],["Loading docks","Number",0],["Truck access","Yes or no",1],["Three-phase power","Yes or no",0],["Fire clearance","Date",0]]}],W:{cat:30,bud:30,loc:25,size:15},mb:{photos:248,videos:121,docs:29,db:14},bk:{last:"2026-03-12",inc:true}};
+const t=s=>S.lang==="ta"&&TA[s]||s;
+let stack=["more"],rfile=0,dirty=false,tmr=null;
+function toast(m){$("#sm").textContent=m;$("#sn").classList.add("on");clearTimeout(window._t);window._t=setTimeout(()=>$("#sn").classList.remove("on"),3200)}
+$("#sx").onclick=()=>$("#sn").classList.remove("on");
+const closeAll=()=>["scr","sh","dg"].forEach(i=>$("#"+i).classList.remove("on"));$("#scr").onclick=closeAll;
+function sheet(h){$("#sh").innerHTML='<div class="grab"></div>'+h;$("#scr").classList.add("on");$("#sh").classList.add("on")}
+function dlg(ti,b,keep,lbl,fn,danger=true){$("#dg").innerHTML=`<div class="t-strong">${ti}</div><p class="t-body muted" style="margin:8px 0 0">${b}</p><div class="dlg-a"><button class="btn btn-s" data-x>${keep}</button><button class="btn ${danger?"btn-d":"btn-p"}" data-ok>${lbl}</button></div>`;$("#scr").classList.add("on");$("#dg").classList.add("on");$("#dg [data-x]").onclick=closeAll;$("#dg [data-ok]").onclick=()=>{closeAll();fn()}}
+const tg=(k,on)=>`<button class="tg" role="switch" aria-checked="${!!on}" data-tg="${k}" aria-label="${k}"><i></i></button>`;
+const row=(i,l,v,a,ex="")=>`<button class="row" data-go="${a}"><span class="li-i">${ic(i)}</span><span class="li-t t-body" style="flex:1;min-width:0">${t(l)}</span>${v?`<span class="v">${v}</span>`:""}${ex||ic("chv","sm fix")}</button>`;
+const grp=(l,h)=>`<div class="grp"><span class="t-cap">${l}</span><div class="card" style="overflow:hidden">${h}</div></div>`;
+const note=(k,i,x)=>`<div class="card note ${k}">${ic(i)}<span class="t-body">${x}</span></div>`;
+const fld=(id,l,h="",x="",req=0,ty="text")=>`<div class="field"><label for="${id}">${l}${req?' <span class="req">*</span>':""}</label><div class="inp-w"><input class="inp" id="${id}" type="${ty}" ${x}></div><span class="help">${h}</span><span class="err"></span></div>`;
+const err=(id,m)=>{const f=$("#"+id).closest(".field");$(".inp-w",f).classList.toggle("is-error",!!m);$(".err",f).textContent=m||""};
+/* router */
+const ROOT=["more"];
+function go(n){stack.push(n);draw()}function pop(){if(dirty)return dlg("Discard changes?","Your unsaved changes will be lost.","Keep editing","Discard changes",()=>{dirty=false;stack.pop();draw()});stack.pop();draw()}
+function jump(n){stack=n==="more"?["more"]:["more",n==="settings"?"settings":n];clearInterval(tmr);dirty=false;draw()}
+function draw(){const n=stack[stack.length-1],P=SC[n]();$("#bar").innerHTML=(stack.length>1?`<button class="ib" id="bk" aria-label="Back">${ic("back")}</button>`:'<span style="width:12px"></span>')+`<div class="t-head">${P.title}</div>`;
+ $("#pg").innerHTML=P.body;$("#pg").scrollTop=0;const f=$("#ft");f.style.display=P.foot?"flex":"none";f.innerHTML=P.foot||"";$("#nv").style.display=stack.length===1?"flex":"none";
+ $("#nv").innerHTML=[["Home","home"],["Properties","bld"],["","plus"],["Customers","usr"],["Search","srch"],["More","menu"]].map(x=>x[1]==="plus"?`<button class="nav-add" aria-label="Add property" data-later="Add property form is designed in Batch 3">${ic("plus")}</button>`:`<button class="nav-i" ${x[0]==="More"?'aria-current="page"':`data-later="${x[0]} screen is designed in an earlier batch"`}>${ic(x[1])}${t(x[0])}</button>`).join("");
+ $$("#jp button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.j===n));if(P.bind)P.bind();const b=$("#bk");if(b)b.onclick=pop}
+const SC={
+more(){return{title:t("More"),body:`<div class="card" style="padding:12px;display:flex;gap:12px;align-items:center;margin-bottom:16px"><span class="av">K</span><div><div class="t-strong">Karthik Raman</div><div class="t-cap">MY HOME 1.0.0 · Offline · Data stays on this phone</div></div></div>`+grp("Work",row("cal","Reminders and visits","","later:Reminders and visits are designed in Batch 8")+row("rs","Brokerage","","later:Brokerage is designed in Batch 8"))+grp("Data",row("db","Backup and restore","Last 12 Mar","backup")+row("lyr","Storage usage","412 MB","storage"))+grp("App",row("gear","Settings","","settings")+row("lock","App lock",S.lock.on?"On":"Off","lock")+row("info","About","","about"))}},
+settings(){return{title:t("Settings"),body:grp("Appearance",row("sun2","Theme",{light:"Light",dark:"Dark"}[S.theme],"theme")+row("lng","Language",S.lang==="en"?"English":"தமிழ்","lang"))+grp("Defaults",row("rs","Currency",S.cur.split(" (")[0],"cur")+row("pin","Default area unit",S.unit,"unit")+row("sld","Matching weights","","w"))+grp("Customise",row("lyr","Custom categories and fields",S.cats.length+" categories","cats")+row("pdf","PDF branding",S.brand.name.split(" ")[0],"brand"))+grp("Alerts and security",row("bell","Notifications","","notif")+row("lock","App lock",S.lock.on?"On":"Off","lock")+row("db","Storage usage","412 MB","storage")+row("db","Backup and restore","","backup"))+grp("About",row("info","About","Version 1.0.0","about"))}},
+notif(){const N=S.n,r=(k,l,h)=>`<div class="row" style="cursor:default"><span class="li-t" style="flex:1"><span class="t-body" style="display:block">${l}</span><span class="t-cap">${h}</span></span>${tg(k,N[k])}</div>`;return{title:t("Notifications"),body:note("","shd","Notification permission is allowed in Android settings.")+grp("Remind me about",r("rem","Reminders","At the scheduled time")+r("vis","Site visits","1 hour before")+r("over","Overdue summary","Every day at 9:00 AM")+r("brk","Pending brokerage","Every Monday"))}},
+cats(){return{title:t("Custom categories and fields"),body:`<div class="t-body muted" style="margin-bottom:12px">Add your own property categories with the fields you need. They appear in Add property.</div>`+(S.cats.length?grp("Your categories",S.cats.map((c,i)=>`<button class="row" data-cat="${i}"><span class="li-i">${ic("lyr")}</span><span class="li-t" style="flex:1"><span class="t-strong" style="display:block">${c.n}</span><span class="t-cap">${c.f.length} fields</span></span>${ic("chv","sm fix")}</button>`).join("")):`<div class="card empty">${ic("lyr")}<span class="t-body">No custom categories yet. Add one to get started.</span></div>`),foot:`<button class="btn btn-p" data-cat="new">Add category</button>`}},
+catf(){const C=window.CE;return{title:C.i<0?"New category":"Edit category",body:fld("cn","Category name","For example Farm houses","",1)+`<div class="t-strong" style="margin-bottom:8px">Fields</div><div id="fl">${C.f.map((f,i)=>`<div class="fr" data-fi="${i}"><div style="flex:1;min-width:0"><div class="field" style="margin-bottom:8px"><div class="inp-w"><input class="inp" data-fl="${i}" aria-label="Field name" placeholder="Field name" value="${f[0]}"></div><span class="err"></span></div><div style="display:flex;gap:8px;align-items:center"><div class="inp-w" style="flex:1"><select class="inp" data-ft="${i}" aria-label="Field type">${["Text","Number","Date","Yes or no","Choice"].map(o=>`<option ${o===f[1]?"selected":""}>${o}</option>`).join("")}</select></div><span class="t-cap">Required</span>${tg("req"+i,f[2])}</div></div><button class="ib" data-fr="${i}" aria-label="Remove field" style="width:40px;height:40px;margin-top:0">${ic("x","sm")}</button></div>`).join("")}</div><button class="btn btn-s" data-fa style="width:100%">Add field</button>${C.i>=0?`<button class="btn btn-t" data-cd style="width:100%;margin-top:16px;color:var(--error)">Delete category</button>`:""}`,foot:`<button class="btn btn-p" data-cs>Save category</button>`,bind(){$("#cn").value=C.n;$("#cn").oninput=e=>{C.n=e.target.value;dirty=true;err("cn","")}}}},
+brand(){const B=S.brand;return{title:t("PDF branding"),body:`<div class="t-cap" style="margin-bottom:8px">Preview</div><div class="paper" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;border-bottom:2px solid #1B4DB1;padding-bottom:8px"><b id="pvn">${B.name}</b><span class="m" id="pvp">${B.phone}</span></div><div class="m" id="pvt" style="margin-top:6px">${B.tag}</div></div>`+fld("bn","Business name","Shown at the top of every customer PDF","value=\""+B.name+"\"",1)+fld("bt","Tagline","","value=\""+B.tag+"\"")+fld("bp","Phone","Your own number, not the owner's","inputmode=\"tel\" maxlength=\"10\" value=\""+B.phone.replace(" ","")+"\"",1,"tel")+`<div class="card" style="overflow:hidden;margin-bottom:16px"><button class="row" data-later="Logo picker opens here"><span class="li-i">${ic("pdf")}</span><span class="li-t t-body" style="flex:1">Logo</span><span class="v">Not added</span>${ic("chv","sm fix")}</button><div class="row" style="cursor:default"><span class="li-t t-body" style="flex:1">Show MY HOME mark in footer</span>${tg("mark",B.mark)}</div></div>`,foot:`<button class="btn btn-p" id="bs">Save branding</button>`,bind(){["bn","bt","bp"].forEach(k=>$("#"+k).oninput=()=>{dirty=true;err(k,"");$("#pvn").textContent=$("#bn").value;$("#pvt").textContent=$("#bt").value;$("#pvp").textContent=$("#bp").value});$("#bs").onclick=()=>{let n=0;if(!$("#bn").value.trim()){err("bn","Enter the business name");n++}if(!/^\d{10}$/.test($("#bp").value.replace(/\s/g,""))){err("bp","Phone number must have 10 digits");n++}if(n)return toast("Fix "+n+(n>1?" fields":" field")+" to save");const p=$("#bp").value.replace(/\s/g,"");Object.assign(S.brand,{name:$("#bn").value.trim(),tag:$("#bt").value,phone:p.slice(0,5)+" "+p.slice(5)});dirty=false;stack.pop();draw();toast("PDF branding saved")}}}},
+lock(){const L=S.lock;if(!L.on)return{title:t("App lock"),body:note("","shd","Lock MY HOME with a 4-digit PIN. Owner numbers and records stay hidden until you unlock.")+grp("Status",`<div class="row" style="cursor:default"><span class="li-t t-body" style="flex:1">App lock</span><span class="v">Off</span></div>`)+note("w","alt","If you forget the PIN, the data cannot be recovered without a backup. Create a backup first."),foot:`<button class="btn btn-p" data-pin="set">Set up app lock</button>`};
+ return{title:t("App lock"),body:grp("Status",`<div class="row" style="cursor:default"><span class="li-t t-body" style="flex:1">App lock</span><span class="chip c-av">On</span></div><button class="row" data-pin="set"><span class="li-t t-body" style="flex:1">Change PIN</span>${ic("chv","sm fix")}</button><div class="row" style="cursor:default"><span class="li-i">${ic("fp")}</span><span class="li-t t-body" style="flex:1">Unlock with fingerprint</span>${tg("fp",L.fp)}</div><button class="row" data-after><span class="li-t t-body" style="flex:1">Lock after</span><span class="v">${L.after}</span>${ic("chv","sm fix")}</button>`)+note("w","alt","If you forget the PIN, the data cannot be recovered without a backup."),foot:`<button class="btn btn-s" data-off style="color:var(--error)">Turn off app lock</button>`}},
+pin(){const P=window.PE;return{title:P.s===0?"Create PIN":"Confirm PIN",body:`<div class="t-body muted">${P.s===0?"Choose a 4-digit PIN.":"Enter the PIN again to confirm."}</div><div style="display:flex;justify-content:center"><div class="pin-d" id="pd"><i></i><i></i><i></i><i></i></div></div><div class="err" id="pe" style="display:none;text-align:center"></div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="key" data-k="${n}">${n}</button>`).join("")}<span></span><button class="key" data-k="0">0</button><button class="key" data-k="bk" aria-label="Delete">${ic("x")}</button></div>`}},
+storage(){const m=S.mb,T=m.photos+m.videos+m.docs+m.db,C=["var(--primary)","var(--text2)","var(--disabled)","var(--border)"],L=[["Photos",m.photos],["Videos",m.videos],["Documents",m.docs],["Database",m.db]];return{title:t("Storage usage"),body:`<div class="card" style="padding:16px;margin-bottom:16px"><div class="t-cap">MY HOME is using</div><div class="t-title">${T} MB</div><div class="stk">${L.map((l,i)=>`<i style="width:${l[1]/T*100}%;background:${C[i]}"></i>`).join("")}</div>${L.map((l,i)=>`<div class="kv"><span class="t-body" style="display:flex;gap:8px;align-items:center"><span class="dot" style="background:${C[i]}"></span>${l[0]}</span><span class="t-body" style="font-weight:500">${l[1]} MB</span></div>`).join("")}</div><div class="card" style="padding:12px 16px;margin-bottom:16px"><div class="kv" style="padding:0"><span class="t-body muted">Free on this phone</span><span class="t-body" style="font-weight:500">4.2 GB</span></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-s" data-later="Large video review opens here">Review large videos</button><button class="btn btn-s" data-cache>Clear cache (38 MB)</button></div>`}},
+backup(){return{title:t("Backup and restore"),body:note("w","alt","Last backup was 2 days ago. Back up regularly. All data lives only on this phone.")+`<div class="card" style="padding:12px 16px;margin-bottom:16px"><div class="kv" style="padding:0 0 8px"><span class="t-body muted">Last backup</span><span class="t-body">12 Mar 2026, 9:14 PM</span></div><div class="kv" style="padding:0"><span class="t-body muted">Size</span><span class="t-body">412 MB · stored on this phone</span></div></div>`+grp("Create backup",`<div class="row" style="cursor:default"><span class="li-t" style="flex:1"><span class="t-body" style="display:block">Include photos and videos</span><span class="t-cap" id="bsz">About 412 MB</span></span>${tg("inc",S.bk.inc)}</div><div class="row" style="cursor:default"><span class="li-t" style="flex:1"><span class="t-body" style="display:block">Protect with a password</span><span class="t-cap">Optional</span></span>${tg("pw",0)}</div>`)+`<div id="pwf" style="display:none">${fld("p1","Password","At least 6 characters","autocomplete=\"new-password\"",1,"password")+fld("p2","Confirm password","","autocomplete=\"new-password\"",1,"password")}${note("w","alt","If you forget this password, the backup cannot be opened. MY HOME cannot reset it.")}</div><div id="bp"></div><button class="btn btn-s" data-go="restore" style="width:100%">${ic("dn","sm")}Restore from a backup</button>`,foot:`<button class="btn btn-p" id="mk">${ic("up","sm")}Create backup</button>`,bind(){$("#mk").onclick=mkBackup}}},
+restore(){return{title:"Restore",body:`<div id="rs"></div>`,bind:()=>restore(0)}},
+about(){return{title:t("About"),body:`<div class="card" style="padding:16px;display:flex;gap:12px;align-items:center;margin-bottom:16px"><span class="av">M</span><div><div class="t-head">MY HOME</div><div class="t-cap">Your Property. Your Records. Your Business.</div></div></div>`+grp("Details",`<div class="row" style="cursor:default"><span class="li-t t-body" style="flex:1">Version</span><span class="v">1.0.0 (build 1)</span></div><div class="row" style="cursor:default"><span class="li-t t-body" style="flex:1">Data storage</span><span class="v">This phone only</span></div><div class="row" style="cursor:default"><span class="li-t t-body" style="flex:1">Network access</span><span class="v">None</span></div>`)+note("","shd","MY HOME works fully offline. No record leaves this phone unless you share a file yourself.")}}};
+/* backup */
+function mkBackup(){const pw=$("[data-tg=pw]").getAttribute("aria-checked")==="true";if(pw){let n=0;const a=$("#p1").value,b=$("#p2").value;if(a.length<6){err("p1","Password must have at least 6 characters");n++}else err("p1","");if(b!==a){err("p2","Passwords do not match");n++}else err("p2","");if(n)return toast("Fix "+n+(n>1?" fields":" field")+" to continue")}
+ $("#mk").disabled=true;const box=$("#bp");let p=0;box.innerHTML=`<div class="card" style="padding:12px 16px;margin-bottom:16px"><div class="kv" style="padding:0 0 8px"><span class="t-body">Creating backup</span><span class="t-body" id="bn2">0%</span></div><div class="pb"><i id="bb"></i></div></div>`;
+ tmr=setInterval(()=>{p=Math.min(100,p+10);$("#bb").style.width=p+"%";$("#bn2").textContent=p+"%";if(p>=100){clearInterval(tmr);$("#mk").disabled=false;box.innerHTML=`<div class="card note" style="background:var(--success-tint);border-color:var(--success)">${ic("chk")}<div><div class="t-strong">Backup created</div><div class="t-body">MYHOME-backup-2026-03-14.mhb · ${S.bk.inc?"412":"38"} MB${pw?" · Password protected":""}</div><div class="t-cap">Saved on this phone. Copy it to another place to keep it safe.</div><button class="btn btn-s" style="margin-top:8px;min-height:40px" data-later="Android share sheet opens. MY HOME cannot confirm the file was sent">Share backup file</button></div></div>`}},200)}
+/* restore */
+const FN=["MYHOME-backup-2026-03-12.mhb","MYHOME-backup-2026-03-12-protected.mhb","MYHOME-backup-2026-02-20.mhb"];
+function restore(s){const B=$("#rs");if(!B)return;clearInterval(tmr);
+ if(s===0)B.innerHTML=`${note("w","alt","Restoring replaces all data on this phone. Create a backup of the current data first.")}<div class="card empty" style="padding:16px"><span class="t-body">Choose a MY HOME backup file from this phone.</span><button class="btn btn-p" id="cf">${ic("pdf","sm")}Choose backup file</button></div>`,$("#cf").onclick=()=>restore(rfile===1?1:2);
+ if(s===1)B.innerHTML=`<div class="card" style="padding:12px;display:flex;gap:12px;margin-bottom:16px">${ic("lock")}<div><div class="t-strong">${FN[1]}</div><div class="t-cap">This backup is password protected.</div></div></div>${fld("rp","Backup password","","autocomplete=\"off\"",1,"password")}<button class="btn btn-p" id="rn" style="width:100%">Continue</button>`,$("#rn").onclick=()=>{if(!$("#rp").value)return err("rp","Enter the backup password");if($("#rp").value!=="myhome123")return err("rp","Incorrect password. Try again.");restore(2)};
+ if(s===2){const fn=FN[rfile];B.innerHTML=`<div class="t-strong" style="margin-bottom:8px">${fn}</div><div class="card" style="padding:4px 16px" id="ck">${["File format","Checksum","Data version"].map((c,i)=>`<div class="kv" data-c="${i}"><span class="t-body">${c}</span><span class="t-cap">Waiting</span></div>`).join("")}</div><div id="ro"></div>`;let i=0;tmr=setInterval(()=>{const r=$(`[data-c="${i}"]`);if(!r){clearInterval(tmr);return}const bad=rfile===2&&i===1;r.lastChild.outerHTML=bad?`<span class="chip" style="background:var(--error-tint);color:var(--error)">Failed</span>`:`<span class="chip c-av">Passed</span>`;if(bad){clearInterval(tmr);return $("#ro").innerHTML=`<div class="card note e" style="margin-top:16px">${ic("alt")}<div><div class="t-strong">This backup file is damaged</div><div class="t-body">It cannot be restored. Your current data was not changed.</div></div></div><button class="btn btn-s" id="ag" style="width:100%">Choose another file</button>`,$("#ag").onclick=()=>restore(0)}i++;if(i>=3){clearInterval(tmr);restore(3)}},500)}
+ if(s===3){const fn=FN[rfile];$("#ro").innerHTML=`<div class="t-strong" style="margin:16px 0 8px">This backup contains</div><div class="card" style="padding:4px 16px">${[["Properties","48"],["Customers","27"],["Owners","12"],["Photos","143"],["Videos","9"],["Documents","31"],["Created","12 Mar 2026, 9:14 PM"],["App version","1.0.0"]].map(r=>`<div class="kv"><span class="t-body muted">${r[0]}</span><span class="t-body" style="font-weight:500">${r[1]}</span></div>`).join("")}</div><div style="margin-top:16px">${note("w","alt","Current data on this phone will be replaced. This cannot be undone.")}</div><button class="btn btn-d" id="rr" style="width:100%">Restore this backup</button>`;
+  $("#rr").onclick=()=>dlg("Restore "+fn+"?","Your current 48 properties, 27 customers and all media will be replaced by this backup. This cannot be undone.","Cancel","Replace data",()=>{const B2=$("#rs");let p=0;B2.innerHTML=`<div class="card" style="padding:12px 16px"><div class="kv" style="padding:0 0 8px"><span class="t-body">Restoring</span><span class="t-body" id="rpn">0%</span></div><div class="pb"><i id="rpb"></i></div></div>`;tmr=setInterval(()=>{p=Math.min(100,p+10);$("#rpb").style.width=p+"%";$("#rpn").textContent=p+"%";if(p>=100){clearInterval(tmr);B2.innerHTML=`<div class="card note" style="background:var(--success-tint);border-color:var(--success)">${ic("chk")}<div><div class="t-strong">Restore complete</div><div class="t-body">48 properties, 27 customers and 12 owners are back on this phone.</div></div></div><button class="btn btn-p" id="dn2" style="width:100%">Done</button>`;$("#dn2").onclick=()=>{stack=["more"];draw()}}},200)})}}
+/* sheets */
+function pick(title,opts,cur,fn){sheet(`<div class="t-strong" style="margin-bottom:4px">${title}</div>${opts.map(o=>`<button class="li" data-o="${o}"><span class="li-t t-body">${o}</span>${o===cur?ic("chk","sm"):""}</button>`).join("")}`);$$("#sh [data-o]").forEach(b=>b.onclick=()=>{fn(b.dataset.o);closeAll();draw()})}
+function wSheet(){const L={cat:"Category",bud:"Budget",loc:"Location",size:"Size"};const w=Object.assign({},S.W);const T=()=>Object.values(w).reduce((a,b)=>a+b,0)||1;
+ const d=()=>{sheet(`<div class="t-strong">Matching weights</div><div class="t-cap" style="margin-bottom:8px">Weights are normalised to 100%.</div>${Object.keys(w).map(k=>`<div style="padding:4px 0"><div style="display:flex;justify-content:space-between"><label class="t-body" for="w${k}">${L[k]}</label><span class="t-body" style="font-weight:600" id="p${k}">${Math.round(w[k]/T()*100)}%</span></div><input type="range" id="w${k}" data-w="${k}" min="0" max="100" step="5" value="${w[k]}" style="width:100%;accent-color:var(--primary);height:40px;margin:0"></div>`).join("")}<div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-t" id="wr">Reset</button><button class="btn btn-p" style="flex:1" id="ws">Save weights</button></div>`);
+  $$("#sh [data-w]").forEach(r=>r.oninput=()=>{w[r.dataset.w]=+r.value;Object.keys(w).forEach(k=>$("#p"+k).textContent=Math.round(w[k]/T()*100)+"%")});$("#wr").onclick=()=>{Object.assign(w,{cat:30,bud:30,loc:25,size:15});d()};$("#ws").onclick=()=>{if(!Object.values(w).some(v=>v))return toast("Set at least one weight above zero");S.W=w;closeAll();toast("Matching weights saved")}};d()}
+/* PIN */
+window.PE={s:0,a:"",b:""};
+function pinInput(k){const P=PE;let v=P.s?P.b:P.a;if(k==="bk")v=v.slice(0,-1);else if(v.length<4)v+=k;P.s?P.b=v:P.a=v;$$("#pd i").forEach((d,i)=>d.classList.toggle("on",i<v.length));
+ if(v.length===4){if(!P.s){P.s=1;setTimeout(()=>{stack[stack.length-1]="pin";draw()},150)}else if(P.b===P.a){S.lock.on=true;stack.pop();draw();toast("App lock is on")}else{P.b="";$$("#pd i").forEach(d=>d.classList.remove("on"));const e=$("#pe");e.style.display="block";e.textContent="PINs do not match. Try again."}}}
+/* events */
+document.addEventListener("click",e=>{const x=e.target;let y;
+ if(y=x.closest("[data-tg]")){const k=y.dataset.tg,on=y.getAttribute("aria-checked")!=="true";y.setAttribute("aria-checked",on);
+  if(k in S.n)S.n[k]=on?1:0;if(k==="fp")S.lock.fp=on;if(k==="mark")S.brand.mark=on?1:0;if(k==="pw")$("#pwf").style.display=on?"block":"none";if(k==="inc"){S.bk.inc=on;$("#bsz").textContent=on?"About 412 MB":"About 38 MB, without media"}
+  if(k.startsWith("req")&&window.CE){CE.f[+k.slice(3)][2]=on?1:0;dirty=true}return}
+ if(y=x.closest("[data-go]")){const a=y.dataset.go;
+  if(a.startsWith("later:"))return toast(a.slice(6));
+  if(a==="theme")return pick("Theme",["System","Light","Dark"],S.theme==="light"?"Light":"Dark",v=>{S.theme=v==="Dark"?"dark":v==="Light"?"light":(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=S.theme;$$("#theme button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===S.theme))});
+  if(a==="lang")return pick("Language",["English","தமிழ்"],S.lang==="en"?"English":"தமிழ்",v=>{S.lang=v==="English"?"en":"ta"});
+  if(a==="cur")return pick("Currency",["Indian grouping (₹12,50,000)","Plain digits (₹1250000)"],S.cur,v=>S.cur=v);
+  if(a==="unit")return pick("Default area unit",["Cents","Acres","Sq.ft","Grounds"],S.unit,v=>S.unit=v);
+  if(a==="w")return wSheet();
+  return go(a)}
+ if(y=x.closest("[data-cat]")){const k=y.dataset.cat;window.CE=k==="new"?{i:-1,n:"",f:[["","Text",0]]}:{i:+k,n:S.cats[+k].n,f:S.cats[+k].f.map(f=>[...f])};dirty=false;return go("catf")}
+ if(x.closest("[data-fa]")){if(CE.f.length>=12)return toast("A category can have up to 12 fields");CE.f.push(["","Text",0]);dirty=true;const n=CE.n;draw();$("#cn").value=n;return}
+ if(y=x.closest("[data-fr]")){if(CE.f.length<2)return toast("A category needs at least 1 field");CE.f.splice(+y.dataset.fr,1);dirty=true;return draw()}
+ if(x.closest("[data-cd]"))return dlg("Delete "+CE.n+"?","This category and its field setup will be removed. Properties already saved in it keep their data.","Cancel","Delete category",()=>{S.cats.splice(CE.i,1);dirty=false;stack.pop();draw();toast("Category deleted")});
+ if(x.closest("[data-cs]")){let n=0;const names=CE.f.map(f=>f[0].trim().toLowerCase());if(!CE.n.trim()){err("cn","Enter the category name");n++}else if(S.cats.some((c,i)=>i!==CE.i&&c.n.toLowerCase()===CE.n.trim().toLowerCase())){err("cn","A category with this name already exists");n++}
+  $$("[data-fl]").forEach((inp,i)=>{const f=inp.closest(".field"),m=!inp.value.trim()?"Enter the field name":names.indexOf(inp.value.trim().toLowerCase())!==i?"Field names must be different":"";$(".inp-w",f).classList.toggle("is-error",!!m);$(".err",f).textContent=m;if(m)n++});
+  if(n)return toast("Fix "+n+(n>1?" fields":" field")+" to save");const rec={n:CE.n.trim(),f:CE.f};if(CE.i<0)S.cats.push(rec);else S.cats[CE.i]=rec;dirty=false;stack.pop();draw();return toast("Category saved")}
+ if(x.closest("[data-pin]")){window.PE={s:0,a:"",b:""};return go("pin")}
+ if(y=x.closest("[data-k]"))return pinInput(y.dataset.k);
+ if(x.closest("[data-after]"))return pick("Lock after",["Immediately","1 minute","5 minutes"],S.lock.after,v=>S.lock.after=v);
+ if(x.closest("[data-off]"))return dlg("Turn off app lock?","Anyone who opens this phone will be able to see your records and owner numbers.","Keep lock on","Turn off",()=>{S.lock.on=false;draw();toast("App lock is off")});
+ if(x.closest("[data-cache]"))return dlg("Clear cache?","38 MB of temporary files will be removed. Your records and media are not affected.","Cancel","Clear cache",()=>toast("Cache cleared. 38 MB freed"),false);
+ if(y=x.closest("[data-later]"))return toast(y.dataset.later)});
+document.addEventListener("input",e=>{if(e.target.closest("#pg")&&stack[stack.length-1]==="catf"){const i=e.target.dataset.fl;if(i!==undefined){CE.f[+i][0]=e.target.value;dirty=true}}});
+document.addEventListener("change",e=>{const i=e.target.dataset&&e.target.dataset.ft;if(i!==undefined){CE.f[+i][1]=e.target.value;dirty=true}});
+$$("#jp button").forEach(b=>b.onclick=()=>jump(b.dataset.j));
+$$("#rf button").forEach((b,i)=>b.onclick=()=>{rfile=i;$$("#rf button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(stack[stack.length-1]==="restore")restore(0)});
+$$("#theme button").forEach(b=>b.onclick=()=>{S.theme=b.dataset.t;document.documentElement.dataset.theme=S.theme;$$("#theme button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+if(matchMedia("(prefers-color-scheme: dark)").matches)$("#theme [data-t=dark]").click();
+draw();
+</script>
+</body>
+</html>
